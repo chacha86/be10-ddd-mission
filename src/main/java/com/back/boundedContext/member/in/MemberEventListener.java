@@ -1,7 +1,7 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.app.facade.MemberServiceFacade;
 import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
@@ -17,7 +17,7 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 @Component
 @RequiredArgsConstructor
 public class MemberEventListener {
-    private final MemberService memberService;
+    private final MemberServiceFacade memberServiceFacade;
 
     /*업무 로직*/
     
@@ -26,7 +26,7 @@ public class MemberEventListener {
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCreatedEvent event) {
         PostDto postDto = event.getPostDto();
-        Member member = memberService.findById(postDto.getAuthorId()).get();
+        Member member = memberServiceFacade.findById(postDto.getAuthorId()).get();
 
         member.increaseActivityScore(3);
     }
@@ -37,7 +37,7 @@ public class MemberEventListener {
     public void handle(PostCommentCreatedEvent event) {
         PostCommentDto postCommentDto = event.getPostComment();
 
-        Member member = memberService.findById(postCommentDto.getAuthorId()).get();
+        Member member = memberServiceFacade.findById(postCommentDto.getAuthorId()).get();
 
         member.increaseActivityScore(1);
     }

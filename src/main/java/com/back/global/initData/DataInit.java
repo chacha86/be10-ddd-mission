@@ -1,9 +1,9 @@
 package com.back.global.initData;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.post.service.PostService;
+import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.app.PostService;
+import com.back.boundedContext.post.domain.Post;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -88,7 +88,7 @@ public class DataInit {
         post2.addComment(user2Member, "댓글5");
 
         post3.addComment(user3Member, "댓글6");
-        post3.addComment(user1Member, "댓글7");
+        post3.addComment(user3Member, "댓글7");
 
         post4.addComment(user1Member, "댓글8");
     }

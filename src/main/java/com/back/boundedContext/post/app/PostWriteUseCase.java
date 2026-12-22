@@ -1,4 +1,4 @@
-package com.back.boundedContext.post.app.service;
+package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.member.domain.entity.Member;
 import com.back.boundedContext.post.domain.entity.Post;
@@ -12,7 +12,8 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class PostService {
+public class PostWriteUseCase {
+
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
 

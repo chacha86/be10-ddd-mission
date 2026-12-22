@@ -5,17 +5,20 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class MemberFacade {
 
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;
 
-    public Member join(String userName, String password, String nickname) {
+    @Transactional
+    public Member   join(String userName, String password, String nickname) {
         return memberJoinUseCase.join(userName, password, nickname);
     }
 

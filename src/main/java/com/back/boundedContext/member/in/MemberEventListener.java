@@ -1,7 +1,7 @@
-package com.back.boundedContext.member.event;
+package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.global.exception.DomainException;
 import com.back.shared.post.dto.CommentCreatedPayload;
 import com.back.shared.post.dto.PostCreatedPayload;
@@ -19,7 +19,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 @RequiredArgsConstructor
 public class MemberEventListener {
 
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -30,7 +30,7 @@ public class MemberEventListener {
 
         int authorId = postCreatedPayload.authorId();
 
-        Member member = memberService.findById(authorId)
+        Member member = memberFacade.findById(authorId)
                 .orElseThrow(() -> new DomainException("404-1", "회원이 존재하지 않습니다"));
 
         member.increaseActivityScore(3);
@@ -44,7 +44,7 @@ public class MemberEventListener {
 
         int authorId = commentCreatedPayload.authorId();
 
-        Member member = memberService.findById(authorId)
+        Member member = memberFacade.findById(authorId)
                 .orElseThrow(() -> new DomainException("404-1", "회원이 존재하지 않습니다"));
 
         member.increaseActivityScore(1);

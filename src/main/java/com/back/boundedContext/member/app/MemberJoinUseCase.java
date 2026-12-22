@@ -3,35 +3,31 @@ package com.back.boundedContext.member.app;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.exception.DomainException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
+/**
+ * 회원 가입을 처리하는 유스케이스입니다.
+ */
 @Service
-public class MemberService {
+@RequiredArgsConstructor
+public class MemberJoinUseCase {
     private final MemberRepository memberRepository;
 
-    public MemberService(MemberRepository memberRepository) {
-        this.memberRepository = memberRepository;
-    }
-
-    public long count() {
-        return memberRepository.count();
-    }
-
+    /**
+     * 사용자 이름의 중복 여부를 확인한 후 신규 회원을 등록합니다.
+     *
+     * @param username 사용자 이름
+     * @param password 비밀번호
+     * @param nickname 닉네임
+     * @return 등록된 회원
+     * @throws DomainException 이미 존재하는 사용자 이름인 경우
+     */
     public Member join(String username, String password, String nickname) {
-        findByUsername(username).ifPresent(m -> {
+        memberRepository.findByUsername(username).ifPresent(m -> {
             throw new DomainException("409-1", "이미 존재하는 username 입니다.");
         });
 
         return memberRepository.save(new Member(username, password, nickname));
-    }
-
-    public Optional<Member> findByUsername(String username) {
-        return memberRepository.findByUsername(username);
-    }
-
-    public Optional<Member> findById(int id) {
-        return memberRepository.findById(id);
     }
 }

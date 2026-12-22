@@ -1,7 +1,7 @@
-package com.back.boundedContext.member.listener;
+package com.back.boundedContext.member.in.listener;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
+import com.back.boundedContext.member.domain.entity.Member;
+import com.back.boundedContext.member.app.service.MemberService;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -19,17 +19,17 @@ public class MemberEventListener {
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
-    public void handle(PostCreatedEvent event) {
-        Member member = memberService.findById(event.getCreatorId()).get();
-
-        member.increaseActivityScore(3);
+    public void consumePostCreatedEvent(PostCreatedEvent event) {
+        memberService
+                .findById(event.getCreatorId())
+                .ifPresent(member -> member.increaseActivityScore(3));
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
-    public void handle(PostCommentCreatedEvent event) {
-        Member member = memberService.findById(event.getCreatorId()).get();
-
-        member.increaseActivityScore(1);
+    public void consumePostCommentCreatedEvent(PostCommentCreatedEvent event) {
+        memberService
+                .findById(event.getCreatorId())
+                .ifPresent(member -> member.increaseActivityScore(1));
     }
 }

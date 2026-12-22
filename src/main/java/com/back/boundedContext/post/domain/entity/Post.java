@@ -1,6 +1,6 @@
-package com.back.boundedContext.post.entity;
+package com.back.boundedContext.post.domain.entity;
 
-import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.domain.entity.Member;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import jakarta.persistence.Column;

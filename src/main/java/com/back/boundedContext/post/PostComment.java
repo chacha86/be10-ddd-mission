@@ -1,6 +1,7 @@
 package com.back.entity;
 
 
+import com.back.boundedContext.member.Member;
 import com.back.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,16 +12,17 @@ import static jakarta.persistence.FetchType.LAZY;
 
 @Entity
 @NoArgsConstructor
-public class Post extends BaseIdAndTime {
+public class PostComment extends BaseIdAndTime {
+    @ManyToOne(fetch = LAZY)
+    private Post post;
     @ManyToOne(fetch = LAZY)
     private Member author;
-    private String title;
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(columnDefinition = "TEXT")
     private String content;
 
-    public Post(Member author, String title, String content) {
+    public PostComment(Post post, Member author, String content) {
+        this.post = post;
         this.author = author;
-        this.title = title;
         this.content = content;
     }
 }

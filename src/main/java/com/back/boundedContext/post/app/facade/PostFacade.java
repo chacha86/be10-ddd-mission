@@ -1,36 +1,26 @@
 package com.back.boundedContext.post.app.facade;
 
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.app.usecase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
-
-import com.back.global.eventPublisher.EventPublisher;
-import com.back.shared.post.dto.PostDto;
-import com.back.shared.post.event.PostCreatedEvent;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class PostFacade {
     private final PostRepository postRepository;
-    private final EventPublisher eventPublisher;
+    private final PostWriteUseCase postWriteUseCase;
 
+    @Transactional
+    public Post write(Member author, String title, String content) {
+        return postWriteUseCase.write(author, title, content);
+    }
     public long count() {
         return postRepository.count();
-    }
-
-    public Post write(Member author, String title, String content) {
-        Post post = postRepository.save(new Post(author, title, content));
-
-        eventPublisher.publish(
-                new PostCreatedEvent(
-                        new PostDto(post)
-                )
-        );
-
-        return post;
     }
 
     public Optional<Post> findById(int id) {

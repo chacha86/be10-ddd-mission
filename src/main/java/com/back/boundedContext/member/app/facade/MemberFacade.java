@@ -3,6 +3,7 @@ package com.back.boundedContext.member.app.facade;
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ public class MemberFacade {
 	private final MemberJoinUseCase memberJoinUseCase;
 
 
+	@Transactional
 	public Member join(String username, String password, String nickname) {
 		return memberJoinUseCase.join(username, password, nickname);
 	}

@@ -1,4 +1,4 @@
-package com.back.boundedContext.member.entity;
+package com.back.boundedContext.member.domain.entity;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;

@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.app.facade;
 
-import com.back.boundedContext.member.app.useCase.MemberJoinUserCase;
+import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,11 +12,11 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class MemberFacade {
 	private final MemberRepository memberRepository;
-	private final MemberJoinUserCase memberJoinUserCase;
+	private final MemberJoinUseCase memberJoinUseCase;
 
 
 	public Member join(String username, String password, String nickname) {
-		return memberJoinUserCase.join(username, password, nickname);
+		return memberJoinUseCase.join(username, password, nickname);
 	}
 
 	public long count() {

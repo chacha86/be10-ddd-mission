@@ -17,6 +17,7 @@ public class PostComment extends BaseIdAndTime {
     private Member author;
     @Column(columnDefinition = "TEXT")
     private String content;
+
     public PostComment(Post post, Member author, String content) {
         this.post = post;
         this.author = author;

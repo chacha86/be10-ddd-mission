@@ -1,8 +1,9 @@
-package com.back.entity;
+package com.back.boundedContext.member.entity;
 
-import com.back.jpa.entity.BaseIdAndTime;
+import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
@@ -11,6 +12,7 @@ public class Member extends BaseIdAndTime {
     @Column(unique = true)
     private String username;
     private String password;
+    @Getter
     private String nickname;
     private int activityScore;
 

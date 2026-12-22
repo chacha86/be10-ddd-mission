@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.entity.Member;
 import com.back.boundedContext.post.domain.entity.Post;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 

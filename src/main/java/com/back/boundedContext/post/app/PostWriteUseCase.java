@@ -7,6 +7,7 @@ import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -21,6 +22,7 @@ public class PostWriteUseCase {
         return postRepository.count();
     }
 
+    @Transactional
     public Post write(Member author, String title, String content) {
         Post post = new Post(author, title, content);
 
@@ -29,6 +31,8 @@ public class PostWriteUseCase {
         return postRepository.save(post);
     }
 
+
+    @Transactional(readOnly = true)
     public Optional<Post> findById(int id) {
         return postRepository.findById(id);
     }

@@ -1,7 +1,9 @@
-package com.back.boundedContext.member.eventListener;
+package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.MemberService;
+import com.back.shared.post.dto.PostCommentDto;
+import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -17,18 +19,25 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 public class MemberEventListener {
     private final MemberService memberService;
 
+    /*업무 로직*/
+    
+    // 글 작성
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCreatedEvent event) {
-        Member member = memberService.findById(event.getPost().getAuthorId()).get();
+        PostDto postDto = event.getPostDto();
+        Member member = memberService.findById(postDto.getAuthorId()).get();
 
         member.increaseActivityScore(3);
     }
 
+    // 댓글 작섣
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event) {
-        Member member = memberService.findById(event.getPostComment().getAuthorId()).get();
+        PostCommentDto postCommentDto = event.getPostComment();
+
+        Member member = memberService.findById(postCommentDto.getAuthorId()).get();
 
         member.increaseActivityScore(1);
     }

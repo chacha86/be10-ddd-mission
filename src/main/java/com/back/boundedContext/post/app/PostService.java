@@ -1,11 +1,12 @@
-package com.back.boundedContext.post.service;
+package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.post.repository.PostRepository;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,9 +22,13 @@ public class PostService {
         return postRepository.count();
     }
 
+    @Transactional
     public Post write(Member author, String title, String content) {
+
+        // 글 작성
         Post post = postRepository.save(new Post(author, title, content));
 
+        // 이벤트 발행 (퍼블리셔에게 알림)
         eventPublisher.publish(
                 new PostCreatedEvent(
                         new PostDto(post)

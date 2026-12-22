@@ -1,4 +1,44 @@
 package com.back.entity;
 
-public class Post {
+import com.back.jpa.entity.BaseIdAndTime;
+import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static jakarta.persistence.CascadeType.PERSIST;
+import static jakarta.persistence.CascadeType.REMOVE;
+
+@NoArgsConstructor
+@Entity
+public class Post extends BaseIdAndTime {
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  private Member author;
+  private String title;
+
+  @OneToMany(mappedBy = "post", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
+  private List<PostComment> comments = new ArrayList<>();
+
+  @Column(columnDefinition = "LONGTEXT")
+  private String content;
+
+  public Post(Member author, String title, String content) {
+    this.author = author;
+    this.title = title;
+    this.content = content;
+  }
+
+  public PostComment addComment(Member author, String content) {
+    PostComment postComment = new PostComment(this, author, content);
+
+    comments.add(postComment);
+
+    return postComment;
+  }
+
+  public boolean hasComments() {
+    return !comments.isEmpty();
+  }
 }

@@ -1,7 +1,7 @@
 package com.back.service;
 
 import com.back.exception.DomainException;
-import com.back.jpa.entity.Member;
+import com.back.entity.Member;
 import com.back.repository.MemberRepository;
 import org.springframework.stereotype.Service;
 

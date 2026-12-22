@@ -1,6 +1,6 @@
 package com.back.repository;
 
-import com.back.jpa.entity.Member;
+import com.back.entity.Member;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

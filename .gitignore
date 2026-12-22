@@ -39,3 +39,5 @@ out/
 *.mv.db
 *.trace.db
 *.lock.db
+
+.env

@@ -1,0 +1,21 @@
+package com.back.boundedContext.member.domain;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+
+public class MemberPolicy {
+    private static final int PASSWORD_CHANGE_DAYS = 90;
+
+    int getNeedToChangePasswordDays(){
+        return PASSWORD_CHANGE_DAYS;
+    }
+
+    boolean isNeedToChangePassword(LocalDateTime lastChangeDate){
+        if (lastChangeDate == null) return true;
+        return lastChangeDate.plusDays(PASSWORD_CHANGE_DAYS).isBefore(LocalDateTime.now());
+    }
+
+    Duration getNeedToChangePasswordPeriod(){
+        return Duration.ofDays(PASSWORD_CHANGE_DAYS);
+    }
+}

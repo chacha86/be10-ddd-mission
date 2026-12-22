@@ -1,4 +1,4 @@
-package com.back.boundedContext.post.app;
+package com.back.boundedContext.post.app.usecase;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
@@ -8,21 +8,13 @@ import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class PostService {
+public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
 
-    public long count() {
-        return postRepository.count();
-    }
-
-    @Transactional
     public Post write(Member author, String title, String content) {
 
         // 글 작성
@@ -31,12 +23,6 @@ public class PostService {
         // 글 작성 이벤트 발행(퍼블리셔에게 알림)
         eventPublisher.publish(new PostCreatedEvent(new PostDto(post)));
 
-
         return post;
-    }
-
-
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
     }
 }

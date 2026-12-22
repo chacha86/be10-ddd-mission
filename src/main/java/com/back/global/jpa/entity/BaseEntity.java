@@ -1,5 +1,6 @@
 package com.back.global.jpa.entity;
 
+import com.back.global.config.GlobalConfig;
 import com.back.global.eventPublisher.EventPublisher;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
@@ -21,6 +22,6 @@ public abstract class BaseEntity {
     }
 
     protected void publishEvent(Object event) {
-        EventPublisher.publish(event);
+        GlobalConfig.getEventPublisher().publish(event);
     }
 }

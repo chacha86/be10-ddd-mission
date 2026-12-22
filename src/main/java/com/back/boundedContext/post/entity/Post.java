@@ -1,7 +1,8 @@
-package com.back.entity;
+package com.back.boundedContext.post.entity;
 
 
-import com.back.jpa.entity.BaseIdAndTime;
+import com.back.boundedContext.member.entity.Member;
+import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -36,7 +37,9 @@ public class Post extends BaseIdAndTime {
         PostComment postComment = new PostComment(this, author, content);
 
         comments.add(postComment);
+
         author.increaseActivityScore(1);
+
         return postComment;
     }
 

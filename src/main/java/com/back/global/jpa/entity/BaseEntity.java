@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Getter
-// 모든 엔티티들의 조상
+// 모든 엔티티의 공통 상위 클래스입니다.
 public abstract class BaseEntity {
     public abstract int getId();
 

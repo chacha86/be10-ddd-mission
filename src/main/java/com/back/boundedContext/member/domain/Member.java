@@ -22,7 +22,13 @@ public class Member extends BaseIdAndTime {
         this.nickname = nickname;
     }
 
-    public void increaseActivityScore(int score) {
-        this.activityScore += score;
+    /**
+     * 회원의 활동 점수를 입력받은 만큼 증가시킵니다.
+     *
+     * @param score 추가할 활동 점수
+     * @return 합산 후 회원의 활동 점수
+     */
+    public int increaseActivityScore(int score) {
+        return this.activityScore += score;
     }
 }

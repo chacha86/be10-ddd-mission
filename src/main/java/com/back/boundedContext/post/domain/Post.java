@@ -37,6 +37,14 @@ public class Post extends BaseIdAndTime {
         this.content = content;
     }
 
+    /**
+     * 게시글에 댓글을 추가하고 댓글 생성 이벤트를 발행합니다.
+     * {@code Post}는 Aggregate Root로서 게시글과 댓글의 양방향 연관관계를 관리합니다.
+     *
+     * @param author 댓글 작성자
+     * @param content 댓글 내용
+     * @return 생성된 댓글 엔티티
+     */
     public PostComment addComment(Member author, String content) {
         PostComment postComment = new PostComment(this, author, content);
 
@@ -47,6 +55,11 @@ public class Post extends BaseIdAndTime {
         return postComment;
     }
 
+    /**
+     * 게시글에 댓글이 있는지 확인합니다.
+     *
+     * @return 댓글이 하나 이상 있으면 {@code true}
+     */
     public boolean hasComments() {
         return !comments.isEmpty();
     }

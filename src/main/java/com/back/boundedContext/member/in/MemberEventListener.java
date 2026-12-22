@@ -12,13 +12,18 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import static org.springframework.transaction.annotation.Propagation.REQUIRES_NEW;
 import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMIT;
 
+/**
+ * 다른 도메인에서 전달받은 이벤트를 처리합니다.
+ */
 @Component
 @RequiredArgsConstructor
 public class MemberEventListener {
     private final MemberFacade memberFacade;
 
     /**
-     * 게시글 생성 이벤트 리스너로, 게시글 생성 후 일어날 동작들을 정의한다.
+     * 게시글 등록이 완료된 후(AFTER_COMMIT) 작성자에게 활동 점수를 지급합니다.
+     * 게시글 등록과 별도의 트랜잭션(REQUIRES_NEW)으로 동작하여 게시글 등록에 영향을 주지 않습니다.
+     *
      * @param event 게시글 생성 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
@@ -26,21 +31,21 @@ public class MemberEventListener {
     public void handle(PostCreatedEvent event) {
         Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
 
-        // 회원 점수 증가
         member.increaseActivityScore(3);
         System.out.println("::: 게시글 생성 :::\n생성자Id > "+event.getPost().getAuthorId());
     }
 
     /**
-     * 게시글 댓글 생성 이벤트 리스너로, 댓글 생성 후 일어날 동작들을 정의한다.
-     * @param event 게시글 댓글 생성 이벤트
+     * 댓글 등록이 완료된 후(AFTER_COMMIT) 작성자에게 활동 점수를 지급합니다.
+     * 댓글 등록과 별도의 트랜잭션(REQUIRES_NEW)으로 동작하여 댓글 등록에 영향을 주지 않습니다.
+     *
+     * @param event 댓글 생성 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event) {
         Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
 
-        // 회원 점수 증가
         member.increaseActivityScore(1);
         System.out.println("::: 댓글 생성 :::\n생성자Id > "+event.getPostComment().getAuthorId());
     }

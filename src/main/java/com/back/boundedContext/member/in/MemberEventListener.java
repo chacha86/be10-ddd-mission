@@ -1,11 +1,10 @@
-package com.back.boundedContext.member.eventListener;
+package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,13 +17,13 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 @Service
 @RequiredArgsConstructor
 public class MemberEventListener {
-	private final MemberService memberService;
+	private final MemberFacade memberFacade;
 
-	@EventListener
+	// 발행한 쪽에서 커밋을 한 다음에 트랜잭션을 시작해라
 	@TransactionalEventListener(phase = AFTER_COMMIT)
 	@Transactional(propagation = REQUIRES_NEW)
 	public void handle(PostCreatedEvent event) {
-		Member member = memberService.findById(event.getPost().getAuthorId()).get();
+		Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
 
 		member.increaseActivityScore(3);
 	}
@@ -32,7 +31,7 @@ public class MemberEventListener {
 	@TransactionalEventListener(phase = AFTER_COMMIT)
 	@Transactional(propagation = REQUIRES_NEW)
 	public void handle(PostCommentCreatedEvent event) {
-		Member member = memberService.findById(event.getPostComment().getAuthorId()).get();
+		Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
 
 		member.increaseActivityScore(1);
 	}

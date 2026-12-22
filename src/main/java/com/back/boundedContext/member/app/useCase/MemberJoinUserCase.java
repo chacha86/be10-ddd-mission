@@ -1,23 +1,18 @@
-package com.back.boundedContext.member.service;
+package com.back.boundedContext.member.app.useCase;
 
-import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.exception.DomainException;
-import com.back.boundedContext.member.repository.MemberRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
-public class MemberService {
+@RequiredArgsConstructor
+public class MemberJoinUserCase {
+
 	private final MemberRepository memberRepository;
-
-	public MemberService(MemberRepository memberRepository) {
-		this.memberRepository = memberRepository;
-	}
-
-	public long count() {
-		return memberRepository.count();
-	}
 
 	public Member join(String username, String password, String nickname) {
 		findByUsername(username).ifPresent(m -> {
@@ -29,9 +24,5 @@ public class MemberService {
 
 	public Optional<Member> findByUsername(String username) {
 		return memberRepository.findByUsername(username);
-	}
-
-	public Optional<Member> findById(int id) {
-		return memberRepository.findById(id);
 	}
 }

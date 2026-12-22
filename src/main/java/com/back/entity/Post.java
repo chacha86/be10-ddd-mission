@@ -35,6 +35,7 @@ public class Post extends BaseIdAndTime {
     public PostComment addComment(Member author, String content) {
         PostComment postComment = new PostComment(this, author, content);
 
+        author.increaseActivityScore(1);
         comments.add(postComment);
 
         return postComment;

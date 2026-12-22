@@ -1,15 +1,11 @@
-package com.back.boundedContext.member.eventListener;
+package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.shared.post.dto.PostDto;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
-import org.springframework.context.event.EventListener;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
 
@@ -21,12 +17,12 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 @RequiredArgsConstructor
 public class MemberEventListener {
 
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCreatedEvent event){
-        Member member = memberService.findById(event.getPostDto().getAuthorId()).get();
+        Member member = memberFacade.findById(event.getPostDto().getAuthorId()).get();
 
         member.increaseActivityScore(3);
     }
@@ -34,7 +30,7 @@ public class MemberEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event){
-        Member member = memberService.findById(event.getPostComment().getAuthorId()).get();
+        Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
 
         member.increaseActivityScore(1);
     }

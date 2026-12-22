@@ -1,8 +1,8 @@
-package com.back.boundedContext.post.service;
+package com.back.boundedContext.post.app.facade;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.post.repository.PostRepository;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
@@ -13,7 +13,7 @@ import com.back.shared.post.event.PostCreatedEvent;
 
 @Service
 @RequiredArgsConstructor
-public class PostService {
+public class PostFacade {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
 

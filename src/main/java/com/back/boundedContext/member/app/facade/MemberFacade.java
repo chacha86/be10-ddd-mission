@@ -1,17 +1,17 @@
-package com.back.boundedContext.member.service;
+package com.back.boundedContext.member.app.facade;
 
-import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.domain.Member;
 import com.back.global.exception.DomainException;
-import com.back.boundedContext.member.repository.MemberRepository;
+import com.back.boundedContext.member.out.MemberRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
-public class MemberService {
+public class MemberFacade {
     private final MemberRepository memberRepository;
 
-    public MemberService(MemberRepository memberRepository) {
+    public MemberFacade(MemberRepository memberRepository) {
         this.memberRepository = memberRepository;
     }
 

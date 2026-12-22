@@ -11,14 +11,16 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class MemberServiceFacade {
+public class MemberFacade {
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;
 
+    @Transactional
     public Member join(String username, String password, String nickname) {
         return memberJoinUseCase.join(username, password, nickname);
     }
 
+    @Transactional(readOnly = true)
     public long count() {
         return memberRepository.count();
     }

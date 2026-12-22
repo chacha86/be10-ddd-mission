@@ -1,4 +1,4 @@
-package com.back.boundedContext.post.app;
+package com.back.boundedContext.post.app.usdCase;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
@@ -16,7 +16,6 @@ public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
 
-    @Transactional
     public Post write(Member author, String title, String content) {
 
         // 글 작성

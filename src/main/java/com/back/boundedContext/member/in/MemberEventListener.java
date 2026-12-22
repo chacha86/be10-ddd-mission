@@ -1,7 +1,7 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.app.facade.MemberServiceFacade;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
@@ -17,7 +17,7 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 @Component
 @RequiredArgsConstructor
 public class MemberEventListener {
-    private final MemberServiceFacade memberServiceFacade;
+    private final MemberFacade memberServiceFacade;
 
     /*업무 로직*/
     

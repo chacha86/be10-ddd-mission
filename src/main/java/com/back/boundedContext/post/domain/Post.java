@@ -1,5 +1,5 @@
-package com.back.boundedContext.post.entity;
-import com.back.boundedContext.member.entity.Member;
+package com.back.boundedContext.post.domain;
+import com.back.boundedContext.member.domain.Member;
 import com.back.global.entity.BaseIdAndTime;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.dto.PostCommentDto;

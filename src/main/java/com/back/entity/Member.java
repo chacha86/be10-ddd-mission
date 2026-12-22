@@ -12,10 +12,14 @@ public class Member extends BaseIdAndTime { //공통적인 내용인 생성 id�
     private String username;
     private String password;
     private String nickname;
+    private int activityScore;
 
     public Member(String username, String password, String nickname) {
         this.username = username;
         this.password = password;
         this.nickname = nickname;
+    }
+    public int increaseActivityScore(int amount) {
+        return this.activityScore += amount;
     }
 }

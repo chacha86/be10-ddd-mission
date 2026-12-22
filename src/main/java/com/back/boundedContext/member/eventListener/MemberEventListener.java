@@ -1,0 +1,39 @@
+package com.back.boundedContext.member.eventListener;
+
+
+import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.service.MemberService;
+import com.back.shared.post.event.PostCommentCreatedEvent;
+import com.back.shared.post.event.PostCreatedEvent;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.event.TransactionalEventListener;
+
+import static org.springframework.transaction.annotation.Propagation.REQUIRES_NEW;
+import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMIT;
+
+//shared에 영향을 안주기 위해 member패키지에 저장
+@Component
+@RequiredArgsConstructor
+public class MemberEventListener {
+    private final MemberService memberService;
+
+    //글작성
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(PostCreatedEvent event) {
+        Member member = memberService.findById(event.getPost().getAuthorId()).get();
+
+        member.increaseActivityScore(3);
+    }
+
+    //댓글작성
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(PostCommentCreatedEvent event) {
+        Member member = memberService.findById(event.getPostComment().getAuthorId()).get();
+
+        member.increaseActivityScore(1);
+    }
+}

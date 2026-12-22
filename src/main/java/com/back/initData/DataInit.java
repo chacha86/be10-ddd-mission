@@ -51,6 +51,7 @@ public class DataInit {
         @Transactional
         public void makeBasePosts() {
             if (postService.count() > 0) return;
+            // hihi
 
             Member user1Member = memberService.findByUsername("user1").get();
             Member user2Member = memberService.findByUsername("user2").get();

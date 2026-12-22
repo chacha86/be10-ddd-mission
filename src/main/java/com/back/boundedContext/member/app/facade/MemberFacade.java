@@ -3,9 +3,9 @@ package com.back.boundedContext.member.app.facade;
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 

@@ -36,7 +36,8 @@ out/
 ### VS Code ###
 .vscode/
 
-### H2 DB ###
-*.mv.db
-*.trace.db
-*.lock.db
+
+### Custom ###
+db_dev.mv.db
+db_dev.trace.db
+.env

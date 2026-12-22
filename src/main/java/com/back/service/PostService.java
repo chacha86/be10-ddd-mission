@@ -4,8 +4,11 @@ import com.back.entity.Member;
 import com.back.entity.Post;
 import com.back.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,5 +28,9 @@ public class PostService {
     public long count() {
 
         return postRepository.count();
+    }
+
+    public List<Post> findAll() {
+        return postRepository.findAll(Sort.by("id"));
     }
 }

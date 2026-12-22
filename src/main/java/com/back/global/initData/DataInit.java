@@ -1,9 +1,10 @@
 package com.back.global.initData;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.post.service.PostService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.member.app.facade.MemberFacade;
+import com.back.boundedContext.post.app.query.PostQueryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -18,13 +19,15 @@ import java.util.List;
 public class DataInit {
 
     private final DataInit self;
-    private final MemberService memberService;
-    private final PostService postService;
+    private final MemberFacade memberFacade;
+    private final PostWriteUseCase postWriteUseCase;
+    private final PostQueryService postQueryService;
 
-    public DataInit(@Lazy DataInit self, MemberService memberService, PostService postService) {
+    public DataInit(@Lazy DataInit self, MemberFacade memberFacade, PostWriteUseCase postWriteUseCase, PostQueryService postQueryService) {
         this.self = self;
-        this.memberService = memberService;
-        this.postService = postService;
+        this.memberFacade = memberFacade;
+        this.postWriteUseCase = postWriteUseCase;
+        this.postQueryService = postQueryService;
     }
 
     @Bean
@@ -38,39 +41,37 @@ public class DataInit {
 
     @Transactional
     public void makeBaseMembers() {
-        if (memberService.count() > 0) return;
+        if (memberFacade.count() > 0) return;
 
-        Member systemMember = memberService.join("system", "1234", "시스템");
-        Member holdingMember = memberService.join("holding", "1234", "홀딩");
-        Member adminMember = memberService.join("admin", "1234", "관리자");
-        Member user1Member = memberService.join("user1", "1234", "유저1");
-        Member user2Member = memberService.join("user2", "1234", "유저2");
-        Member user3Member = memberService.join("user3", "1234", "유저3");
+        Member systemMember = memberFacade.join("system", "1234", "시스템");
+        Member holdingMember = memberFacade.join("holding", "1234", "홀딩");
+        Member adminMember = memberFacade.join("admin", "1234", "관리자");
+        Member user1Member = memberFacade.join("user1", "1234", "유저1");
+        Member user2Member = memberFacade.join("user2", "1234", "유저2");
+        Member user3Member = memberFacade.join("user3", "1234", "유저3");
 
     }
 
     @Transactional
     public void makeBasePosts() {
 
-        if (postService.count() > 0) return;
+        Member user1 = memberFacade.findByUsername("user1").orElseThrow();
+        Member user2 = memberFacade.findByUsername("user2").orElseThrow();
+        Member user3 = memberFacade.findByUsername("user3").orElseThrow();
 
-        Member user1 = memberService.findByUsername("user1").orElseThrow();
-        Member user2 = memberService.findByUsername("user2").orElseThrow();
-        Member user3 = memberService.findByUsername("user3").orElseThrow();
+        postWriteUseCase.write(user1, "제목1", "내용1");
+        postWriteUseCase.write(user1, "제목2", "내용2");
+        postWriteUseCase.write(user1, "제목3", "내용3");
 
-        postService.write(user1, "제목1", "내용1");
-        postService.write(user1, "제목2", "내용2");
-        postService.write(user1, "제목3", "내용3");
+        postWriteUseCase.write(user2, "제목4", "내용4");
+        postWriteUseCase.write(user2, "제목5", "내용5");
 
-        postService.write(user2, "제목4", "내용4");
-        postService.write(user2, "제목5", "내용5");
-
-        postService.write(user3, "제목6", "내용6");
+        postWriteUseCase.write(user3, "제목6", "내용6");
     }
 
     @Transactional
     public void makeBaseComments() {
-        List<Post> posts = postService.findAll();
+        List<Post> posts = postQueryService.findAll();
 
         Post post1 = posts.get(0);
         Post post2 = posts.get(1);
@@ -79,9 +80,9 @@ public class DataInit {
 
         if (!post1.getCommentList().isEmpty()) return;
 
-        Member user1 = memberService.findByUsername("user1").orElseThrow();
-        Member user2 = memberService.findByUsername("user2").orElseThrow();
-        Member user3 = memberService.findByUsername("user3").orElseThrow();
+        Member user1 = memberFacade.findByUsername("user1").orElseThrow();
+        Member user2 = memberFacade.findByUsername("user2").orElseThrow();
+        Member user3 = memberFacade.findByUsername("user3").orElseThrow();
 
         post1.addComment(user1, "댓글1");
         post1.addComment(user2, "댓글2");

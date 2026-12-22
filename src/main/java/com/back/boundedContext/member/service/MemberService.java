@@ -20,6 +20,7 @@ public class MemberService {
     }
 
     public Member join(String username, String password, String nickname) {
+
         findByUsername(username).ifPresent(m -> {
             throw new DomainException("409-1", "이미 존재하는 username 입니다.");
         });
@@ -29,5 +30,9 @@ public class MemberService {
 
     public Optional<Member> findByUsername(String username) {
         return memberRepository.findByUsername(username);
+    }
+
+    public Optional<Member> findById(int authorId) {
+        return memberRepository.findById(authorId);
     }
 }

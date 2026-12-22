@@ -8,6 +8,7 @@ import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -21,6 +22,7 @@ public class PostService {
         return postRepository.count();
     }
 
+    @Transactional
     public Post write(Member author, String title, String content) {
 
         // 글 작성

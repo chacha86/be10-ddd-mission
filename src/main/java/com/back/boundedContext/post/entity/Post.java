@@ -1,6 +1,7 @@
-package com.back.entity;
+package com.back.boundedContext.post.entity;
 
-import com.back.jpa.entity.BaseIdAndTime;
+import com.back.boundedContext.member.entity.Member;
+import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -13,10 +14,6 @@ import java.util.List;
 import static jakarta.persistence.CascadeType.PERSIST;
 import static jakarta.persistence.CascadeType.REMOVE;
 import static jakarta.persistence.FetchType.LAZY;
-
-/*
-어그리게티의 규칙을 하나로 모아야 한다. 규칙을 모으지 않을 시 누락 발생 가능성이 있다.(ex: 투표라는 어그리게티에서 어떤투표의 엔티티에서 규칙이 누락된 경우가 있기 때문에 마감이라는 규칙을 만듦)
-*/
 
 @Entity
 @NoArgsConstructor

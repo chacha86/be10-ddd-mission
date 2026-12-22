@@ -1,0 +1,11 @@
+{"event":"SessionStart","tool":null,"source":"startup","agent":null,"at":"2026-12-22T00:48:27.748Z"}
+{"event":"UserPromptSubmit","tool":null,"source":null,"agent":null,"at":"2026-12-22T00:48:28.056Z"}
+{"event":"PreToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:34.000Z"}
+{"event":"PostToolUseFailure","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:35.425Z"}
+{"event":"PreToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:35.466Z"}
+{"event":"PostToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:35.774Z"}
+{"event":"PreToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:49.193Z"}
+{"event":"PostToolUseFailure","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:49.844Z"}
+{"event":"PreToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:56.553Z"}
+{"event":"PostToolUse","tool":"Bash","source":null,"agent":null,"at":"2026-12-22T00:48:56.718Z"}
+{"event":"Stop","tool":null,"source":null,"agent":null,"at":"2026-12-22T00:49:06.102Z"}

@@ -1,8 +1,8 @@
-package com.back.boundedContext.post.service;
+package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.post.entity.Post;
-import com.back.boundedContext.post.repository.PostRepository;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
@@ -25,7 +25,7 @@ public class PostService {
         // 글 작성
         Post post = postRepository.save(new Post(author, title, content));
 
-        // 이벤트 발행 (퍼블리셔에게 알림)
+        // 이벤트 퍼블리셔를 통해 게시글 생성 이벤트 발행
         eventPublisher.publish(
                 new PostCreatedEvent(
                         new PostDto(post)

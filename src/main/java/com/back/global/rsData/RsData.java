@@ -1,9 +1,9 @@
 package com.back.global.rsData;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
+@AllArgsConstructor
 @Getter
 public class RsData<T> {
     private final String resultCode;

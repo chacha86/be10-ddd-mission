@@ -1,4 +1,4 @@
-package com.back.global.global.initData;
+package com.back.global.initData;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;

@@ -1,7 +1,6 @@
 package com.back.boundedContext.member.domain;
 
 import com.back.shared.member.domain.SourceMember;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -12,11 +11,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Getter
 public class Member extends SourceMember {
-	@Column(unique = true)
-	private String username;
-	private String password;
-	private String nickname;
-	private int activityScore;
 
 	public Member(String username, String password, String nickname) {
 		super(username, password, nickname);

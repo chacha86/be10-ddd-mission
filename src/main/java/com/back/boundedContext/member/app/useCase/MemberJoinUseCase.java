@@ -15,9 +15,13 @@ public class MemberJoinUseCase {
 
     public RsData<Member> join(String username, String password, String nickname) {
 
-        memberRepository.findByUsername(username).ifPresent(m -> {
+//        memberRepository.findByUsername(username).ifPresent(m -> {
+//            throw new DomainException("409-1", "이미 존재하는 username 입니다.");
+//        });
+
+        if (memberRepository.existsByUsername(username)) {
             throw new DomainException("409-1", "이미 존재하는 username 입니다.");
-        });
+        }
 
         Member joinMember = memberRepository.save(new Member(username, password, nickname));
 

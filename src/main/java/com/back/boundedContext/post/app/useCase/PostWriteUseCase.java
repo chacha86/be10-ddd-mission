@@ -1,5 +1,7 @@
 package com.back.boundedContext.post.app.useCase;
 
+import com.back.boundedContext.member.SecureTipProvider;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
@@ -17,6 +19,7 @@ public class PostWriteUseCase {
 
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final SecureTipProvider secureTipProvider;
 
     @Transactional
     public RsData<Post> write(Member author, String title, String content) {
@@ -30,10 +33,14 @@ public class PostWriteUseCase {
                 )
         );
 
+        String randomSecureTip = secureTipProvider.getRandomSecureTip();
+
         return new RsData<>(
                 "201-1",
-                "게시글이 작성되었습니다.",
+                "%d번 글이 생성되었습니다. 보안 팁 : %s."
+                        .formatted(post.getId(), randomSecureTip),
                 post
         );
     }
+
 }

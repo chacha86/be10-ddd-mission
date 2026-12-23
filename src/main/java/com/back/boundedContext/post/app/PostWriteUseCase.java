@@ -1,6 +1,6 @@
 package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.shared.member.out.MemberApiClient;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
@@ -19,7 +19,7 @@ public class PostWriteUseCase {
     private final MemberApiClient memberApiClient;
 
 
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
         Post post = postRepository.save(new Post(author, title, content));
 
         eventPublisher.publish(

@@ -1,4 +1,4 @@
-package com.back.shared.post.dto.post;
+package com.back.shared.post;
 
 import com.back.boundedContext.post.domain.Post;
 import lombok.Getter;

@@ -6,8 +6,8 @@ import com.back.boundedContext.post.in.PostCreatedEvent;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
-import com.back.shared.post.dto.post.PostDto;
-import com.back.shared.post.dto.member.out.MemberApiClient;
+import com.back.shared.post.PostDto;
+import com.back.shared.member.out.MemberApiClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

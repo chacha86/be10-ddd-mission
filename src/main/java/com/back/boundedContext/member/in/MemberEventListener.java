@@ -1,8 +1,8 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.service.MemberService;
-import com.back.shared.post.dto.post.PostCommentDto;
-import com.back.shared.post.dto.post.PostDto;
+import com.back.shared.post.PostCommentDto;
+import com.back.shared.post.PostDto;
 import com.back.boundedContext.post.in.PostCommentCreatedEvent;
 import com.back.boundedContext.post.in.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;

@@ -3,6 +3,7 @@ package com.back.boundedContext.member.app.facade;
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
+import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +19,7 @@ public class MemberFacade {
     private final MemberJoinUseCase memberJoinUseCase;
 
     @Transactional
-    public Member   join(String userName, String password, String nickname) {
+    public RsData<Member> join(String userName, String password, String nickname) {
         return memberJoinUseCase.join(userName, password, nickname);
     }
 

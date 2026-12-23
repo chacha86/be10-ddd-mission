@@ -7,5 +7,5 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public class PostCommentCreatedEvent {
-    private final PostCommentDto postComment;
+    private final PostCommentDto postCommentDto;
 }

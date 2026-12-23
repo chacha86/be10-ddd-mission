@@ -30,7 +30,7 @@ public class MemberEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event){
-        Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
+        Member member = memberFacade.findById(event.getPostCommentDto().getAuthorId()).get();
 
         member.increaseActivityScore(1);
     }

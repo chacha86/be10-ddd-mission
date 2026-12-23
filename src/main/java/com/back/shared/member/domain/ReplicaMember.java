@@ -4,12 +4,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 // 복제본용. BaseIdAndTimeManual이 여기로 흡수 됨
 @MappedSuperclass
 @Getter
+@Setter
 @NoArgsConstructor
 public abstract class ReplicaMember extends BaseMember {
     @Id

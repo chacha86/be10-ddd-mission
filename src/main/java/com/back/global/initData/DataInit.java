@@ -41,12 +41,12 @@ public class DataInit {
     public void makeBaseMembers() {
         if (memberFaCade.count() > 0) return;
 
-        Member systemMember = memberFaCade.join("system", "1234", "시스템");
-        Member holdingMember = memberFaCade.join("holding", "1234", "홀딩");
-        Member adminMember = memberFaCade.join("admin", "1234", "관리자");
-        Member user1Member = memberFaCade.join("user1", "1234", "유저1");
-        Member user2Member = memberFaCade.join("user2", "1234", "유저2");
-        Member user3Member = memberFaCade.join("user3", "1234", "유저3");
+        Member systemMember = memberFaCade.join("system", "1234", "시스템").getData();
+        Member holdingMember = memberFaCade.join("holding", "1234", "홀딩").getData();
+        Member adminMember = memberFaCade.join("admin", "1234", "관리자").getData();
+        Member user1Member = memberFaCade.join("user1", "1234", "유저1").getData();
+        Member user2Member = memberFaCade.join("user2", "1234", "유저2").getData();
+        Member user3Member = memberFaCade.join("user3", "1234", "유저3").getData();
     }
 
     @Transactional

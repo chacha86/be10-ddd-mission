@@ -2,6 +2,7 @@ package com.back.boundedContext.member.app.facade;
 
 import com.back.boundedContext.member.app.usecase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
@@ -35,5 +36,9 @@ public class MemberFaCade {
     @Transactional(readOnly = true)
     public long count() {
         return memberRepository.count();
+    }
+
+    public String getRandomSecureTip(){
+        return "비밀번호의 유효기간은 %d일 입니다.".formatted(MemberPolicy.PASSWORD_CHANGE_DAYS);
     }
 }

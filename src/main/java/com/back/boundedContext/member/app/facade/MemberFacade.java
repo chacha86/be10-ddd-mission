@@ -1,6 +1,7 @@
 package com.back.boundedContext.member.app.facade;
 
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
+import com.back.boundedContext.member.app.useCase.MemberUpdateActivityScoreUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.member.out.MemberRepository;
@@ -18,7 +19,13 @@ public class MemberFacade  {
 
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;
+    private final MemberUpdateActivityScoreUseCase memberUpdateActivityScoreUseCase;
     private final MemberPolicy memberPolicy;
+
+    @Transactional
+    public RsData<Member> increaseActivityScore(int memberId, int amount) {
+        return memberUpdateActivityScoreUseCase.increaseActivityScore(memberId, amount);
+    }
 
     @Transactional
     public RsData<Member> join(String userName, String password, String nickname) {

@@ -19,7 +19,7 @@ public abstract class ReplicaMember extends BaseMember {
     private LocalDateTime modifyDate;
 
     public ReplicaMember(MemberInfo memberInfo) {
-        super(memberInfo.username(), "", memberInfo.nickname());
+        super(memberInfo.username(), "", memberInfo.nickname(), memberInfo.activityScore());
 
         this.id = memberInfo.id();
         this.createDate = memberInfo.createDate();

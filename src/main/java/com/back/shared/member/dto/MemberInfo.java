@@ -10,7 +10,8 @@ public record MemberInfo(
         LocalDateTime createDate,
         LocalDateTime modifyDate,
         String username,
-        String nickname
+        String nickname,
+        int activityScore
 ) {
     public static MemberInfo fromMember(SourceMember member) {
         return new MemberInfo(
@@ -18,7 +19,9 @@ public record MemberInfo(
                 member.getCreateDate(),
                 member.getModifyDate(),
                 member.getUsername(),
-                member.getNickname()
+                member.getNickname(),
+                member.getActivityScore()
         );
     }
+
 }

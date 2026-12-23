@@ -33,7 +33,7 @@ public class MemberEventListener {
         Member member = memberFacade.findById(authorId)
                 .orElseThrow(() -> new DomainException("404-1", "회원이 존재하지 않습니다"));
 
-        member.increaseActivityScore(3);
+        memberFacade.increaseActivityScore(authorId, 3);
     }
 
     @EventListener
@@ -42,11 +42,12 @@ public class MemberEventListener {
         CommentCreatedPayload commentCreatedPayload =
                 commentCreatedEvent.getCommentCreatedPayload();
 
+
         int authorId = commentCreatedPayload.authorId();
 
         Member member = memberFacade.findById(authorId)
                 .orElseThrow(() -> new DomainException("404-1", "회원이 존재하지 않습니다"));
 
-        member.increaseActivityScore(1);
+        memberFacade.increaseActivityScore(authorId, 1);
     }
 }

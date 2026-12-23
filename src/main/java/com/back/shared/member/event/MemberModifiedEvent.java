@@ -1,11 +1,12 @@
-package com.back.shared.post.event;
+package com.back.shared.member.event;
 
 import com.back.shared.member.dto.MemberInfo;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-@Getter
 @RequiredArgsConstructor
-public class MemberJoinedEvent {
+@Getter
+public class MemberModifiedEvent {
+
     private final MemberInfo memberInfo;
 }

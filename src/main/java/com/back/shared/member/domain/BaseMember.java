@@ -3,7 +3,6 @@ package com.back.shared.member.domain;
 import com.back.global.jpa.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -19,9 +18,14 @@ public abstract class BaseMember extends BaseEntity {
     private int activityScore;
 
     public BaseMember(String username, String password, String nickname) {
+        this(username, password, nickname, 0);
+    }
+
+    public BaseMember(String username, String password, String nickname, int activityScore) {
         this.username = username;
         this.password = password;
         this.nickname = nickname;
+        this.activityScore = activityScore;
     }
 
     protected int increaseActivityScore(int amount) {

@@ -1,12 +1,14 @@
 package com.back.boundedContext.member.entity;
 
-import com.back.global.jpa.BaseIdAndTime;
+import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 @Entity
+@Getter
 public class Member extends BaseIdAndTime {
 
     private int activityScore = 0;

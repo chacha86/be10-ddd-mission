@@ -1,12 +1,14 @@
 package com.back.boundedContext.post.entity;
 
 import com.back.boundedContext.member.entity.Member;
-import com.back.global.jpa.BaseIdAndTime;
+import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
 @NoArgsConstructor
+@Getter
 public class PostComment extends BaseIdAndTime {
 
   @ManyToOne(fetch = FetchType.LAZY)

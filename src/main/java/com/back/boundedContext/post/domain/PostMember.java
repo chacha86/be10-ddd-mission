@@ -18,7 +18,8 @@ public class PostMember extends ReplicaMember {
                       String password,
                       String nickname,
                       LocalDateTime createDate,
-                      LocalDateTime modifyDate) {
-        super(id, username, password, nickname, createDate, modifyDate);
+                      LocalDateTime modifyDate,
+                      int activityScore) {
+        super(id, username, password, nickname, createDate, modifyDate, activityScore);
     }
 }

@@ -22,8 +22,9 @@ public abstract class ReplicaMember extends BaseMember {
                          String password,
                          String nickname,
                          LocalDateTime createDate,
-                         LocalDateTime modifyDate) {
-        super(username, password, nickname);
+                         LocalDateTime modifyDate,
+                         int activityScore) {
+        super(username, password, nickname, activityScore);
         this.id = id;
         this.createDate = createDate;
         this.modifyDate = modifyDate;

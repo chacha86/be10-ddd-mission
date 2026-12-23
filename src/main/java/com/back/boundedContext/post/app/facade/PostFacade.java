@@ -44,7 +44,8 @@ public class PostFacade {
                 "",
                 member.getNickname(),
                 member.getCreateDate(),
-                member.getModifyDate()
+                member.getModifyDate(),
+                member.getActivityScore()
         );
 
         return postMemberRepository.save(_member);

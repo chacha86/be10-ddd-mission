@@ -1,9 +1,10 @@
 package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.domain.entity.Member;
+import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.entity.Post;
 import com.back.boundedContext.post.out.repository.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
+import com.back.global.rsData.RsData;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,12 +24,12 @@ public class PostWriteUseCase {
     }
 
     @Transactional
-    public Post write(Member author, String title, String content) {
+    public RsData<Post> write(Member author, String title, String content) {
         Post post = new Post(author, title, content);
 
         eventPublisher.publish(new PostCreatedEvent(author.getId()));
 
-        return postRepository.save(post);
+        return new RsData<>("201-1", "CREATED", postRepository.save(post));
     }
 
 

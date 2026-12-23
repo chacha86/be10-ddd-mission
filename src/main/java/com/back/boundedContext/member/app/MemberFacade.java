@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.app;
 
-import com.back.boundedContext.member.domain.entity.Member;
+import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

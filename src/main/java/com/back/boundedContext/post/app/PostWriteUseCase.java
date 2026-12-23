@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.app;
 
+import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberFacade memberFacade;
 
     /**
      * 게시글을 생성하여 저장하고 게시글 생성 이벤트를 발행합니다.
@@ -35,7 +37,8 @@ public class PostWriteUseCase {
                         new PostDto(post)
                 )
         );
+        String randomSecureTip = memberFacade.getRandomSecureTip();
 
-        return new RsData<>("201-1", "%d번 글이 생성되었습니다.".formatted(post.getId()), post);
+        return new RsData<>("201-1", "%d번 글이 생성되었습니다. 보안 팁: %s".formatted(post.getId(), randomSecureTip), post);
     }
 }

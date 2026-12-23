@@ -1,4 +1,4 @@
-package com.back.boundedContext.member.app.service;
+package com.back.boundedContext.member.app;
 
 import com.back.boundedContext.member.domain.entity.Member;
 import com.back.boundedContext.member.out.MemberRepository;

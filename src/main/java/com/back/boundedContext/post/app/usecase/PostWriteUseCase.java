@@ -1,7 +1,7 @@
 package com.back.boundedContext.post.app.usecase;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostRepository;
 
 import com.back.global.eventPublisher.EventPublisher;
@@ -21,7 +21,7 @@ public class PostWriteUseCase {
     private final EventPublisher eventPublisher;
     private final MemberApiClient memberApiClient;
 
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
 
         // 글 작성
         Post post = postRepository.save(new Post(author, title, content));

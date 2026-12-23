@@ -4,6 +4,7 @@ import com.back.boundedContext.member.app.facade.MemberFaCade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.rsData.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
@@ -56,9 +57,9 @@ public class DataInit {
 
 
 
-        Member user1Member = memberFaCade.findByUsername("user1").get();
-        Member user2Member = memberFaCade.findByUsername("user2").get();
-        Member user3Member = memberFaCade.findByUsername("user3").get();
+        PostMember user1Member = postFacade.findByUsername("user1").get();
+        PostMember user2Member = postFacade.findByUsername("user2").get();
+        PostMember user3Member = postFacade.findByUsername("user3").get();
 
         RsData<Post> rs = postFacade.write(user1Member, "안녕하세요", "가나각");
 
@@ -81,9 +82,9 @@ public class DataInit {
         Post post5 = postFacade.findById(5).get();
         Post post6 = postFacade.findById(6).get();
 
-        Member user1Member = memberFaCade.findByUsername("user1").get();
-        Member user2Member = memberFaCade.findByUsername("user2").get();
-        Member user3Member = memberFaCade.findByUsername("user3").get();
+        PostMember user1Member = postFacade.findByUsername("user1").get();
+        PostMember user2Member = postFacade.findByUsername("user2").get();
+        PostMember user3Member = postFacade.findByUsername("user3").get();
 
         if (post1.hasComments()) return;
 

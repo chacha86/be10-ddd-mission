@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.entity.Member;
 import com.back.boundedContext.post.domain.entity.Post;
 import com.back.boundedContext.member.app.MemberService;
 import com.back.boundedContext.post.app.service.PostService;
+import com.back.global.dto.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -41,9 +42,9 @@ public class DataInit {
     public void makeBaseMembers() {
         if (memberService.count() > 0) return;
 
-        Member user1Member = memberService.join("user1", "1234", "유저1");
-        Member user2Member = memberService.join("user2", "1234", "유저2");
-        Member user3Member = memberService.join("user3", "1234", "유저3");
+        Member user1Member = memberService.join("user1", "1234", "유저1").getData();
+        Member user2Member = memberService.join("user2", "1234", "유저2").getData();
+        Member user3Member = memberService.join("user3", "1234", "유저3").getData();
     }
 
     @Transactional
@@ -74,6 +75,10 @@ public class DataInit {
         Member user1Member = memberService.findByUsername("user1").get();
         Member user2Member = memberService.findByUsername("user2").get();
         Member user3Member = memberService.findByUsername("user3").get();
+
+        RsData<Post> rs = postFacade.write(user1Member, "안녕하세요","좋은 아침입니다.");
+
+        log.debug("===결과 메시지:" + rs.getMSg());
 
         if (post1.hasComments()) return;
 

@@ -40,7 +40,11 @@ public class Post extends BaseIdAndTime {
 
         comments.add(postComment);
 
-        publishEvent(new PostCommentCreatedEvent(new PostCommentDto(postComment)));
+        publishEvent(
+                new PostCommentCreatedEvent(
+                        new PostCommentDto(postComment)
+                )
+        );
 
         return postComment;
     }

@@ -19,12 +19,7 @@ public class PostEventListener {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(MemberJoinEvent event){
 
-        postFacade.syncMember(
-                event.getMember().getId(),
-                event.getMember().getCreateDate(),
-                event.getMember().getModifyDate(),
-                event.getMember().getUsername(),
-                "",
-                event.getMember().getNickname());
+        postFacade.syncMember(event.getMember());
+
     }
 }

@@ -7,6 +7,7 @@ import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostMemberRepository;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.rsData.RsData;
+import com.back.shared.member.domain.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,8 +40,15 @@ public class PostFacade {
     }
 
     @Transactional
-    public RsData<PostMember> syncMember(int id, LocalDateTime createDate, LocalDateTime modifyDate, String username, String password, String nickname){
-        PostMember postmember = postMemberRepository.save(new PostMember(id, createDate, modifyDate, username, password, nickname));
+    public RsData<PostMember> syncMember(MemberDto  memberDto){
+        PostMember postmember = postMemberRepository.save(new PostMember(
+                memberDto.getId(),
+                memberDto.getCreateDate(),
+                memberDto.getModifyDate(),
+                memberDto.getUsername(),
+                "",
+                memberDto.getNickname()
+                ));
         return new RsData<>("201-3", "맴버 복사 저장 완료", postmember);
     }
 }

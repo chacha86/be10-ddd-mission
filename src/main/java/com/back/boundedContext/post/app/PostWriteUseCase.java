@@ -29,10 +29,10 @@ public class PostWriteUseCase {
     public RsData<Post> write(Member author, String title, String content) {
         Post post = new Post(author, title, content);
 
-        eventPublisher.publish(new PostCreatedEvent(author.getId()));
-
         String tip = memberApiClient.getRandomSecureTip();
         Post created = postRepository.save(post);
+
+        eventPublisher.publish(new PostCreatedEvent(author.getId()));
 
         return new RsData<>("201-1", tip, created);
     }

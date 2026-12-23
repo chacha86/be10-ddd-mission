@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
 @Getter
 public class MemberDto {
 	private final int id;
-	private final LocalDateTime createdAt;
-	private final LocalDateTime modifiedAt;
+	private final LocalDateTime createDate;
+	private final LocalDateTime modifyDate;
 	private final String username;
 	private final String nickname;
 

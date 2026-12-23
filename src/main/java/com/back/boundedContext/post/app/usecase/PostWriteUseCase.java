@@ -3,6 +3,7 @@ package com.back.boundedContext.post.app.usecase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
+import com.back.global.rsData.RsData;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
@@ -15,7 +16,7 @@ public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
 
-    public Post write(Member author, String title, String content) {
+    public RsData<Post> write(Member author, String title, String content) {
         Post post =  postRepository.save(new Post(author, title, content));
 
         eventPublisher.publish(
@@ -24,6 +25,6 @@ public class PostWriteUseCase {
                 )
         );
 
-        return post;
+        return new RsData<>("201-1", "글 작성이 완료되었습니다", post);
     }
 }

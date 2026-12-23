@@ -11,5 +11,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @Table(name = "POST_MEMBER")
 public class PostMember extends ReplicaMember {
-
+    public PostMember(String username, String password, String nickname) {
+        super(username, password, nickname);
+    }
 }

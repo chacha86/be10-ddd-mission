@@ -1,4 +1,4 @@
-package com.back.jpa.entity;
+package com.back.global.jpa;
 
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;

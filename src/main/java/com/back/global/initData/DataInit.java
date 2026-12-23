@@ -65,19 +65,23 @@ public class DataInit {
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();
 
-        Post post1 = writePost(user1Member, "제목1", "내용1");
-        Post post2 = writePost(user1Member, "제목2", "내용2");
-        Post post3 = writePost(user1Member, "제목3", "내용3");
-        Post post4 = writePost(user2Member, "제목4", "내용4");
-        Post post5 = writePost(user2Member, "제목5", "내용5");
-        Post post6 = writePost(user3Member, "제목6", "내용6");
-    }
+        RsData<Post> post1RsData = postFacade.write(user1Member, "제목1", "내용1");
+        log.debug( post1RsData.getMsg());
 
-    private Post writePost(Member author, String title, String content) {
-        RsData<Post> rsData = postFacade.write(author, title, content);
-        log.info("[RsData] resultCode={}, msg={}, postId={}",
-                rsData.getResultCode(), rsData.getMsg(), rsData.getData().getId());
-        return rsData.getData();
+        RsData<Post> post2RsData = postFacade.write(user1Member, "제목2", "내용2");
+        log.debug(post2RsData.getMsg());
+
+        RsData<Post> post3RsData = postFacade.write(user1Member, "제목3", "내용3");
+        log.debug(post3RsData.getMsg());
+
+        RsData<Post> post4RsData = postFacade.write(user2Member, "제목4", "내용4");
+        log.debug(post4RsData.getMsg());
+
+        RsData<Post> post5RsData = postFacade.write(user2Member, "제목5", "내용5");
+        log.debug(post5RsData.getMsg());
+
+        RsData<Post> post6RsData = postFacade.write(user3Member, "제목6", "내용6");
+        log.debug(post6RsData.getMsg());
     }
 
     @Transactional

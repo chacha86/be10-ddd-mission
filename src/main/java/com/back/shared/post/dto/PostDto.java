@@ -18,14 +18,12 @@ public class PostDto {
     private final String content;
 
     public PostDto(Post post) {
-        this(
-                post.getId(),
-                post.getCreateDate(),
-                post.getModifyDate(),
-                post.getAuthor().getId(),
-                post.getAuthor().getNickname(),
-                post.getTitle(),
-                post.getContent()
-        );
+        this.id = post.getId();
+        this.createDate = post.getCreateDate();
+        this.modifyDate = post.getModifyDate();
+        this.authorId = post.getAuthor().getId();
+        this.authorName = post.getAuthor().getNickname();
+        this.title = post.getTitle();
+        this.content = post.getContent();
     }
 }

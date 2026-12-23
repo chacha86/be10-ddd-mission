@@ -1,8 +1,6 @@
 package com.back.boundedContext.post.domain;
 
-
-import com.back.global.jpa.entity.BaseIdAndTime;
-import com.back.global.jpa.entity.BaseIdAndTimeManual;
+import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -13,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "POST_MEMBER")
 @NoArgsConstructor
 @Getter
-public class PostMember extends BaseIdAndTimeManual {
+public class PostMember extends ReplicaMember {
     @Column(unique = true)
     private String username;
     private String password;

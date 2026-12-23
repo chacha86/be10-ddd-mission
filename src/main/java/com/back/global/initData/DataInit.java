@@ -3,7 +3,9 @@ package com.back.global.initData;
 import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.PostFacade;
+import com.back.boundedContext.post.app.PostMemberFacade;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
 import jakarta.transaction.Transactional;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -15,15 +17,18 @@ public class DataInit {
     private final DataInit self;
     private final MemberFacade memberFacade;
     private final PostFacade postFacade;
+    private final PostMemberFacade postMemberFacade;
 
     public DataInit(
             @Lazy DataInit self,
             MemberFacade memberFacade,
-            PostFacade postFacade
+            PostFacade postFacade,
+            PostMemberFacade postMemberFacade
     ) {
         this.self = self;
         this.memberFacade = memberFacade;
         this.postFacade = postFacade;
+        this.postMemberFacade = postMemberFacade;
     }
 
     @Bean
@@ -39,9 +44,9 @@ public class DataInit {
     public void makeBasePosts() {
         if (postFacade.count() > 0) return;
 
-        Member user1Member = memberFacade.findByUsername("user1").get();
-        Member user2Member = memberFacade.findByUsername("user2").get();
-        Member user3Member = memberFacade.findByUsername("user3").get();
+        PostMember user1Member = postMemberFacade.findByUsername("user1").get();
+        PostMember user2Member = postMemberFacade.findByUsername("user2").get();
+        PostMember user3Member = postMemberFacade.findByUsername("user3").get();
 
         Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
         Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
@@ -70,9 +75,9 @@ public class DataInit {
         Post post3 = postFacade.findById(3).get();
         Post post4 = postFacade.findById(4).get();
 
-        Member user1Member = memberFacade.findByUsername("user1").get();
-        Member user2Member = memberFacade.findByUsername("user2").get();
-        Member user3Member = memberFacade.findByUsername("user3").get();
+        PostMember user1Member = postMemberFacade.findByUsername("user1").get();
+        PostMember user2Member = postMemberFacade.findByUsername("user2").get();
+        PostMember user3Member = postMemberFacade.findByUsername("user3").get();
 
         if (post1.hasComments()) return;
 

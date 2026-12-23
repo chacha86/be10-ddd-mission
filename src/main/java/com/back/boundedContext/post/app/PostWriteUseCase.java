@@ -6,6 +6,7 @@ import com.back.boundedContext.post.domain.entity.Post;
 import com.back.boundedContext.post.out.repository.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
+import com.back.shared.member.out.MemberApiClient;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class PostWriteUseCase {
 
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
-    private final MemberFacade memberFacade;
+    private final MemberApiClient memberApiClient;
 
     public long count() {
         return postRepository.count();
@@ -31,7 +32,7 @@ public class PostWriteUseCase {
 
         eventPublisher.publish(new PostCreatedEvent(author.getId()));
 
-        String tip = memberFacade.getRandomSecureTip().getData();
+        String tip = memberApiClient.getRandomSecureTip();
         Post created = postRepository.save(post);
 
         return new RsData<>("201-1", tip, created);

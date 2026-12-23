@@ -1,15 +1,17 @@
-package com.back.boundedContext.post.domain.entity;
+package com.back.boundedContext.post.domain;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 
 import static jakarta.persistence.FetchType.LAZY;
 
 @Entity
+@Table(name = "POST_POST_COMMENT")
 @NoArgsConstructor
 public class PostComment extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)

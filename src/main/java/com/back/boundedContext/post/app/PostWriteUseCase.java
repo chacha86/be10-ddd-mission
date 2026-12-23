@@ -1,7 +1,7 @@
 package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.post.domain.entity.Post;
+import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.repository.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;

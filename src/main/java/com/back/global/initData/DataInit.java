@@ -3,7 +3,7 @@ package com.back.global.initData;
 import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.PostFacade;
-import com.back.boundedContext.post.domain.entity.Post;
+import com.back.boundedContext.post.domain.Post;
 import jakarta.transaction.Transactional;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;

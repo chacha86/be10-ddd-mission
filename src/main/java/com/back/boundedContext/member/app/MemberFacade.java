@@ -38,6 +38,6 @@ public class MemberFacade {
 
     // 곧 삭제 예정
     public RsData<String> getRandomSecureTip() {
-        return new RsData<>("201-1", "TIP", "유저 비밀번호는 "+ memberPolicy.getNeedToChangePasswordPeriod() +"일마다 변경되어야합니다.");
+        return new RsData<>("201-1", "TIP", "유저 비밀번호는 "+ memberPolicy.getNeedToChangePasswordDays() +"일마다 변경되어야합니다.");
     }
 }

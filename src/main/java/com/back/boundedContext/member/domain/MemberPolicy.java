@@ -10,7 +10,7 @@ public class MemberPolicy {
 
     private static final int PASSWORD_CHANGE_DAYS = 90;
 
-    protected int getNeedToChangePasswordDays() {
+    public int getNeedToChangePasswordDays() {
         return PASSWORD_CHANGE_DAYS;
     }
 
@@ -18,7 +18,7 @@ public class MemberPolicy {
         return LocalDateTime.now().minusDays(90).isAfter(lastChangeDate);
     }
 
-    public Duration getNeedToChangePasswordPeriod() {
+    protected Duration getNeedToChangePasswordPeriod() {
         return Duration.ofDays(PASSWORD_CHANGE_DAYS);
     }
 }

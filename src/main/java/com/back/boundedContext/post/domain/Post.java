@@ -35,6 +35,7 @@ public class Post extends BaseIdAndTime {
         this.content = content;
     }
 
+    // 아래 Member author < 이거 끊는 거
     public PostComment addComment(Member author, String content) {
         PostComment postComment = new PostComment(this, author, content);
 

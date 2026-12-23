@@ -1,15 +1,13 @@
 package com.back.boundedContext.post.app.facade;
 
-
-
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
-import com.back.boundedContext.post.out.PostRepository;
-import com.back.global.eventPublisher.EventPublisher;
+import com.back.boundedContext.post.domain.PostMember;
+import com.back.boundedContext.post.out.repository.PostMemberRepository;
+import com.back.boundedContext.post.out.repository.PostRepository;
 import com.back.global.rsData.RsData;
-import com.back.shared.post.dto.PostDto;
-import com.back.shared.post.event.PostCreatedEvent;
+import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +18,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class PostFacade {
     private final PostRepository postRepository;
+    private final PostMemberRepository postMemberRepository;
     private final PostWriteUseCase postWriteUseCase;
 
     @Transactional(readOnly = true)
@@ -36,5 +35,20 @@ public class PostFacade {
     @Transactional(readOnly = true)
     public Optional<Post> findById(int id) {
         return postRepository.findById(id);
+    }
+
+    @Transactional
+    public PostMember syncMember(MemberDto member) {
+        PostMember _member = new PostMember(
+                member.getUsername(),
+                "",
+                member.getNickname()
+        );
+
+        _member.setId(member.getId());
+        _member.setCreateDate(member.getCreateDate());
+        _member.setModifyDate(member.getModifyDate());
+
+        return postMemberRepository.save(_member);
     }
 }

@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.app.usecase;
 
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
@@ -16,6 +17,7 @@ public class PostWriteUseCase {
 
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberFacade memberFacade;
 
     public RsData<Post> write(Member author, String title, String content) {
         //글 작성
@@ -33,7 +35,8 @@ public class PostWriteUseCase {
 
         return new RsData<>(
                 "200-1",//상태코드는 알아서 생성
-                "",
+                "%d번 글이 생성되었습니다. 보안 팁: %s"
+                        .formatted(post.getId(), memberFacade.getRandomSecureTip()),
                 post
         );
     }

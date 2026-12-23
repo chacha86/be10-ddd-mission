@@ -1,8 +1,11 @@
 package com.back.boundedContext.member.domain;
 
+import org.springframework.stereotype.Component;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+@Component
 public class MemberPolicy {
 
     public final int PASSWORD_CHANGE_DAYS = 90;

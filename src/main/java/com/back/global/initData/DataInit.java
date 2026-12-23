@@ -76,6 +76,8 @@ public class DataInit {
         Member user2Member = memberService.findByUsername("user2").get();
         Member user3Member = memberService.findByUsername("user3").get();
 
+        //14강
+
         RsData<Post> rs = postFacade.write(user1Member, "안녕하세요","좋은 아침입니다.");
 
         log.debug("===결과 메시지:" + rs.getMSg());

@@ -1,7 +1,6 @@
 package com.back.global.jpa.entity;
 
 import com.back.global.config.GlobalConfig;
-import com.back.global.eventPublisher.EventPublisher;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 

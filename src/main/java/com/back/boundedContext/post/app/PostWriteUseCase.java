@@ -29,7 +29,9 @@ public class PostWriteUseCase {
 
         eventPublisher.publish(new PostCreatedEvent(author.getId()));
 
-        return new RsData<>("201-1", "CREATED", postRepository.save(post));
+        Post created = postRepository.save(post);
+
+        return new RsData<>("201-1", "CREATED", created);
     }
 
 

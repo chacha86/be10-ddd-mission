@@ -5,13 +5,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-
 import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Getter
-@Setter
 @NoArgsConstructor
 public class ReplicaMember extends BaseMember{
 
@@ -20,7 +17,10 @@ public class ReplicaMember extends BaseMember{
     private LocalDateTime createDate;
     private LocalDateTime modifyDate;
 
-    public ReplicaMember(String username, String password, String nickname) {
+    public ReplicaMember(int id, String username, String password, String nickname, LocalDateTime createDate, LocalDateTime modifyDate) {
         super(username, password, nickname);
+        this.id = id;
+        this.createDate = createDate;
+        this.modifyDate = modifyDate;
     }
 }

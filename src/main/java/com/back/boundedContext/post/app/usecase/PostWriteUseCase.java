@@ -1,6 +1,7 @@
 package com.back.boundedContext.post.app.usecase;
 
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
@@ -24,6 +25,6 @@ public class PostWriteUseCase {
         // 글 작성 이벤트 발행(퍼블리셔에게 알림)
         eventPublisher.publish(new PostCreatedEvent(new PostDto(post)));
 
-        return new RsData<>("201-1", "글이 저장되었습니다.", post);
+        return new RsData<>("201-1", "%d번 글이 생성되었습니다. 보안팁: 비밀번호의 유효기간은 %d일 입니다.".formatted(post.getId(), MemberPolicy.PASSWORD_CHANGE_DAYS), post);
     }
 }

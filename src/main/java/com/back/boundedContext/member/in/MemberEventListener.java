@@ -20,8 +20,9 @@ public class MemberEventListener {
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
-    public void handle(PostCreatedEvent event) {//글 작성
+    public void handle(PostCreatedEvent event) throws Exception {//글 작성
         Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
+        //if(true) throw new Exception("예외 발생");
         member.increaseActivityScore(3);
     }
 

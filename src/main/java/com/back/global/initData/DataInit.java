@@ -32,8 +32,12 @@ public class DataInit {
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             self.makeBaseMembers();
-            self.makeBasePosts();
-            self.makeBasePostComments();
+            new Thread(() -> {
+                self.makeBasePosts();
+                self.makeBasePostComments();
+            }).start();
+            //self.makeBasePosts();
+            //self.makeBasePostComments();
         };
     }
 

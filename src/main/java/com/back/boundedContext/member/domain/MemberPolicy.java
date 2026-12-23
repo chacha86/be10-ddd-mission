@@ -11,6 +11,7 @@ public class MemberPolicy {
     }
 
     boolean isNeedToChangePassword(LocalDateTime lastChangeDate){
+        if (lastChangeDate == null) return true;   // 바꾼 기록이 없으면 바꿔야 한다고 본다
         return lastChangeDate.plusDays(getNeedToChangePasswordDays()).isBefore(LocalDateTime.now());
     }
 

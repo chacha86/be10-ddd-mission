@@ -26,7 +26,7 @@ public class PostFacade {
 
     @Transactional
     public Post write(Member author, String title, String content) {
-        return postWriteUseCase.write(author, title, content);
+        return postWriteUseCase.write(author, title, content).getData();
     }
 
     @Transactional(readOnly = true)

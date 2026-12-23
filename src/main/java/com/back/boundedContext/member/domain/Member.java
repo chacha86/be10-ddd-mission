@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import com.back.shared.member.dto.MemberDto;
+import com.back.shared.member.event.MemberModifiedEvent;
 
 @Entity
 @Table(name = "MEMBER_MEMBER")
@@ -18,7 +20,10 @@ public class Member extends SourceMember {
         super(username, password, nickname);
     }
     public int increaseActivityScore(int amount) {
+        if(amount==0)
+            return getActivityScore();
         setActivityScore(getActivityScore() + amount);
+        publishEvent(new MemberModifiedEvent(new MemberDto(this)));
         return getActivityScore();
     }
 }

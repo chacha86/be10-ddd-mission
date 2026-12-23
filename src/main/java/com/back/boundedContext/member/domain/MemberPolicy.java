@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Service
 public class MemberPolicy {
-    private static final int PASSWORD_CHANGE_DAYS = 90;
+    private static final int PASSWORD_CHANGE_DAYS = 180;
 
     public Duration getNeedToChangePasswordPeriod() {
         return Duration.ofDays(PASSWORD_CHANGE_DAYS);

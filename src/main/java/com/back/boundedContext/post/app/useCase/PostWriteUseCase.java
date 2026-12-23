@@ -1,12 +1,11 @@
 package com.back.boundedContext.post.app.useCase;
 
-import com.back.boundedContext.member.SecureTipProvider;
-import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
+import com.back.shared.member.out.MemberApiClient;
 import com.back.shared.post.dto.PostCreatedPayload;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +18,7 @@ public class PostWriteUseCase {
 
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
-    private final SecureTipProvider secureTipProvider;
+    private final MemberApiClient memberApiClient;
 
     @Transactional
     public RsData<Post> write(Member author, String title, String content) {
@@ -33,7 +32,7 @@ public class PostWriteUseCase {
                 )
         );
 
-        String randomSecureTip = secureTipProvider.getRandomSecureTip();
+        String randomSecureTip = memberApiClient.getRandomSecureTip();
 
         return new RsData<>(
                 "201-1",

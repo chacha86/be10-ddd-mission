@@ -1,6 +1,5 @@
 package com.back.boundedContext.member.app.facade;
 
-import com.back.boundedContext.member.SecureTipProvider;
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.domain.MemberPolicy;
@@ -15,7 +14,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class MemberFacade implements SecureTipProvider {
+public class MemberFacade  {
 
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;

@@ -12,6 +12,7 @@ import java.util.List;
 @Entity
 @Getter
 @NoArgsConstructor
+@Table(name = "POST_POST")
 public class Post extends BaseIdAndTime {
 
     @ManyToOne(fetch = FetchType.LAZY)

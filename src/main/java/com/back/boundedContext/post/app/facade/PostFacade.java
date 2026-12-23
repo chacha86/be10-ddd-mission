@@ -47,7 +47,8 @@ public class PostFacade {
                 memberDto.getModifyDate(),
                 memberDto.getUsername(),
                 "",
-                memberDto.getNickname()
+                memberDto.getNickname(),
+                memberDto.getActivityScore()
                 ));
         return new RsData<>("201-3", "맴버 복사 저장 완료", postmember);
     }

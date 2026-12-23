@@ -4,6 +4,7 @@ import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.boundedContext.post.domain.Post;
+import com.back.global.dto.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -32,12 +33,12 @@ public class DataInit {
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             self.makeBaseMembers();
-            new Thread(() -> {
-                self.makeBasePosts();
-                self.makeBasePostComments();
-            }).start();
-            //self.makeBasePosts();
-            //self.makeBasePostComments();
+            //new Thread(() -> {
+            //    self.makeBasePosts();
+            //    self.makeBasePostComments();
+            //}).start();
+            self.makeBasePosts();
+            self.makeBasePostComments();
         };
     }
 
@@ -60,13 +61,25 @@ public class DataInit {
         Member user1Member = memberFacade.findByUsername("user1").get();
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();
+        RsData<Post> rs = postFacade.write(user1Member, "안녕하세요", "앤디황입니다.");
+        log.debug("결과 메시지 : " + rs.getResultMessage());
+        RsData<Post> post1RsData = postFacade.write(user1Member, "제목1", "내용1");
+        log.debug(post1RsData.getResultMessage());
 
-        Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
-        Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
-        Post post3 = postFacade.write(user1Member, "제목3", "내용3").getData();
-        Post post4 = postFacade.write(user2Member, "제목4", "내용4").getData();
-        Post post5 = postFacade.write(user2Member, "제목5", "내용5").getData();
-        Post post6 = postFacade.write(user3Member, "제목6", "내용6").getData();
+        RsData<Post> post2RsData = postFacade.write(user1Member, "제목2", "내용2");
+        log.debug(post2RsData.getResultMessage());
+
+        RsData<Post> post3RsData = postFacade.write(user1Member, "제목3", "내용3");
+        log.debug(post3RsData.getResultMessage());
+
+        RsData<Post> post4RsData = postFacade.write(user2Member, "제목4", "내용4");
+        log.debug(post4RsData.getResultMessage());
+
+        RsData<Post> post5RsData = postFacade.write(user2Member, "제목5", "내용5");
+        log.debug(post5RsData.getResultMessage());
+
+        RsData<Post> post6RsData = postFacade.write(user3Member, "제목6", "내용6");
+        log.debug(post6RsData.getResultMessage());
     }
 
     @Transactional

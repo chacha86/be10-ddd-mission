@@ -5,6 +5,7 @@ import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.dto.RsData;
 import com.back.global.eventPublisher.EventPublisher;
+import com.back.shared.member.out.MemberApiClient;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -15,13 +16,15 @@ import org.springframework.stereotype.Service;
 public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberApiClient memberApiClient;
+
     public RsData<Post> write(Member author, String title, String content) {
         Post post = postRepository.save(new Post(author, title, content));//글작성
 
         //이벤트 발생
         eventPublisher.publish(new PostCreatedEvent(new PostDto(post)));
 
-        return new RsData<>("200-1", "%d번 글이 생성되었습니다.".formatted(post.getId()), post);
+        return new RsData<>("200-1", "%d번 글이 생성되었습니다. 보안팁 : %s".formatted(post.getId(), memberApiClient.getRandomSecureTip()), post);
     }
 }
 

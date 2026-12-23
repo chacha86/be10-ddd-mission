@@ -21,6 +21,7 @@ public class MemberEventListener {
     public void handle(PostCreatedEvent event){
         Member member = memberFaCade.findById(event.getPost().getAuthorId()).get();
 
+
         member.increaseActivityScore(3);
     }
 

@@ -15,6 +15,7 @@ public class MemberDto {
     private String nickname;
     private LocalDateTime createDate;
     private LocalDateTime modifyDate;
+    private int activityScore;
 
     public MemberDto(Member member) {
         this.id = member.getId();
@@ -22,6 +23,7 @@ public class MemberDto {
         this.nickname = member.getNickname();
         this.createDate = member.getCreateDate();
         this.modifyDate = member.getModifyDate();
+        this.activityScore = member.getActivityScore();
     }
 
 }

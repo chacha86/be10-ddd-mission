@@ -60,7 +60,8 @@ public class PostFacade {
     }
 
     /**
-     * 새로 가입한 사용자를 POST 도메인에서 사용할 POST_MEMBER 테이블에 동기화합니다.
+     * 새로 가입한 사용자를 POST 도메인에서 사용할 POST_MEMBER 테이블에 저장하거나
+     * 사용자 정보가 변경된 경우 동기화합니다.
      *
      * @param member 신규 사용자 정보
      * @return POST_MEMBER에 저장된 객체
@@ -73,7 +74,8 @@ public class PostFacade {
                 member.getModifyDate(),
                 member.getUsername(),
                 "",
-                member.getNickname()
+                member.getNickname(),
+                member.getActivityScore()
         );
 
         return postMemberRepository.save(postMember);

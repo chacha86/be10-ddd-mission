@@ -9,6 +9,8 @@ import lombok.NoArgsConstructor;
 @Entity
 public class Member extends BaseIdAndTime {
 
+    private int activityScore = 0;
+
     @Column(unique = true)
     private String username;
     private String password;
@@ -18,5 +20,9 @@ public class Member extends BaseIdAndTime {
         this.username = username;
         this.password = password;
         this.nickname = nickname;
+    }
+
+    public void increaseActivityScore(int amount) {
+      this.activityScore += amount;
     }
 }

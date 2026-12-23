@@ -43,6 +43,7 @@ public class PostFacade {
 			member.getUsername(),
 			"",
 			member.getNickname(),
+			member.getActivityScore(),
 			member.getCreateDate(),
 			member.getModifyDate()
 		);

@@ -2,10 +2,8 @@ package com.back.shared.member.domain;
 
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
@@ -18,8 +16,8 @@ public abstract class ReplicaMember extends BaseMember {
 	private LocalDateTime createDate;
 	private LocalDateTime modifyDate;
 
-	public ReplicaMember(int id, String username, String password, String nickname, LocalDateTime createDate, LocalDateTime modifyDate) {
-		super(username, password, nickname);
+	public ReplicaMember(int id, String username, String password, String nickname, int activityScore, LocalDateTime createDate, LocalDateTime modifyDate) {
+		super(username, password, nickname, activityScore);
 		this.id = id;
 		this.createDate = createDate;
 		this.modifyDate = modifyDate;

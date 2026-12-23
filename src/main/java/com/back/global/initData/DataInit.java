@@ -61,6 +61,7 @@ public class DataInit {
 
         RsData<Post> rs=postFacade.write(user1Member, "안녕하세요", "내용123");
         log.debug("결과메시지===="+rs.getMsg());
+
         Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
         Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
         Post post3 = postFacade.write(user1Member, "제목3", "내용3").getData();

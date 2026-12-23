@@ -3,9 +3,11 @@ package com.back.boundedContext.member.domain;
 import com.back.global.jpa.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "MEMBER_MEMBER")
 @NoArgsConstructor
 public class Member extends BaseIdAndTime {
     @Column(unique = true)

@@ -54,18 +54,18 @@ public class DataInit {
     @Transactional
     public void makeBasePosts() {
 
+        if (postFacade.count() > 0) return;
+
         Member user1 = memberFacade.findByUsername("user1").orElseThrow();
         Member user2 = memberFacade.findByUsername("user2").orElseThrow();
         Member user3 = memberFacade.findByUsername("user3").orElseThrow();
 
-        postFacade.write(user1, "제목1", "내용1");
-        postFacade.write(user1, "제목2", "내용2");
-        postFacade.write(user1, "제목3", "내용3");
-
-        postFacade.write(user2, "제목4", "내용4");
-        postFacade.write(user2, "제목5", "내용5");
-
-        postFacade.write(user3, "제목6", "내용6");
+        Post post1 = postFacade.write(user1, "제목1", "내용1").getData();
+        Post post2 = postFacade.write(user1, "제목2", "내용2").getData();
+        Post post3 = postFacade.write(user1, "제목3", "내용3").getData();
+        Post post4 = postFacade.write(user2, "제목4", "내용4").getData();
+        Post post5 = postFacade.write(user2, "제목5", "내용5").getData();
+        Post post6 = postFacade.write(user3, "제목6", "내용6").getData();
     }
 
     @Transactional

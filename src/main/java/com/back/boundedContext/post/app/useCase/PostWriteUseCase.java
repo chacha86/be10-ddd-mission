@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
+import com.back.global.rsData.RsData;
 import com.back.shared.post.dto.PostCreatedPayload;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ public class PostWriteUseCase {
     private final EventPublisher eventPublisher;
 
     @Transactional
-    public Post write(Member author, String title, String content) {
+    public RsData<Post> write(Member author, String title, String content) {
 
         Post post = new Post(author, title, content);
         postRepository.save(post);
@@ -29,6 +30,10 @@ public class PostWriteUseCase {
                 )
         );
 
-        return post;
+        return new RsData<>(
+                "201-1",
+                "게시글이 작성되었습니다.",
+                post
+        );
     }
 }

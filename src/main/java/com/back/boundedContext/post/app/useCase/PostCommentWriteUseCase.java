@@ -4,7 +4,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostComment;
 import com.back.global.eventPublisher.EventPublisher;
-import com.back.shared.post.dto.CommentCreatedPayload;
+import com.back.shared.post.dto.post.CommentCreatedPayload;
 import com.back.shared.post.event.CommentCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

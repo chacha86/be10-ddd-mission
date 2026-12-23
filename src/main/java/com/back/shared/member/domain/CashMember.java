@@ -1,5 +1,6 @@
 package com.back.shared.member.domain;
 
+import com.back.shared.member.dto.MemberInfo;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -11,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CashMember extends ReplicaMember {
 
-    public CashMember(String username, String password, String nickname) {
-        super(username, password, nickname);
+    public CashMember(MemberInfo memberInfo) {
+        super(memberInfo);
     }
 }

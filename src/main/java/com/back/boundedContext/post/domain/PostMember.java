@@ -1,9 +1,7 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.global.jpa.entity.BaseIdAndTime;
-import com.back.global.jpa.entity.BaseIdAndTimeManual;
 import com.back.shared.member.domain.ReplicaMember;
-import jakarta.persistence.Column;
+import com.back.shared.member.dto.MemberInfo;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -15,7 +13,7 @@ import lombok.NoArgsConstructor;
 @Getter
 public class PostMember extends ReplicaMember {
 
-    public PostMember(String username, String password, String nickname, int activityScore) {
-        super(username, password, nickname);
+    public PostMember(MemberInfo memberInfo) {
+        super(memberInfo);
     }
 }

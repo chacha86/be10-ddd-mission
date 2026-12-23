@@ -1,6 +1,7 @@
 package com.back.boundedContext.member.domain;
 
 import com.back.shared.member.entity.SourceMember;
+import com.back.shared.member.event.MemberModifiedEvent;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
@@ -17,6 +18,8 @@ public class Member extends SourceMember {
     }
 
     public int increaseActivityScore(int amount) {
-        return this.activityScore += amount;
+        this.activityScore += amount;
+        publishEvent(new MemberModifiedEvent(this));
+        return this.activityScore;
     }
 }

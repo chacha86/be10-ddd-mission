@@ -6,7 +6,8 @@ import com.back.boundedContext.post.in.PostCreatedEvent;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
-import com.back.shared.post.dto.PostDto;
+import com.back.shared.post.dto.post.PostDto;
+import com.back.shared.post.dto.member.out.MemberApiClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberApiClient memberApiClient;
 
     public RsData<Post> write(Member author, String title, String content) {
         // 글 작성
@@ -27,9 +29,12 @@ public class PostWriteUseCase {
                 )
         );
 
+        String randomSecureTip = memberApiClient.getRandomSecureTip();
+
         return new RsData<>(
-                "200-1",
-                "게시물이 작성되었습니다.",
+                "201-1",
+                "%d번 글이 생성되었습니다. 보안 팁 : %s"
+                        .formatted(post.getId(), randomSecureTip),
                 post
         );
     }

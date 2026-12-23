@@ -1,6 +1,6 @@
 package com.back.boundedContext.post.in;
 
-import com.back.shared.post.dto.PostDto;
+import com.back.shared.post.dto.post.PostDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

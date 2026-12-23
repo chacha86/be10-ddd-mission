@@ -1,6 +1,9 @@
 package com.back.boundedContext.cash.in.listener;
 
 import com.back.boundedContext.cash.app.CashMemberFacade;
+import com.back.boundedContext.cash.app.CashWalletFacade;
+import com.back.boundedContext.cash.domain.CashMember;
+import com.back.boundedContext.cash.domain.Wallet;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -16,11 +19,13 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 public class CashEventListener {
 
     private final CashMemberFacade cashMemberFacade;
+    private final CashWalletFacade cashWalletFacade;
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void consumeMemberJoinedEvent(MemberJoinedEvent event) {
-        cashMemberFacade.syncMember(event.getMemberDto());
+        CashMember cashMember = cashMemberFacade.syncMember(event.getMemberDto());
+        cashWalletFacade.create(new Wallet(cashMember));
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)

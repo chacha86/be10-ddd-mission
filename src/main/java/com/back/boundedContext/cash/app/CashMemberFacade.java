@@ -1,5 +1,6 @@
 package com.back.boundedContext.cash.app;
 
+import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.out.repository.CashMemberRepository;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +14,7 @@ public class CashMemberFacade {
     private final CashMemberRepository cashMemberRepository;
 
     @Transactional
-    public void syncMember(MemberDto memberDto) {
-        cashMemberRepository.save(memberDto.toCashMember());
+    public CashMember syncMember(MemberDto memberDto) {
+        return cashMemberRepository.save(memberDto.toCashMember());
     }
 }

@@ -3,12 +3,13 @@ package com.back.boundedContext.post.domain;
 import com.back.shared.member.entity.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Entity
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "POST_MEMBER")
 public class PostMember extends ReplicaMember {
 

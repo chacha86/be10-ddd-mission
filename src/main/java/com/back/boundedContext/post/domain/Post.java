@@ -1,7 +1,9 @@
-package com.back.boundedContext.post.entity;
+package com.back.boundedContext.post.domain;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.boundedContext.member.domain.Member;
+import com.back.global.jpa.BaseIdAndTime;
+import com.back.shared.post.dto.PostCommentDto;
+import com.back.boundedContext.post.in.PostCommentCreatedEvent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -39,7 +41,11 @@ public class Post extends BaseIdAndTime {
 
         comments.add(postComment);
 
-        author.increaseActivityScore(1);
+        publish(
+                new PostCommentCreatedEvent(
+                        new PostCommentDto(postComment)
+                )
+        );
 
         return postComment;
     }

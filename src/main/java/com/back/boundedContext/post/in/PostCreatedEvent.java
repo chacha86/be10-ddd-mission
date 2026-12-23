@@ -1,4 +1,4 @@
-package com.back.shared.post.event;
+package com.back.boundedContext.post.in;
 
 import com.back.shared.post.dto.PostDto;
 import lombok.AllArgsConstructor;

@@ -3,7 +3,6 @@ package com.back.global.initData;
 import com.back.boundedContext.member.domain.entity.Member;
 import com.back.boundedContext.post.domain.entity.Post;
 import com.back.boundedContext.member.app.MemberService;
-import com.back.boundedContext.post.app.service.PostService;
 import com.back.global.dto.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;

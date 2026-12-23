@@ -13,20 +13,12 @@ import lombok.NoArgsConstructor;
 @Table(name = "MEMBER_MEMBER")
 @Getter
 public class Member extends SourceMember {
-    @Column(unique = true)
-    private String username;
-    private String password;
-    private String nickname;
-    private int activityScore;
-
     public Member(String username, String password, String nickname) {
-        this.username = username;
-        this.password = password;
-        this.nickname = nickname;
-        this.activityScore = 0;
+        super(username, password, nickname);
     }
 
-    public void increaseActivityScore(int addScore){
-        this.activityScore += addScore;
+    public int increaseActivityScore(int addScore){
+        setActivityScore(getActivityScore() + addScore);
+        return getActivityScore();
     }
 }

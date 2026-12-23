@@ -12,9 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Getter
 public class PostMember extends ReplicaMember {
-    @Column(unique = true)
-    private String username;
-    private String password;
-    private String nickname;
-    private int activityScore;
+    public PostMember(String username, String password, String nickname){
+        super(username, password, nickname);
+    }
 }

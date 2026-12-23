@@ -1,29 +1,21 @@
 package com.back.boundedContext.member.domain;
 
-import com.back.global.entity.BaseIdAndTime;
-import jakarta.persistence.Column;
+import com.back.shared.member.domain.SourceMember;
 import jakarta.persistence.Entity;
-import lombok.Getter;
+import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 
 @Entity
 @NoArgsConstructor
-@Getter
-public class Member extends BaseIdAndTime {
-    @Column(unique = true)
-    private String username;
-    private String password;
-    private String nickname;
-    private int activityScore;
+@Table(name = "MEMBER_MEMBER")
+public class Member extends SourceMember {
 
     public Member(String username, String password, String nickname) {
-        this.username = username;
-        this.password = password;
-        this.nickname = nickname;
-        this.activityScore = 0;
+        super(username, password, nickname);
     }
 
     public int increaseActivityScore(int amount){
-        return this.activityScore += amount;
+        setActivityScore(getActivityScore() + amount);
+        return getActivityScore();
     }
 }

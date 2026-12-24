@@ -36,4 +36,8 @@ public class PostQueryService {
     public Optional<Post> findById(int id) {
         return postRepository.findById(id);
     }
+
+    public List<Post> findByOrderByIdDesc() {
+        return postRepository.findByOrderByIdDesc();
+    }
 }

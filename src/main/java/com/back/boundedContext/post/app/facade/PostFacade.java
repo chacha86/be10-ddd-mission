@@ -5,8 +5,10 @@ import com.back.boundedContext.post.app.useCase.PostSyncMemberUseCase;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
+import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberInfo;
+import com.back.shared.post.dto.post.PostInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,5 +49,19 @@ public class PostFacade {
 
     public Optional<PostMember> findMemberByUsername(String username) {
         return postQueryService.findMemberByUsername(username);
+    }
+
+    public List<PostInfo> getItems() {
+        return postQueryService.findByOrderByIdDesc()
+                .stream()
+                .map(PostInfo::fromPost)
+                .toList();
+    }
+
+    public PostInfo getItem(int id) {
+        return postQueryService.findById(id)
+                .map(PostInfo::fromPost)
+                .orElseThrow(() -> new DomainException(
+                        "404-1", "게시글이 존재하지 않습니다"));
     }
 }

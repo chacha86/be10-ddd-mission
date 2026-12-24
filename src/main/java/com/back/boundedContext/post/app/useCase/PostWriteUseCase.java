@@ -28,7 +28,7 @@ public class PostWriteUseCase {
         );
 
         String randomSecureTip = memberApiClient.getRandomSecureTip();
-        return new RsData<>("201-1", "%d번 글이 생성되었습니다.".formatted(post.getId(), randomSecureTip), post);
+        return new RsData<>("201-1", "%d번 글이 생성되었습니다. (보안팁: %s)".formatted(post.getId(), randomSecureTip), post);
     }
 
 }

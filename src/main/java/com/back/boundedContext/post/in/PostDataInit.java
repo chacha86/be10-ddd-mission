@@ -6,9 +6,11 @@ import com.back.global.rsData.RsData;
 import lombok.extern.slf4j.Slf4j;
 import com.back.boundedContext.post.app.facade.PostFacade;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,20 +28,26 @@ public class PostDataInit {
         this.postFacade = postFacade;
     }
 
-    @Bean
+    @EventListener(ApplicationReadyEvent.class)
     @Order(2)
-    public ApplicationRunner postDataInitApplicationRunner() {
-        return args -> {
-
-            new Thread(() -> {
-                self.makeBasePosts();
-                self.makeBasePostComments();
-            }).start();
-
-            //self.makeBasePosts();
-            //self.makeBasePostComments();
-        };
+    public void postDataInitApplicationRunner() {
+        self.makeBasePosts();
+        self.makeBasePostComments();
     }
+//    @Bean
+//    @Order(2)
+//    public ApplicationRunner postDataInitApplicationRunner() {
+//        return args -> {
+//
+////            new Thread(() -> {
+////                self.makeBasePosts();
+////                self.makeBasePostComments();
+////            }).start();
+//
+//            self.makeBasePosts();
+//            self.makeBasePostComments();
+//        };
+//    }
 
 
     @Transactional

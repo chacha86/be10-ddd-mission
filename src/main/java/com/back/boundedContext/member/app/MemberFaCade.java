@@ -1,9 +1,9 @@
-package com.back.boundedContext.member.app.facade;
+package com.back.boundedContext.member.app;
 
+import com.back.boundedContext.member.app.usecase.MemberGetRandomSecureTipUseCase;
 import com.back.boundedContext.member.app.usecase.MemberJoinUseCase;
+import com.back.boundedContext.member.app.usecase.MemberSupport;
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.domain.MemberPolicy;
-import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -14,9 +14,10 @@ import java.util.Optional;
 @Component
 @RequiredArgsConstructor
 public class MemberFaCade {
-    private final MemberRepository memberRepository;
 
     private final MemberJoinUseCase memberJoinUseCase;
+    private final MemberSupport memberSupport;
+    private final MemberGetRandomSecureTipUseCase memberGetRandomSecureTipUseCase;
 
     @Transactional
     public RsData<Member> join(String username, String password, String nickname){
@@ -24,21 +25,16 @@ public class MemberFaCade {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Member> findByUsername(String username) {
-        return memberRepository.findByUsername(username);
-    }
-
-    @Transactional(readOnly = true)
     public Optional<Member> findById(int id){
-        return memberRepository.findById(id);
+        return memberSupport.findById(id);
     }
 
     @Transactional(readOnly = true)
     public long count() {
-        return memberRepository.count();
+        return memberSupport.count();
     }
 
     public String getRandomSecureTip(){
-        return "비밀번호의 유효기간은 %d일 입니다.".formatted(MemberPolicy.PASSWORD_CHANGE_DAYS);
+        return memberGetRandomSecureTipUseCase.getRandomSecureTip();
     }
 }

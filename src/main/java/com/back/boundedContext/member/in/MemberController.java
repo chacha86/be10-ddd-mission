@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.app.facade.MemberFaCade;
+import com.back.boundedContext.member.app.MemberFaCade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

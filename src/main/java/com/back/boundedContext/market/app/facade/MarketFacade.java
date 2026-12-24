@@ -2,13 +2,13 @@ package com.back.boundedContext.market.app.facade;
 
 import com.back.boundedContext.market.app.support.MarketSupport;
 import com.back.boundedContext.market.app.usecase.MarketSyncMemberUseCase;
+import com.back.boundedContext.market.app.usecase.ProductCreateCommand;
 import com.back.boundedContext.market.app.usecase.ProductCreateUseCase;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -24,24 +24,8 @@ public class MarketFacade {
         return marketSyncMemberUseCase.syncMember(memberDto);
     }
 
-    public Product createProduct(
-            MarketMember seller,
-            String sourceTypeCode,
-            int sourceId,
-            String name,
-            String description,
-            long price,
-            long salePrice
-    ) {
-        return productCreateUseCase.createProduct(
-                seller,
-                sourceTypeCode,
-                sourceId,
-                name,
-                description,
-                price,
-                salePrice
-        );
+    public Product createProduct(ProductCreateCommand command) {
+        return productCreateUseCase.createProduct(command);
     }
 
     public long productsCount() {

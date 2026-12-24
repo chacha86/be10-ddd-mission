@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.app.MemberFacade;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import jakarta.transaction.Transactional;
 import org.springframework.boot.ApplicationRunner;

@@ -1,8 +1,10 @@
-package com.back.boundedContext.member.app;
+package com.back.boundedContext.member.app.facade;
 
+import com.back.boundedContext.member.app.support.MemberSupport;
+import com.back.boundedContext.member.app.usecase.MemberGetRandomSecureTipUseCase;
+import com.back.boundedContext.member.app.usecase.MemberJoinUseCase;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.domain.MemberPolicy;
-import com.back.boundedContext.member.out.repository.MemberRepository;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,8 +17,8 @@ import java.util.Optional;
 public class MemberFacade {
 
     private final MemberJoinUseCase memberJoinUseCase;
-    private final MemberRepository memberRepository;
-    private final MemberPolicy memberPolicy;
+    private final MemberSupport memberSupport;
+    private final MemberGetRandomSecureTipUseCase memberGetRandomSecureTipUseCase;
 
     public RsData<Member> join(String username, String password, String nickname) {
         return memberJoinUseCase.join(username, password, nickname);
@@ -24,20 +26,19 @@ public class MemberFacade {
 
     @Transactional(readOnly = true)
     public long count() {
-        return memberRepository.count();
+        return memberSupport.count();
     }
 
     @Transactional(readOnly = true)
     public Optional<Member> findById(int id) {
-        return memberRepository.findById(id);
+        return memberSupport.findById(id);
     }
 
     public Optional<Member> findByUsername(String username) {
-        return memberJoinUseCase.findByUsername(username);
+        return memberSupport.findByUsername(username);
     }
 
-    // 곧 삭제 예정
     public RsData<String> getRandomSecureTip() {
-        return new RsData<>("201-1", "TIP", "유저 비밀번호는 "+ memberPolicy.getNeedToChangePasswordDays() +"일마다 변경되어야합니다.");
+        return memberGetRandomSecureTipUseCase.getRandomSecureTip();
     }
 }

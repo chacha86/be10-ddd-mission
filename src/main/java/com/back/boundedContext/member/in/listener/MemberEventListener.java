@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.in.listener;
 
-import com.back.boundedContext.member.app.MemberFacade;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;

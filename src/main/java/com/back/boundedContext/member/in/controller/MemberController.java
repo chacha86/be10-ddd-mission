@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.in.controller;
 
-import com.back.boundedContext.member.app.MemberFacade;
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -31,7 +31,8 @@ public class CashEventListener {
         cashFacade.syncMember(event.getMemberDto());
     }
 
-    @EventListener
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
     public void consumeCashMemberCreatedEvent(CashMemberCreatedEvent event) {
         cashFacade.createWallet(event.getCashMemberDto());
     }

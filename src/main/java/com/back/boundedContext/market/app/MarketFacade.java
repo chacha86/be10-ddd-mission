@@ -1,22 +1,45 @@
 package com.back.boundedContext.market.app;
 
+import com.back.boundedContext.market.app.usecase.MarketSaveProductUseCase;
+import com.back.boundedContext.market.app.usecase.MarketSupport;
 import com.back.boundedContext.market.app.usecase.MarketSyncMemberUseCase;
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberDto;
+import com.back.shared.post.dto.PostDto;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 public class MarketFacade {
     private final MarketSyncMemberUseCase marketSyncMemberUseCase;
+    private final MarketSaveProductUseCase marketSaveProductUseCase;
+    private final MarketSupport marketSupport;
 
-    public MarketFacade(MarketSyncMemberUseCase marketSyncMemberUseCase) {
+    public MarketFacade(MarketSyncMemberUseCase marketSyncMemberUseCase, MarketSaveProductUseCase marketSaveProductUseCase, MarketSupport marketSupport) {
         this.marketSyncMemberUseCase = marketSyncMemberUseCase;
+        this.marketSaveProductUseCase = marketSaveProductUseCase;
+        this.marketSupport = marketSupport;
     }
 
     @Transactional
     public RsData<MarketMember> syncMember(MemberDto memberDto){
         return marketSyncMemberUseCase.syncMember(memberDto);
+    }
+
+    @Transactional
+    public long productsCount(){
+        return marketSupport.count();
+    }
+
+    @Transactional
+    public MarketMember findMemberByUsername(String username){
+        return marketSupport.findMemberByUsername(username);
+    }
+
+    @Transactional
+    public Product createProduct(PostDto postDto, long price){
+        return marketSaveProductUseCase.save(postDto, price);
     }
 }

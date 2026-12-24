@@ -1,15 +1,10 @@
-package com.back.shared.member.domain;
+package com.back.shared.member.dto;
 
 import com.back.boundedContext.member.domain.Member;
-import jakarta.persistence.GeneratedValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
-
-import static jakarta.persistence.GenerationType.IDENTITY;
 
 @AllArgsConstructor
 @Getter

@@ -5,6 +5,7 @@ import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.boundedContext.cash.out.WalletRepository;
+import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,9 +25,7 @@ public class CashFacade {
         return cashSyncMemberUseCase.syncMember(member);
     }
     @Transactional
-    public Wallet createWallet(CashMember holder) {
-        Wallet wallet = new Wallet(holder);
-
+    public Wallet createWallet(CashMemberDto holder) {
         return cashCreateWalletUseCase.createWallet(holder);
     }
     @Transactional(readOnly = true)

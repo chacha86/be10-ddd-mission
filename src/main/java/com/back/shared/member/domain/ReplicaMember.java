@@ -4,11 +4,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Getter
+@Setter //PostMember setter 필요해서
 @NoArgsConstructor
 public abstract class ReplicaMember extends BaseMember {
     //BaseIdAndTimeManual 역할을 함

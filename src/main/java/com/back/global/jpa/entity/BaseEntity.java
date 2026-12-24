@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 @MappedSuperclass
 @Getter
 public abstract class BaseEntity {
+
     public abstract int getId();
 
     public abstract LocalDateTime getCreateDate();

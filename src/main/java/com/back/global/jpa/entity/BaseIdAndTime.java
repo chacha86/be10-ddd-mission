@@ -27,4 +27,6 @@ public abstract class BaseIdAndTime extends BaseEntity {
 
     @LastModifiedDate
     private LocalDateTime modifyDate;
+
+
 }

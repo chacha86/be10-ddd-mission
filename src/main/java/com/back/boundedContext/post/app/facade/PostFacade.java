@@ -1,10 +1,9 @@
 package com.back.boundedContext.post.app.facade;
 
+import com.back.boundedContext.post.app.useCase.PostSyncMemberUseCase;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
-import com.back.boundedContext.post.out.PostMemberRepository;
-import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.dto.RsData;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -16,13 +15,13 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class PostFacade {
-	private final PostRepository postRepository;
-	private final PostMemberRepository postMemberRepository;
 	private final PostWriteUseCase postWriteUseCase;
+	private final PostSupport postSupport;
+	private final PostSyncMemberUseCase postSyncMemberUseCase;
 
 	@Transactional(readOnly = true)
 	public long count() {
-		return postRepository.count();
+		return postSupport.count();
 	}
 
 	@Transactional
@@ -32,25 +31,15 @@ public class PostFacade {
 
 	@Transactional(readOnly = true)
 	public Optional<Post> findById(int id) {
-		return postRepository.findById(id);
+		return postSupport.findById(id);
 	}
 
 	@Transactional
 	public PostMember syncMember(MemberDto member) {
-		PostMember _member = new PostMember(
-			member.getId(),
-			member.getUsername(),
-			"",
-			member.getNickname(),
-			member.getActivityScore(),
-			member.getCreateDate(),
-			member.getModifyDate()
-		);
-
-		return postMemberRepository.save(_member);
+		return postSyncMemberUseCase.syncMember(member);
 	}
 
 	public Optional<PostMember> findByUsername(String username) {
-		return postMemberRepository.findByUsername(username);
+		return postSupport.findMemberByUsername(username);
 	}
 }

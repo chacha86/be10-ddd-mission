@@ -5,6 +5,7 @@ import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.CashQueryService;
+import com.back.shared.cash.dto.CashMemberInfo;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class CashFacade {
     }
 
     @Transactional
-    public Wallet createWallet(CashMember holder) {
+    public Wallet createWallet(CashMemberInfo holder) {
         return cashCreateWalletUseCase.createWallet(holder);
     }
 

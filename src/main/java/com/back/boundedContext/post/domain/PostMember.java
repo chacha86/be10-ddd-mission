@@ -23,7 +23,5 @@ public class PostMember extends ReplicaMember {
 										LocalDateTime modifyDate
 	) {
 		super(id, username, password, nickname, activityScore, createDate, modifyDate);
-
-
 	}
 }

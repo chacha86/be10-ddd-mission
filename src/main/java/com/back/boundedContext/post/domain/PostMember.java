@@ -1,7 +1,6 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.global.entity.BaseIdAndTimeManual;
-import jakarta.persistence.Column;
+import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -11,11 +10,10 @@ import lombok.NoArgsConstructor;
 @Table(name="POST_MEMBER")
 @NoArgsConstructor
 @Getter
-public class PostMember extends BaseIdAndTimeManual {
+public class PostMember extends ReplicaMember {
     // 상속으로 id/시간 처리
-    @Column(unique = true)
-    private String username;
-    private String password;
-    private String nickname;
-    private int activityScore;
+
+    public PostMember(String username, String password, String nickname) {
+        super(username, password, nickname);
+    }
 }

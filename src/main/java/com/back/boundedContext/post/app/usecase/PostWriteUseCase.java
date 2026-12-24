@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.app.usecase;
 
+//20강! member를 참조하지 않게
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;

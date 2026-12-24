@@ -1,7 +1,5 @@
-package com.back.global.initData;
+package com.back.boundedContext.post.in;
 
-import com.back.boundedContext.member.app.MemberFacade;
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.PostFacade;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -11,51 +9,30 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 @Configuration
 @Slf4j
-public class DataInit {
-    private final DataInit self;
-    private final MemberFacade memberFacade;
+public class PostDataInit {
+    private final PostDataInit self;
     private final PostFacade postFacade;
 
-    public DataInit(
-            @Lazy DataInit self,
-            MemberFacade memberFacade,
+    public PostDataInit(
+            @Lazy PostDataInit self,
             PostFacade postFacade
     ) {
         this.self = self;
-        this.memberFacade = memberFacade;
         this.postFacade = postFacade;
     }
 
     @Bean
-    public ApplicationRunner baseInitDataRunner() {
+    @Order(2)
+    public ApplicationRunner postDataInitApplicationRunner() {
         return args -> {
-            self.makeBaseMembers();
             self.makeBasePosts();
             self.makeBasePostComments();
         };
-    }
-
-    @Transactional
-    public void makeBaseMembers() {
-        if (memberFacade.count() > 0) return;
-
-        Member systemMember = joinMember("system", "1234", "시스템");
-        Member holdingMember = joinMember("holding", "1234", "홀딩");
-        Member adminMember = joinMember("admin", "1234", "관리자");
-        Member user1Member = joinMember("user1", "1234", "유저1");
-        Member user2Member = joinMember("user2", "1234", "유저2");
-        Member user3Member = joinMember("user3", "1234", "유저3");
-    }
-
-    private Member joinMember(String username, String password, String nickname) {
-        RsData<Member> rsData = memberFacade.join(username, password, nickname);
-        log.info("[RsData] resultCode={}, msg={}, memberId={}",
-                rsData.getResultCode(), rsData.getMsg(), rsData.getData().getId());
-        return rsData.getData();
     }
 
     @Transactional

@@ -1,10 +1,10 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.service.MemberService;
-import com.back.shared.post.PostCommentDto;
-import com.back.shared.post.PostDto;
-import com.back.boundedContext.post.in.PostCommentCreatedEvent;
-import com.back.boundedContext.post.in.PostCreatedEvent;
+import com.back.shared.post.dto.PostCommentDto;
+import com.back.shared.post.dto.PostDto;
+import com.back.shared.post.event.PostCommentCreatedEvent;
+import com.back.shared.post.event.PostCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;

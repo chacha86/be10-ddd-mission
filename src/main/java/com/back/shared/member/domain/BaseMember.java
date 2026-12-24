@@ -1,6 +1,5 @@
 package com.back.shared.member.domain;
 
-
 import com.back.global.jpa.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
@@ -21,9 +20,10 @@ public abstract class BaseMember extends BaseEntity {
     private String nickname;
     private int activityScore;
 
-    public BaseMember(String username, String password, String nickname) {
+    public BaseMember(String username, String password, String nickname, int activityScore) {
         this.username = username;
         this.password = password;
         this.nickname = nickname;
+        this.activityScore = activityScore;
     }
 }

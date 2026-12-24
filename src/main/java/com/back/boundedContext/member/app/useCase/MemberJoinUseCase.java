@@ -2,15 +2,20 @@ package com.back.boundedContext.member.app.useCase;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
+import com.back.global.eventPublisher.EventPublisher;
+import com.back.shared.member.dto.MemberDto;
 import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
+import com.back.shared.member.event.MemberJoinedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
 
 @Service
 @RequiredArgsConstructor
 public class MemberJoinUseCase {
     private final MemberRepository memberRepository;
+    private final EventPublisher eventPublisher;
 
     public RsData<Member> join(String username, String password, String nickname) {
         memberRepository.findByUsername(username).ifPresent(m -> {
@@ -18,6 +23,11 @@ public class MemberJoinUseCase {
         });
 
         Member member = memberRepository.save(new Member(username, password, nickname));
+
+        // 이벤트 발행 (퍼블리셔에게 알림)
+        eventPublisher.publish(
+                new MemberJoinedEvent(new MemberDto(member))
+        );
 
         return new RsData<>("201-1", "%d번 회원이 생성되었습니다.".formatted(member.getId()), member);
 }

@@ -1,0 +1,39 @@
+package com.back.boundedContext.member.domain;
+
+import com.back.global.eventPublisher.EventPublisher;
+import com.back.shared.member.domain.SourceMember;
+import com.back.shared.member.dto.MemberDto;
+import com.back.shared.member.event.MemberModifiedEvent;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "MEMBER_MEMBER")
+@NoArgsConstructor
+@Getter
+public class Member extends SourceMember {
+    @Column(unique = true)
+    private String username;
+    private String password;
+    private String nickname;
+    private int activityScore;
+
+    public Member(String username, String password, String nickname) {
+        super(username, password, nickname);
+    }
+
+    public int increaseActivityScore(int amount) {
+        if(amount == 0) return this.activityScore; // 변경 될 값이 없을 때를 대비
+
+        setActivityScore(getActivityScore() + amount);
+
+        publishEvent(
+                new MemberModifiedEvent(new MemberDto(this))
+        );
+
+        return getActivityScore();
+    }
+}

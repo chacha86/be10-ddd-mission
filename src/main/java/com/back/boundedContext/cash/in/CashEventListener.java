@@ -6,6 +6,7 @@ import com.back.shared.Cash.event.CashMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,8 +30,8 @@ public class CashEventListener {
         cashFacade.syncMember(event.getMember());
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-    @Transactional(propagation = Propagation.REQUIRES_NEW)
+
+    @EventListener
     public void handle(CashMemberCreatedEvent event){
         cashFacade.createWallet(event.getCashMember());
     }

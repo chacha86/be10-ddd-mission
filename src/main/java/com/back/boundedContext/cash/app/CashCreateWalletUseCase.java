@@ -1,22 +1,19 @@
 package com.back.boundedContext.cash.app;
 
-import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.repository.WalletRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class CashWalletFacade {
+public class CashCreateWalletUseCase {
 
     private final WalletRepository walletRepository;
 
+    @Transactional
     public Wallet create(Wallet wallet) {
         return walletRepository.save(wallet);
-    }
-
-    public Wallet findByHolder(CashMember holder) {
-        return walletRepository.findByHolder(holder);
     }
 }

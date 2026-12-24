@@ -1,10 +1,8 @@
 package com.back.boundedContext.cash.in;
 
-import com.back.boundedContext.cash.app.CashMemberFacade;
-import com.back.boundedContext.cash.app.CashWalletFacade;
+import com.back.boundedContext.cash.app.CashSupport;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
-
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,17 +15,14 @@ import java.math.BigDecimal;
 @Configuration
 public class CashDataInit {
     private final CashDataInit self;
-    private final CashWalletFacade cashWalletFacade;
-    private final CashMemberFacade cashMemberFacade;
+    private final CashSupport cashSupport;
 
     public CashDataInit(
             @Lazy CashDataInit self,
-            CashWalletFacade cashWalletFacade,
-            CashMemberFacade cashMemberFacade
+            CashSupport cashSupport
     ) {
         this.self = self;
-        this.cashWalletFacade = cashWalletFacade;
-        this.cashMemberFacade = cashMemberFacade;
+        this.cashSupport = cashSupport;
     }
 
     @Order(3)
@@ -40,11 +35,11 @@ public class CashDataInit {
 
     @Transactional
     public void creditCash() {
-        CashMember user1Member = cashMemberFacade.findByUsername("user1").get();
-        CashMember user2Member = cashMemberFacade.findByUsername("user2").get();
+        CashMember user1Member = cashSupport.findByUsername("user1").get();
+        CashMember user2Member = cashSupport.findByUsername("user2").get();
 
-        Wallet user1Wallet = cashWalletFacade.findByHolder(user1Member);
-        Wallet user2Wallet = cashWalletFacade.findByHolder(user2Member);
+        Wallet user1Wallet = cashSupport.findByHolder(user1Member);
+        Wallet user2Wallet = cashSupport.findByHolder(user2Member);
 
         user1Wallet.credit(BigDecimal.valueOf(100_000L));
         user1Wallet.credit(BigDecimal.valueOf(150_000L));

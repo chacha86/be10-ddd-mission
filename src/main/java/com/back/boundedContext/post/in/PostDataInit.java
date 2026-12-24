@@ -6,6 +6,7 @@ import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.rsData.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
@@ -25,6 +26,7 @@ public class PostDataInit {
         this.postFacade = postFacade;
     }
 
+    @Bean
     @Order(2)
     public ApplicationRunner postDataInitApplicationRunner() {
         return args -> {

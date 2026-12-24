@@ -1,0 +1,19 @@
+package com.back.boundedContext.market.domain;
+
+import com.back.shared.member.domain.ReplicaMember;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.time.LocalDateTime;
+
+@Entity
+@AllArgsConstructor
+@Getter
+@Table(name = "MARKET_MEMBER")
+public class MarketMember extends ReplicaMember {
+    public MarketMember(int id, LocalDateTime createDate, LocalDateTime modifyDate, String username, String password, String nickname, int activityScore) {
+        super(id, createDate, modifyDate, username, password, nickname, activityScore);
+    }
+}

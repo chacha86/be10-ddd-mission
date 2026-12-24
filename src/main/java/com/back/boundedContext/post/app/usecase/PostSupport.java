@@ -4,9 +4,13 @@ import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostMemberRepository;
 import com.back.boundedContext.post.out.PostRepository;
+import com.back.global.exception.DomainException;
+import com.back.global.rsData.RsData;
+import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -15,8 +19,22 @@ public class PostSupport {
     private final PostRepository postRepository;
     private final PostMemberRepository postMemberRepository;
 
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
+    public PostDto findByIdDto(int id) {
+        Post post = postRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "POST를 찾을 수 없습니다."));
+        return new PostDto(post);
+    }
+
+    public Post findById(int id) {
+        return postRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "POST를 찾을 수 없습니다."));
+    }
+
+
+    public List<Post> findAll() {
+        return  postRepository.findAll();
+    }
+
+    public List<PostDto> findAllDto() {
+        return postRepository.findAll().stream().map(PostDto::new).toList();
     }
 
     public Optional<PostMember> findByUsername(String username){

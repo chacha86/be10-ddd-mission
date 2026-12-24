@@ -7,10 +7,12 @@ import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberDto;
+import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -32,8 +34,23 @@ public class PostFacade {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Post> findById(int id) {
+    public PostDto findByIdDto(int id) {
+        return postSupport.findByIdDto(id);
+    }
+
+    @Transactional(readOnly = true)
+    public Post findById(int id) {
         return postSupport.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Post> findAll() {
+        return postSupport.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<PostDto> findAllDto() {
+        return postSupport.findAllDto();
     }
 
     @Transactional(readOnly = true)

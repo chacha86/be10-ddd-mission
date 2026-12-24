@@ -5,6 +5,7 @@ import com.back.boundedContext.cash.app.useCase.CashCreateWalletUseCase;
 import com.back.boundedContext.cash.app.useCase.CashSynncUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
+import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,13 +22,14 @@ public class CashFacade {
     private final CashSynncUseCase cashSynncUseCase;
 
     @Transactional
-    public Wallet createWallet(CashMember holder) {
+    public Wallet createWallet(CashMemberDto holder) {
         return cashCreateWalletUseCase.createWallet(holder);
     }
 
     @Transactional
     public CashMember syncMember(MemberDto member) {
         return cashSynncUseCase.syncMember(member);
+        //얘가 createwallet() 호출하는 event 전달해야함
     }
 
 

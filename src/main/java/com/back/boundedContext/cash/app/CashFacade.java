@@ -6,6 +6,7 @@ import com.back.boundedContext.cash.app.usecase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
 import com.back.global.rsData.RsData;
+import com.back.shared.Cash.dto.CashMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -22,8 +23,8 @@ public class CashFacade {
 
 
     @Transactional
-    public RsData<CashWallet> createWallet(CashMember cashMember){
-        return cashCreateWalletUseCase.create(cashMember);
+    public RsData<CashWallet> createWallet(CashMemberDto cashMemberDto){
+        return cashCreateWalletUseCase.create(cashMemberDto);
     }
 
     @Transactional(readOnly = true)

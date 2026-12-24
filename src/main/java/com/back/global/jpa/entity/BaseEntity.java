@@ -9,11 +9,17 @@ import java.time.LocalDateTime;
 @MappedSuperclass
 @Getter
 public abstract class BaseEntity {
-    public abstract int getId();
-    public abstract LocalDateTime getCreateDate();
-    public abstract LocalDateTime getModifyDate();
+  public abstract int getId();
 
-    protected void publishEvent(Object event) {
-      GlobalConfig.getEventPublisher().publish(event);
-    }
+  public abstract LocalDateTime getCreateDate();
+
+  public abstract LocalDateTime getModifyDate();
+
+  protected void publishEvent(Object event) {
+    GlobalConfig.getEventPublisher().publish(event);
+  }
+
+  public String getModelTypeCode() {
+    return this.getClass().getSimpleName();
+  }
 }

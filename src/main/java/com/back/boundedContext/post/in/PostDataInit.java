@@ -27,14 +27,13 @@ public class PostDataInit {
     }
 
     @Bean
-    public ApplicationRunner baseInitDataRunner() {
+    @Order(2)
+    public ApplicationRunner postDataInitApplicationRunner() {
         return args -> {
             self.makeBasePosts();
             self.makeBasePostComments();
         };
     }
-
-
 
     @Transactional
     public void makeBasePosts() {
@@ -43,7 +42,6 @@ public class PostDataInit {
         PostMember user1Member = postFacade.findMemberByUsername("user1").get();
         PostMember user2Member = postFacade.findMemberByUsername("user2").get();
         PostMember user3Member = postFacade.findMemberByUsername("user3").get();
-
 
         RsData<Post> post1RsData = postFacade.write(user1Member, "제목1", "내용1");
         log.debug(post1RsData.getMsg());
@@ -76,7 +74,6 @@ public class PostDataInit {
         PostMember user1Member = postFacade.findMemberByUsername("user1").get();
         PostMember user2Member = postFacade.findMemberByUsername("user2").get();
         PostMember user3Member = postFacade.findMemberByUsername("user3").get();
-
 
         if (post1.hasComments()) return;
 

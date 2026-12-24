@@ -1,6 +1,9 @@
 package com.back.boundedContext.market.in;
 
 import com.back.boundedContext.market.app.MarketFacade;
+import com.back.boundedContext.market.domain.MarketMember;
+import com.back.shared.market.dto.MarketMemberDto;
+import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +28,22 @@ public class MarketEventListener {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(MemberModifiedEvent event){
         marketFacade.syncMember(event.getMember());
+    }
+
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void handle(MarketMemberCreatedEvent event){
+        MarketMemberDto dto = event.getMember();
+        marketFacade.createCart(new MarketMember(
+                dto.getId(),
+                dto.getCreateDate(),
+                dto.getModifyDate(),
+                dto.getUsername(),
+                "",
+                dto.getNickname(),
+                dto.getActivityScore()
+        ));
     }
 
 

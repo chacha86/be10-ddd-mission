@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.in;
 
 import com.back.boundedContext.market.app.MarketFacade;
+import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.shared.post.dto.PostDto;
@@ -36,6 +37,7 @@ public class MarketDataInit {
     public ApplicationRunner marketDataInitApplicationRunner() {
         return args -> {
             self.makeBaseProducts();
+            self.makeBaseCartItems();
         };
     }
 
@@ -82,5 +84,37 @@ public class MarketDataInit {
                 post6,
                 35_000
         );
+    }
+
+    @Transactional
+    public void makeBaseCartItems() {
+        MarketMember user1Member = marketFacade.findMemberByUsername("user1");
+        MarketMember user2Member = marketFacade.findMemberByUsername("user2");
+        MarketMember user3Member = marketFacade.findMemberByUsername("user3");
+
+        Cart cart1 = marketFacade.createCart(user1Member).getData();
+        Cart cart2 = marketFacade.createCart(user2Member).getData();
+        Cart cart3 = marketFacade.createCart(user3Member).getData();
+
+        Product product1 = marketFacade.findProductById(1);
+        Product product2 = marketFacade.findProductById(2);
+        Product product3 = marketFacade.findProductById(3);
+        Product product4 = marketFacade.findProductById(4);
+        Product product5 = marketFacade.findProductById(5);
+        Product product6 = marketFacade.findProductById(6);
+
+        if (cart1.hasItems()) return;
+
+        cart1.addItem(product1);
+        cart1.addItem(product2);
+        cart1.addItem(product3);
+        cart1.addItem(product4);
+
+        cart2.addItem(product1);
+        cart2.addItem(product2);
+        cart2.addItem(product3);
+
+        cart3.addItem(product1);
+        cart3.addItem(product2);
     }
 }

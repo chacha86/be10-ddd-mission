@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.app.usecase;
 
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Product;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
 import com.back.global.exception.DomainException;
@@ -24,5 +25,9 @@ public class MarketSupport {
 
     public MarketMember findMemberByUsername(String username){
         return marketMemberRepository.findByUsername(username).orElseThrow(() -> new DomainException("401-1", "회원을 찾을 수 없습니다."));
+    }
+
+    public Product findProductById(int id){
+        return marketProductRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "상품을 찾을 수 없습니다."));
     }
 }

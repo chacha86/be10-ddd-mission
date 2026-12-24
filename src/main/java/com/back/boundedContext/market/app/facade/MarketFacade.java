@@ -1,9 +1,10 @@
 package com.back.boundedContext.market.app.facade;
 
-import com.back.boundedContext.cash.app.support.CashSupport;
-import com.back.boundedContext.cash.app.useCase.CashCreateWalletUseCase;
+import com.back.boundedContext.market.app.support.MarketSupport;
+import com.back.boundedContext.market.app.useCase.MarketCreateProductUseCase;
 import com.back.boundedContext.market.app.useCase.MarketSyncMemberUseCase;
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Product;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,42 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class MarketFacade {
     private final MarketSyncMemberUseCase marketSyncMemberUseCase;
+    private final MarketCreateProductUseCase marketCreateProductUseCase;
+    private final MarketSupport marketSupport;
 
     @Transactional
     public MarketMember syncMember(MemberDto member){
         return marketSyncMemberUseCase.syncMember(member);
     }
 
+    @Transactional
+    public Product createProduct(
+            MarketMember seller,
+            String sourceTypeCode,
+            int sourceId,
+            String name,
+            String description,
+            long price,
+            long salePrice
+    ) {
+        return marketCreateProductUseCase.createProduct(
+                seller,
+                sourceTypeCode,
+                sourceId,
+                name,
+                description,
+                price,
+                salePrice
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<MarketMember> findMemberByUsername(String username) {
+        return marketSupport.findMemberByUsername(username);
+    }
+
+    @Transactional(readOnly = true)
+    public long productsCount(){
+        return marketSupport.productsCount();
+    }
 }

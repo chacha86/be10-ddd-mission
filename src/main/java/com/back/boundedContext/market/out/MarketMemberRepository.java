@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
 public interface MarketMemberRepository extends JpaRepository<MarketMember, Integer> {
-    Optional<CashMember> findByUsername(String username);
+    Optional<MarketMember> findByUsername(String username);
 }

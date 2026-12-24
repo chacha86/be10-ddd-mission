@@ -38,16 +38,14 @@ public class PostFacade {
 
   @Transactional
   public PostMember syncMember(MemberDto memberDto) {
-
     PostMember postMember = new PostMember(
+        memberDto.getId(),
+        memberDto.getCreateDate(),
+        memberDto.getModifyDate(),
         memberDto.getUsername(),
         "",
         memberDto.getNickname()
     );
-    postMember.setId(memberDto.getId());
-    postMember.setCreateDate(memberDto.getCreateDate());
-    postMember.setModifyDate(memberDto.getModifyDate());
-
     return postMemberRepository.save(postMember);
   }
 }

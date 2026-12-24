@@ -4,14 +4,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Getter
 @NoArgsConstructor
-@Setter
 /**
  * 복제 회원 엔티티용
  */
@@ -21,7 +19,11 @@ public abstract class ReplicaMember extends BaseMember {
   private LocalDateTime createDate;
   private LocalDateTime modifyDate;
 
-  public ReplicaMember(String username, String password, String nickname) {
+  public ReplicaMember(int id, LocalDateTime createDate, LocalDateTime modifyDate,
+                       String username, String password, String nickname) {
     super(username, password, nickname);
+    this.id = id;
+    this.createDate = createDate;
+    this.modifyDate = modifyDate;
   }
 }

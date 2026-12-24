@@ -16,4 +16,13 @@ public class RestClientConfig {
                 .baseUrl(baseUrl + "/api/v1/member")
                 .build();
     }
+
+    @Bean
+    public RestClient postRestClient(
+            @Value("${post-api.base-url}") String baseUrl
+    ) {
+        return RestClient.builder()
+                .baseUrl(baseUrl + "/api/v1/post")
+                .build();
+    }
 }

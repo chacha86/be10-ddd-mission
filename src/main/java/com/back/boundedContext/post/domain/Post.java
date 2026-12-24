@@ -3,6 +3,7 @@ package com.back.boundedContext.post.domain;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
@@ -15,13 +16,18 @@ import static jakarta.persistence.FetchType.LAZY;
 
 @Entity
 @Table(name = "POST_POST")
+@NamedEntityGraph(name = "Post.withAuthor", attributeNodes = @NamedAttributeNode("author"))
 @NoArgsConstructor
 public class Post extends BaseIdAndTime {
+
+    @Getter
     @ManyToOne(fetch = LAZY)
     private PostMember author;
 
+    @Getter
     private String title;
 
+    @Getter
     @Column(columnDefinition = "LONGTEXT")
     private String content;
 

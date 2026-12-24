@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 
@@ -29,5 +30,13 @@ public class PostSupport {
 
     public Optional<PostMember> findByUsername(String username) {
         return postMemberRepository.findByUsername(username);
+    }
+
+    public List<Post> findAll() {
+        return postRepository.findAll();
+    }
+
+    public Optional<Post> findPostAndAuthorById(int postId) {
+        return postRepository.findPostAndAuthorById(postId);
     }
 }

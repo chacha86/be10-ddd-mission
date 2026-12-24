@@ -1,5 +1,6 @@
 package com.back.boundedContext.member.in;
 
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.service.MemberService;
 import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.dto.PostDto;
@@ -15,7 +16,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 @Service
 @RequiredArgsConstructor
 public class MemberEventListener {
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     //글 작성
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
@@ -23,7 +24,7 @@ public class MemberEventListener {
     public void handle(PostCreatedEvent postCreatedEvent) {
         PostDto postDto = postCreatedEvent.getPostDto();
 
-        memberService.findById(postDto.getAuthorId()).ifPresent(member ->
+        memberFacade.findById(postDto.getAuthorId()).ifPresent(member ->
                 member.increaseActivityScore(3));
     }
 
@@ -33,7 +34,7 @@ public class MemberEventListener {
     public void handle(PostCommentCreatedEvent commentCreatedEvent) {
         PostCommentDto postCommentDto = commentCreatedEvent.getPostCommentDto();
 
-        memberService.findById(postCommentDto.getAuthorId()).ifPresent(member -> {
+        memberFacade.findById(postCommentDto.getAuthorId()).ifPresent(member -> {
             member.increaseActivityScore(1);
         });
     }

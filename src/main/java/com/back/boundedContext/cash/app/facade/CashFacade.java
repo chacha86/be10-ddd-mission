@@ -9,6 +9,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.text.html.Option;
+import java.util.List;
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class CashFacade {
@@ -39,4 +43,11 @@ public class CashFacade {
         return walletRepository.save(wallet);
     }
 
+    public Optional<CashMember> findByUsername(String username) {
+        return cashMemberRepository.findByUsername(username);
+    }
+
+    public Optional<Wallet> findWalletByHolder(CashMember holder) {
+        return walletRepository.findByHolder(holder);
+    }
 }

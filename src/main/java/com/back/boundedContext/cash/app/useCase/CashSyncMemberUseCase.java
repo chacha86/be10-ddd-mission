@@ -1,7 +1,6 @@
-package com.back.boundedContext.cash.app;
+package com.back.boundedContext.cash.app.useCase;
 
 import com.back.boundedContext.cash.domain.CashMember;
-import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -10,12 +9,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class CashFacade {
+public class CashSyncMemberUseCase {
+
     private final CashMemberRepository cashMemberRepository;
 
     @Transactional
     public CashMember syncMember(MemberDto member) {
-        CashMember _member = new CashMember(
+        CashMember cashmember = new CashMember(
                 member.getId(),
                 member.getCreateDate(),
                 member.getModifyDate(),
@@ -25,13 +25,6 @@ public class CashFacade {
                 member.getActivityScore()
         );
 
-        return cashMemberRepository.save(_member);
-    }
-
-    @Transactional
-    public Wallet createWallet(CashMember holder) {
-        Wallet wallet = new Wallet(holder);
-
-        return walletRepository.save(wallet);
+        return cashMemberRepository.save(cashmember);
     }
 }

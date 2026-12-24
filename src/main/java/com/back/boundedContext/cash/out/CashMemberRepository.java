@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface CashMemberRepository extends JpaRepository<CashMember, Integer> {
     Optional<CashMember> findByUsername(String username);
+
 }

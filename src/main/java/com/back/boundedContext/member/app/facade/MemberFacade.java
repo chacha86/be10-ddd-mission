@@ -29,7 +29,7 @@ public class MemberFacade {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Member> findByUsername(String username) {
+    public Optional<Member> findMemberByUsername(String username) {
         return memberRepository.findByUsername(username);
     }
 

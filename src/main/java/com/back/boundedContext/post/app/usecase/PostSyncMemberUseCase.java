@@ -9,10 +9,10 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class PostSyncMemberUserCase {
+public class PostSyncMemberUseCase {
     private final PostMemberRepository postMemberRepository;
 
-    public RsData<PostMember> sync(MemberDto memberDto){
+    public RsData<PostMember> syncMember(MemberDto memberDto){
         PostMember postmember = postMemberRepository.save(new PostMember(
                 memberDto.getId(),
                 memberDto.getCreateDate(),

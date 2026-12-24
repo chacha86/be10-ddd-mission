@@ -39,6 +39,6 @@ public class CashFacade {
 
     @Transactional
     public RsData<CashMember> syncMember(MemberDto memberDto){
-        return cashSyncMemberUseCase.saveMember(memberDto);
+        return cashSyncMemberUseCase.syncMember(memberDto);
     }
 }

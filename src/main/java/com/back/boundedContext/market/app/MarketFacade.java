@@ -8,25 +8,19 @@ import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
-import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.post.dto.PostDto;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
+@RequiredArgsConstructor
 public class MarketFacade {
     private final MarketSyncMemberUseCase marketSyncMemberUseCase;
     private final MarketSaveProductUseCase marketSaveProductUseCase;
     private final MarketSupport marketSupport;
     private final MarketCreateCartUseCase marketCreateCartUseCase;
-
-    public MarketFacade(MarketSyncMemberUseCase marketSyncMemberUseCase, MarketSaveProductUseCase marketSaveProductUseCase, MarketSupport marketSupport, MarketCreateCartUseCase marketCreateCartUseCase) {
-        this.marketSyncMemberUseCase = marketSyncMemberUseCase;
-        this.marketSaveProductUseCase = marketSaveProductUseCase;
-        this.marketSupport = marketSupport;
-        this.marketCreateCartUseCase = marketCreateCartUseCase;
-    }
 
     @Transactional
     public RsData<MarketMember> syncMember(MemberDto memberDto){

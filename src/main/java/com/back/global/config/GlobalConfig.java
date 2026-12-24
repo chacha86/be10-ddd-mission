@@ -1,4 +1,4 @@
-package com.back.global.global;
+package com.back.global.config;
 
 import com.back.global.eventPublisher.EventPublisher;
 import lombok.Getter;

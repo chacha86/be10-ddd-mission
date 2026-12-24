@@ -5,7 +5,6 @@ import com.back.boundedContext.market.domain.Product;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
 import com.back.global.exception.DomainException;
-import com.back.global.rsData.RsData;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

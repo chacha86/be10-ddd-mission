@@ -1,7 +1,6 @@
 package com.back.global.jpa.entity;
 
 import jakarta.persistence.EntityListeners;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.AccessLevel;
@@ -12,8 +11,6 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
-
-import static jakarta.persistence.GenerationType.IDENTITY;
 
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
@@ -26,8 +23,4 @@ public abstract class BaseManualIdAndTime extends BaseEntity {
     private LocalDateTime createDate;
     @LastModifiedDate
     private LocalDateTime modifyDate;
-
-//    public BaseManualIdAndTime(int id){
-//        this.id = id;
-//    }
 }

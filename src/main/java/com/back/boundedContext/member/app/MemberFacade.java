@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
-public class MemberFaCade {
+public class MemberFacade {
 
     private final MemberJoinUseCase memberJoinUseCase;
     private final MemberSupport memberSupport;

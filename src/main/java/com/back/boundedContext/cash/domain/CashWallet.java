@@ -1,7 +1,6 @@
 package com.back.boundedContext.cash.domain;
 
 
-import com.back.global.exception.DomainException;
 import com.back.global.jpa.entity.BaseEntity;
 import com.back.global.jpa.entity.BaseManualIdAndTime;
 import jakarta.persistence.*;
@@ -19,7 +18,7 @@ public class CashWallet extends BaseManualIdAndTime {
     private CashMember holder;
 
     @Getter
-    private int balance;
+    private long balance;
 
     @OneToMany(mappedBy = "wallet", cascade = (CascadeType.PERSIST), orphanRemoval = true)
     private List<CashLog> cashLogs = new ArrayList<>();

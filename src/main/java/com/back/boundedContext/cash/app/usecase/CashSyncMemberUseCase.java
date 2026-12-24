@@ -16,7 +16,7 @@ public class CashSyncMemberUseCase {
     private final CashMemberRepository cashMemberRepository;
     private final EventPublisher eventPublisher;
 
-    public RsData<CashMember> saveMember(MemberDto memberDto){
+    public RsData<CashMember> syncMember(MemberDto memberDto){
         boolean isNew = true;
         if(cashMemberRepository.existsById(memberDto.getId())){
             isNew = false;

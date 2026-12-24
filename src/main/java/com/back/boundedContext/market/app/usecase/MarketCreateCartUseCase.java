@@ -5,7 +5,6 @@ import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.out.MarketCartRepository;
 import com.back.global.rsData.RsData;
-import com.back.shared.market.dto.MarketMemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

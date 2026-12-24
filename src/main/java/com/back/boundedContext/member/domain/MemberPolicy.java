@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class MemberPolicy {
-    public static int PASSWORD_CHANGE_DAYS = 90;
+    public final static int PASSWORD_CHANGE_DAYS = 90;
 
     public int getNeedToChangePasswordDays(){
         return PASSWORD_CHANGE_DAYS;
@@ -17,7 +17,7 @@ public class MemberPolicy {
                 .isBefore(LocalDateTime.now());
     }
 
-    public Duration getNeedToChagePasswordPeriod(){
+    public Duration getNeedToChangePasswordPeriod(){
         return Duration.ofDays(PASSWORD_CHANGE_DAYS);
     }
 

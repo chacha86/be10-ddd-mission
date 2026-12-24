@@ -1,6 +1,6 @@
 package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.app.MemberFaCade;
+import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
@@ -14,14 +14,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 public class MemberDataInit {
     private final MemberDataInit self;
-    private final MemberFaCade memberFaCade;
+    private final MemberFacade memberFacade;
 
     public MemberDataInit(
             @Lazy MemberDataInit self,
-            MemberFaCade memberFaCade
+            MemberFacade memberFacade
     ) {
         this.self = self;
-        this.memberFaCade = memberFaCade;
+        this.memberFacade = memberFacade;
     }
 
     @Bean
@@ -34,14 +34,14 @@ public class MemberDataInit {
 
     @Transactional
     public void makeBaseMembers() {
-        if (memberFaCade.count() > 0) return;
+        if (memberFacade.count() > 0) return;
 
-        Member systemMember = memberFaCade.join("system", "1234", "시스템").getData();
-        Member holdingMember = memberFaCade.join("holding", "1234", "홀딩").getData();
-        Member adminMember = memberFaCade.join("admin", "1234", "관리자").getData();
-        Member user1Member = memberFaCade.join("user1", "1234", "유저1").getData();
-        Member user2Member = memberFaCade.join("user2", "1234", "유저2").getData();
-        Member user3Member = memberFaCade.join("user3", "1234", "유저3").getData();
+        Member systemMember = memberFacade.join("system", "1234", "시스템").getData();
+        Member holdingMember = memberFacade.join("holding", "1234", "홀딩").getData();
+        Member adminMember = memberFacade.join("admin", "1234", "관리자").getData();
+        Member user1Member = memberFacade.join("user1", "1234", "유저1").getData();
+        Member user2Member = memberFacade.join("user2", "1234", "유저2").getData();
+        Member user3Member = memberFacade.join("user3", "1234", "유저3").getData();
     }
 
 }

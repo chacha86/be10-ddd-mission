@@ -26,7 +26,6 @@ public class PostEventListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(MemberModifiedEvent event){
-        System.out.println("=== : " + event.getMember().getActivityScore());
         postFacade.syncMember(event.getMember());
     }
 }

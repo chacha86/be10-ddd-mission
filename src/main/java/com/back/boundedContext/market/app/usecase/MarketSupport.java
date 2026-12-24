@@ -5,19 +5,15 @@ import com.back.boundedContext.market.domain.Product;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
 import com.back.global.exception.DomainException;
-import com.back.global.rsData.RsData;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class MarketSupport {
 
     private final MarketProductRepository marketProductRepository;
     private final MarketMemberRepository marketMemberRepository;
-
-    public MarketSupport(MarketProductRepository marketProductRepository, MarketMemberRepository marketMemberRepository) {
-        this.marketProductRepository = marketProductRepository;
-        this.marketMemberRepository = marketMemberRepository;
-    }
 
     public long count(){
         return marketProductRepository.count();

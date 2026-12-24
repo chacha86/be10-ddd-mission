@@ -1,5 +1,7 @@
 package com.back.boundedContext.post.app.facade;
 
+import com.back.boundedContext.post.app.support.PostSupport;
+import com.back.boundedContext.post.app.usecase.PostSyncUseCase;
 import com.back.boundedContext.post.app.usecase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -19,41 +21,36 @@ public class PostFacade {
 
     private final PostRepository postRepository;
     private final PostWriteUseCase postWriteUseCase;
+    private final PostSyncUseCase postSyncUseCase;
     private final PostMemberRepository postMemberRepository;
+    private final PostSupport postSupport;
 
-    @Transactional(readOnly = true)
-    public long count() {
-        return postRepository.count();
-    }
 
     @Transactional
     public RsData<Post> write (PostMember author, String title, String content){
         return postWriteUseCase.write(author, title, content);
     }
 
-    @Transactional(readOnly = true)
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
-    }
-
     @Transactional
     public PostMember syncMember(MemberDto member) {
-        PostMember _member = new PostMember(
-                member.getId(),
-                member.getCreateDate(),
-                member.getModifyDate(),
-                member.getUsername(),
-                "",
-                member.getNickname(),
-                member.getActivityScore()
-        );
-
-        return postMemberRepository.save(_member);
+        return postSyncUseCase.syncMember(member);
     }
 
     @Transactional(readOnly = true)
     public Optional<PostMember> findMemberByUsername(String username) {
-        return postMemberRepository.findByUsername(username);
+        return postSupport.findMemberByUsername(username);
+
     }
+
+    @Transactional(readOnly = true)
+    public long count() {
+        return postSupport.count();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Post> findById(int id) {
+        return postSupport.findById(id);
+    }
+
 
 }

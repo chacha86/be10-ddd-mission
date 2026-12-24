@@ -1,6 +1,5 @@
 package com.back.shared.post.in;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;

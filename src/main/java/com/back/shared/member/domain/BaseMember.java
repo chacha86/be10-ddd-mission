@@ -1,4 +1,4 @@
-package com.back.boundedContext.member.domain;
+package com.back.shared.member.domain;
 
 import com.back.global.jpa.entity.BaseEntity;
 import jakarta.persistence.Column;

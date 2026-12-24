@@ -1,8 +1,6 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.boundedContext.member.domain.ReplicaMember;
-import com.back.global.jpa.entity.BaseIdAndTimeManual;
-import jakarta.persistence.Column;
+import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;

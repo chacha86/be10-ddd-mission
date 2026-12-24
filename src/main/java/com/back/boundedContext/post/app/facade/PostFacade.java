@@ -1,6 +1,5 @@
 package com.back.boundedContext.post.app.facade;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.query.PostQueryService;
 import com.back.boundedContext.post.app.useCase.PostCommentWriteUseCase;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
@@ -33,7 +32,7 @@ public class PostFacade {
     }
 
     @Transactional
-    public PostComment writeComment(Post post, Member author, String content) {
+    public PostComment writeComment(Post post, PostMember author, String content) {
         return postCommentWriteUseCase.writeComment(post, author, content);
     }
 

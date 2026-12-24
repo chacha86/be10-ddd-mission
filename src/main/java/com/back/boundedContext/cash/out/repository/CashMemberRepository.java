@@ -1,4 +1,4 @@
-package com.back.boundedContext.cash.out;
+package com.back.boundedContext.cash.out.repository;
 
 
 import com.back.boundedContext.cash.domain.CashMember;

@@ -9,21 +9,23 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import static jakarta.persistence.FetchType.*;
+
 @Entity
 @NoArgsConstructor
 @Table(name = "POST_POST_COMMENT")
 @Getter
 public class PostComment extends BaseIdAndTime {
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = LAZY)
     private Post post;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Member author;
+    @ManyToOne(fetch = LAZY)
+    private PostMember author;
 
     private String content;
 
-    public PostComment(Post post, Member author, String content) {
+    public PostComment(Post post, PostMember author, String content) {
         this.post = post;
         this.author = author;
         this.content = content;

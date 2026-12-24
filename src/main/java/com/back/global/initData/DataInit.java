@@ -1,11 +1,10 @@
 package com.back.global.initData;
 
+import com.back.boundedContext.member.app.facade.MemberFacade;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.app.facade.PostFacade;
-import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
-import com.back.boundedContext.member.app.facade.MemberFacade;
-import com.back.boundedContext.post.app.query.PostQueryService;
+import com.back.boundedContext.post.domain.PostMember;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -56,15 +55,16 @@ public class DataInit {
 
         if (postFacade.count() > 0) return;
 
-        Member user1 = memberFacade.findByUsername("user1").orElseThrow();
-        Member user2 = memberFacade.findByUsername("user2").orElseThrow();
-        Member user3 = memberFacade.findByUsername("user3").orElseThrow();
+        PostMember user1 = postFacade.findMemberByUsername("user1").orElseThrow();
+        PostMember user2 = postFacade.findMemberByUsername("user2").orElseThrow();
+        PostMember user3 = postFacade.findMemberByUsername("user3").orElseThrow();
 
         Post post1 = postFacade.write(user1, "제목1", "내용1").getData();
         Post post2 = postFacade.write(user1, "제목2", "내용2").getData();
         Post post3 = postFacade.write(user1, "제목3", "내용3").getData();
         Post post4 = postFacade.write(user2, "제목4", "내용4").getData();
         Post post5 = postFacade.write(user2, "제목5", "내용5").getData();
+        Post post6 = postFacade.write(user3, "제목6", "내용6").getData();
     }
 
     @Transactional
@@ -78,9 +78,9 @@ public class DataInit {
 
         if (!post1.getCommentList().isEmpty()) return;
 
-        Member user1 = memberFacade.findByUsername("user1").orElseThrow();
-        Member user2 = memberFacade.findByUsername("user2").orElseThrow();
-        Member user3 = memberFacade.findByUsername("user3").orElseThrow();
+        PostMember user1 = postFacade.findMemberByUsername("user1").orElseThrow();
+        PostMember user2 = postFacade.findMemberByUsername("user2").orElseThrow();
+        PostMember user3 = postFacade.findMemberByUsername("user3").orElseThrow();
 
         post1.addComment(user1, "댓글1");
         post1.addComment(user2, "댓글2");

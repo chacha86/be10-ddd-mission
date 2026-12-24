@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -27,7 +28,7 @@ public class PostFacade {
     private final PostMemberRepository postMemberRepository;
 
     @Transactional
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
         return postWriteUseCase.write(author, title, content);
     }
 
@@ -44,6 +45,10 @@ public class PostFacade {
 
         postMemberRepository.save(postMember);
 
+    }
+
+    public Optional<PostMember> findMemberByUsername(String username) {
+        return postQueryService.findMemberByUsername(username);
     }
 
     public long count() {

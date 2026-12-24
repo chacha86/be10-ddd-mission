@@ -2,7 +2,7 @@ package com.back.boundedContext.market.app.useCase;
 
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
-import com.back.boundedContext.market.out.ProductRepository;
+import com.back.boundedContext.market.out.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

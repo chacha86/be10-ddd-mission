@@ -1,33 +1,49 @@
 package com.back.boundedContext.market.in;
 
 import com.back.boundedContext.market.app.facade.MarketFacade;
+import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
+import com.back.boundedContext.market.domain.entity.Product;
 import com.back.shared.post.dto.post.PostInfo;
 import com.back.shared.post.out.PostApiClient;
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
 
 @Configuration
-@RequiredArgsConstructor
 public class MarketDataInit {
 
     private final PostApiClient postApiClient;
     private final MarketFacade marketFacade;
+    private final MarketDataInit self;
+
+    public MarketDataInit(
+            PostApiClient postApiClient,
+            MarketFacade marketFacade,
+            @Lazy MarketDataInit self
+    ) {
+        this.postApiClient = postApiClient;
+        this.marketFacade = marketFacade;
+        this.self = self;
+    }
 
     @Bean
     @Order(3)
     public ApplicationRunner marketDataInitApplicationRunner() {
-        return args -> makeBaseProducts();
+        return args -> {
+            makeBaseProducts();
+            self.makeBaseCartItems();
+        };
     }
 
-
     public void makeBaseProducts() {
+
         if (marketFacade.productsCount() > 0) {
             return;
         }
@@ -38,6 +54,7 @@ public class MarketDataInit {
                 .toList();
 
         for (PostInfo post : posts) {
+
             String username = switch (post.id()) {
                 case 1, 2, 3 -> "user1";
                 case 4, 5 -> "user2";
@@ -61,5 +78,38 @@ public class MarketDataInit {
                     price
             );
         }
+    }
+
+    @Transactional
+    public void makeBaseCartItems() {
+
+        MarketMember user1 = marketFacade.findMemberByUsername("user1").orElseThrow();
+        MarketMember user2 = marketFacade.findMemberByUsername("user2").orElseThrow();
+        MarketMember user3 = marketFacade.findMemberByUsername("user3").orElseThrow();
+
+        Cart cart1 = marketFacade.findCartByBuyer(user1).orElseThrow();
+        Cart cart2 = marketFacade.findCartByBuyer(user2).orElseThrow();
+        Cart cart3 = marketFacade.findCartByBuyer(user3).orElseThrow();
+
+        if (cart1.hasItems()) {
+            return;
+        }
+
+        Product product1 = marketFacade.findProductById(1).orElseThrow();
+        Product product2 = marketFacade.findProductById(2).orElseThrow();
+        Product product3 = marketFacade.findProductById(3).orElseThrow();
+        Product product4 = marketFacade.findProductById(4).orElseThrow();
+
+        cart1.addItem(product1);
+        cart1.addItem(product2);
+        cart1.addItem(product3);
+        cart1.addItem(product4);
+
+        cart2.addItem(product1);
+        cart2.addItem(product2);
+        cart2.addItem(product3);
+
+        cart3.addItem(product1);
+        cart3.addItem(product2);
     }
 }

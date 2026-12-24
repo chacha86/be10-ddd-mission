@@ -1,6 +1,9 @@
 package com.back.boundedContext.market.app.service;
 
+import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
+import com.back.boundedContext.market.domain.entity.Product;
+import com.back.boundedContext.market.out.repository.CartRepository;
 import com.back.boundedContext.market.out.repository.MarketMemberRepository;
 import com.back.boundedContext.market.out.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +17,15 @@ public class MarketQueryService {
 
     private final ProductRepository productRepository;
     private final MarketMemberRepository marketMemberRepository;
+    private final CartRepository cartRepository;
+
+    public Optional<Cart> findCartByBuyer(MarketMember buyer) {
+        return cartRepository.findByBuyer(buyer);
+    }
+
+    public Optional<Product> findProductById(int id) {
+        return productRepository.findById(id);
+    }
 
     public long countProducts() {
         return productRepository.count();
@@ -22,4 +34,6 @@ public class MarketQueryService {
     public Optional<MarketMember> findMemberByUsername(String username) {
         return marketMemberRepository.findByUsername(username);
     }
+
+
 }

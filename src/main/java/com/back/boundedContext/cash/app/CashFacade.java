@@ -1,8 +1,6 @@
 package com.back.boundedContext.cash.app;
 
 import com.back.boundedContext.cash.app.usecase.CashCreateWalletUseCase;
-import com.back.boundedContext.cash.app.usecase.CashCreditUseCase;
-import com.back.boundedContext.cash.app.usecase.CashDebitUseCase;
 import com.back.boundedContext.cash.app.usecase.CashSyncUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
@@ -21,8 +19,6 @@ import java.util.Optional;
 public class CashFacade {
     private final CashSyncUseCase cashSyncUseCase;
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
-    private final CashCreditUseCase cashCreditUseCase;
-    private final CashDebitUseCase cashDebitUseCase;
     private final CashMemberRepository cashMemberRepository;
     private final CashWalletRepository cashWalletRepository;
 

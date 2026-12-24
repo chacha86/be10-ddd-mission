@@ -42,10 +42,12 @@ public class Wallet extends BaseManualIdAndTime {
 		addCashLog(amount, eventType, relTypeCode, relId);
 	}
 
+	// 관련 객체 전달 받음
 	public void credit(long amount, CashLog.EventType eventType, BaseEntity rel) {
 		credit(amount, eventType, rel.getModelTypeCode(), rel.getId());
 	}
 
+	// 금액과 거래 유형만 전달 받음
 	public void credit(long amount, CashLog.EventType eventType) {
 		credit(amount, eventType, holder);
 	}

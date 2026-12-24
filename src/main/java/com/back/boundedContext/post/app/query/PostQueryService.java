@@ -20,6 +20,8 @@ public class PostQueryService {
     private final PostRepository postRepository;
     private final PostMemberRepository postMemberRepository;
 
+
+
     public long count() {
 
         return postRepository.count();
@@ -31,5 +33,9 @@ public class PostQueryService {
 
     public List<Post> findAll() {
         return postRepository.findAll(Sort.by("id"));
+    }
+
+    public Optional<Post> findById(int id) {
+        return postRepository.findById(id);
     }
 }

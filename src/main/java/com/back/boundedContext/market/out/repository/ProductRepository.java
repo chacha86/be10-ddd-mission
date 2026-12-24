@@ -1,0 +1,9 @@
+package com.back.boundedContext.market.out.repository;
+
+import com.back.boundedContext.market.domain.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductRepository
+        extends JpaRepository<Product, Integer> {
+
+}

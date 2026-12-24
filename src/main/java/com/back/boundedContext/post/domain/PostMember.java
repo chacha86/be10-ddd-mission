@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class PostMember extends ReplicaMember {
     // 상속으로 id/시간 처리
 
-    public PostMember(int id, LocalDateTime createDate, LocalDateTime modifyDate, String username, String password, String nickname) {
-        super(id, createDate, modifyDate, username, password, nickname);
+    public PostMember(int id, LocalDateTime createDate, LocalDateTime modifyDate, String username, String password, String nickname, int activityScore) {
+        super(id, createDate, modifyDate, username, password, nickname, activityScore);
     }
 }

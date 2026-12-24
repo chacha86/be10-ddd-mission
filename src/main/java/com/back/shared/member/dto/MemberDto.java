@@ -15,6 +15,7 @@ public class MemberDto {
     private LocalDateTime modifyDate;
     private String username;
     private String nickname;
+    private int activityScore;
 
     public MemberDto(Member member) {
         this(
@@ -22,7 +23,8 @@ public class MemberDto {
                 member.getCreateDate(),
                 member.getModifyDate(),
                 member.getUsername(),
-                member.getNickname()
+                member.getNickname(),
+                member.getActivityScore()
         );
     }
 }

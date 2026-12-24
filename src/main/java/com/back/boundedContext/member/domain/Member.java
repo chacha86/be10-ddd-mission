@@ -1,6 +1,8 @@
 package com.back.boundedContext.member.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.shared.member.dto.MemberDto;
+import com.back.shared.member.event.MemberModifiedEvent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -18,7 +20,15 @@ public class Member extends SourceMember {
     }
 
     public int increaseActivityScore(int amount) {
-        setActivityScore(getActivityScore() + amount);
-        return getActivityScore();
+
+        if(amount == 0) {
+            return getActivityScore();
+        }
+
+        int newScore = getActivityScore() + amount;
+        setActivityScore(newScore);
+        //'this' is member object
+        publish(new MemberModifiedEvent(new MemberDto(this)));
+        return newScore;
     }
 }

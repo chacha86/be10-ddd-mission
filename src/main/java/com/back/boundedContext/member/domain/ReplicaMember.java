@@ -17,10 +17,11 @@ public class ReplicaMember extends BaseMember{
     private LocalDateTime createDate;
     private LocalDateTime modifyDate;
 
-    public ReplicaMember(int id, String username, String password, String nickname, LocalDateTime createDate, LocalDateTime modifyDate) {
+    public ReplicaMember(int id, String username, String password, String nickname, LocalDateTime createDate, LocalDateTime modifyDate, int activityScore) {
         super(username, password, nickname);
         this.id = id;
         this.createDate = createDate;
         this.modifyDate = modifyDate;
+        setActivityScore(activityScore);
     }
 }

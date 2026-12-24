@@ -42,7 +42,8 @@ public class PostFacade {
                 "",
                 member.getNickname(),
                 member.getCreateDate(),
-                member.getModifyDate()
+                member.getModifyDate(),
+                member.getActivityScore()
         );
 
         //18강 set these fields using setters instead of including on them when creating constructors in the first place bc

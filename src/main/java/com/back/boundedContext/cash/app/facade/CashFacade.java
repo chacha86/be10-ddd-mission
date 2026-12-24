@@ -1,5 +1,8 @@
 package com.back.boundedContext.cash.app.facade;
 
+import com.back.boundedContext.cash.app.support.CashSupport;
+import com.back.boundedContext.cash.app.usecase.CashCreateWalletUseCase;
+import com.back.boundedContext.cash.app.usecase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.CashMemberRepository;
@@ -17,37 +20,25 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class CashFacade {
 
-    private final CashMemberRepository cashMemberRepository;
-    private final WalletRepository walletRepository;
+    private final CashSyncMemberUseCase cashSyncMemberUseCase;
+    private final CashSupport cashSupport;
+    private final CashCreateWalletUseCase cashCreateWalletUseCase;
 
     @Transactional
     public CashMember syncMember(MemberDto member) {
-        CashMember cashMember = new CashMember(
-                member.getId(),
-                member.getUsername(),
-                "",
-                member.getNickname(),
-                member.getCreateDate(),
-                member.getModifyDate(),
-                member.getActivityScore()
-        );
-
-        return cashMemberRepository.save(cashMember);
-
+        return cashSyncMemberUseCase.syncMember(member);
     }
 
     @Transactional
     public Wallet createWallet(CashMember holder) {
-        Wallet wallet = new Wallet(holder);
-
-        return walletRepository.save(wallet);
+        return cashCreateWalletUseCase.createWallet(holder);
     }
 
     public Optional<CashMember> findByUsername(String username) {
-        return cashMemberRepository.findByUsername(username);
+        return cashSupport.findByUsername(username);
     }
 
     public Optional<Wallet> findWalletByHolder(CashMember holder) {
-        return walletRepository.findByHolder(holder);
+        return cashSupport.findWalletByHolder(holder);
     }
 }

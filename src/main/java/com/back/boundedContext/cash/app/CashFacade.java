@@ -1,11 +1,10 @@
 package com.back.boundedContext.cash.app;
 
 import com.back.boundedContext.cash.app.usecase.CashCreateWalletUseCase;
-import com.back.boundedContext.cash.app.usecase.CashSyncUseCase;
+import com.back.boundedContext.cash.app.usecase.CashSupport;
+import com.back.boundedContext.cash.app.usecase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
-import com.back.boundedContext.cash.out.CashMemberRepository;
-import com.back.boundedContext.cash.out.CashWalletRepository;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -17,10 +16,9 @@ import java.util.Optional;
 @Component
 @RequiredArgsConstructor
 public class CashFacade {
-    private final CashSyncUseCase cashSyncUseCase;
+    private final CashSyncMemberUseCase cashSyncMemberUseCase;
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
-    private final CashMemberRepository cashMemberRepository;
-    private final CashWalletRepository cashWalletRepository;
+    private final CashSupport cashSupport;
 
 
     @Transactional
@@ -30,16 +28,16 @@ public class CashFacade {
 
     @Transactional(readOnly = true)
     public Optional<CashMember> findMemberByUsername(String username) {
-        return cashMemberRepository.findByUsername(username);
+        return cashSupport.findMemberByUsername(username);
     }
 
     @Transactional(readOnly = true)
     public Optional<CashWallet> findWalletByHolder(CashMember holder) {
-        return cashWalletRepository.findByHolder(holder);
+        return cashSupport.findWalletByHolder(holder);
     }
 
     @Transactional
     public RsData<CashMember> syncMember(MemberDto memberDto){
-        return cashSyncUseCase.saveMember(memberDto);
+        return cashSyncMemberUseCase.saveMember(memberDto);
     }
 }

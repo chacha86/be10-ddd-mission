@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class CashSyncUseCase {
+public class CashSyncMemberUseCase {
     private final CashMemberRepository cashMemberRepository;
 
     public RsData<CashMember> saveMember(MemberDto memberDto){

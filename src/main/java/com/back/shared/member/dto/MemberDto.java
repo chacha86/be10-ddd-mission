@@ -1,6 +1,7 @@
 package com.back.shared.member.dto;
 
 import com.back.boundedContext.cash.domain.CashMember;
+import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.PostMember;
 import lombok.Getter;
@@ -50,6 +51,18 @@ public class MemberDto {
 
     public CashMember toCashMember() {
         return new CashMember(
+                this.getId(),
+                this.getUsername(),
+                "",
+                this.getNickname(),
+                this.getActivityScore(),
+                this.getCreateDate(),
+                this.getModifyDate()
+        );
+    }
+
+    public MarketMember toMarketMember() {
+        return new MarketMember(
                 this.getId(),
                 this.getUsername(),
                 "",

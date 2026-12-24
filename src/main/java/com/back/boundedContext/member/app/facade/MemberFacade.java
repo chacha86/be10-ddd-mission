@@ -1,10 +1,10 @@
 package com.back.boundedContext.member.app.facade;
 
+import com.back.boundedContext.member.app.service.MemberQueryService;
+import com.back.boundedContext.member.app.useCase.MemberGetRandomSecureTipUseCase;
+import com.back.boundedContext.member.app.useCase.MemberIncreaseActivityScoreUseCase;
 import com.back.boundedContext.member.app.useCase.MemberJoinUseCase;
-import com.back.boundedContext.member.app.useCase.MemberUpdateActivityScoreUseCase;
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.domain.MemberPolicy;
-import com.back.boundedContext.member.out.MemberRepository;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,35 +17,30 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class MemberFacade  {
 
-    private final MemberRepository memberRepository;
     private final MemberJoinUseCase memberJoinUseCase;
-    private final MemberUpdateActivityScoreUseCase memberUpdateActivityScoreUseCase;
-    private final MemberPolicy memberPolicy;
+    private final MemberQueryService memberQueryService;
+    private final MemberGetRandomSecureTipUseCase memberGetRandomSecureTipUseCase;
+    private final MemberIncreaseActivityScoreUseCase memberIncreaseActivityScoreUseCase;
 
     @Transactional
-    public RsData<Member> increaseActivityScore(int memberId, int amount) {
-        return memberUpdateActivityScoreUseCase.increaseActivityScore(memberId, amount);
+    public RsData<Member> join(String username, String password, String nickname) {
+        return memberJoinUseCase.join(username, password, nickname);
     }
 
     @Transactional
-    public RsData<Member> join(String userName, String password, String nickname) {
-        return memberJoinUseCase.join(userName, password, nickname);
+    public void increaseActivityScore(int memberId, int score) {
+        memberIncreaseActivityScoreUseCase.increaseActivityScore(memberId, score);
     }
 
     public String getRandomSecureTip() {
-        return "비밀번호의 유효기간은 %d일 입니다."
-                .formatted(memberPolicy.getNeedToChangePasswordDays());
+        return memberGetRandomSecureTipUseCase.getRandomSecureTip();
     }
 
     public long count() {
-        return memberRepository.count();
+        return memberQueryService.count();
     }
 
-    public Optional<Member> findByUsername(String username) {
-        return memberRepository.findByUsername(username);
-    }
-
-    public Optional<Member> findById(int authorId) {
-        return memberRepository.findById(authorId);
+    public Optional<Member> findById(int id) {
+        return memberQueryService.findById(id);
     }
 }

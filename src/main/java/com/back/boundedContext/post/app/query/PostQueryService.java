@@ -20,8 +20,6 @@ public class PostQueryService {
     private final PostRepository postRepository;
     private final PostMemberRepository postMemberRepository;
 
-
-
     public long count() {
 
         return postRepository.count();

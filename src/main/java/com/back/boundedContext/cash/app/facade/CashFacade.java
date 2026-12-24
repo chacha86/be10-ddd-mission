@@ -1,10 +1,10 @@
-package com.back.boundedContext.cash.app;
+package com.back.boundedContext.cash.app.facade;
 
+import com.back.boundedContext.cash.app.service.CashQueryService;
 import com.back.boundedContext.cash.app.useCase.CashCreateWalletUseCase;
 import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
-import com.back.boundedContext.cash.out.CashQueryService;
 import com.back.shared.cash.dto.CashMemberInfo;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,5 @@
 package com.back.shared.member.dto;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.shared.member.domain.SourceMember;
 
 import java.time.LocalDateTime;

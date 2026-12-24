@@ -1,14 +1,12 @@
 package com.back.boundedContext.cash.in;
 
-import com.back.boundedContext.cash.app.CashFacade;
+import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 @Configuration

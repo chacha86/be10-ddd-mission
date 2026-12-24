@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -34,6 +35,10 @@ public class PostFacade {
 
     public long count() {
         return postQueryService.count();
+    }
+
+    public List<Post> findAll() {
+        return postQueryService.findAll();
     }
 
     public Optional<Post> findById(int id) {

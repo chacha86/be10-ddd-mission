@@ -1,10 +1,10 @@
-package com.back.boundedContext.post.app.facade;
+package com.back.boundedContext.post.app;
 
+import com.back.boundedContext.post.app.usecase.PostSupport;
+import com.back.boundedContext.post.app.usecase.PostSyncMemberUserCase;
 import com.back.boundedContext.post.app.usecase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
-import com.back.boundedContext.post.out.PostMemberRepository;
-import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.rsData.RsData;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -16,10 +16,9 @@ import java.util.Optional;
 @Component
 @RequiredArgsConstructor
 public class PostFacade {
-    private final PostRepository postRepository;
-    private final PostMemberRepository postMemberRepository;
-
     private final PostWriteUseCase postWriteUseCase;
+    private final PostSupport postSupport;
+    private final PostSyncMemberUserCase postSyncMemberUserCase;
 
 
     @Transactional
@@ -29,30 +28,21 @@ public class PostFacade {
 
     @Transactional(readOnly = true)
     public long count() {
-        return postRepository.count();
+        return postSupport.count();
     }
 
     @Transactional(readOnly = true)
     public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
+        return postSupport.findById(id);
     }
 
     @Transactional(readOnly = true)
     public Optional<PostMember> findByUsername(String username){
-        return postMemberRepository.findByUsername(username);
+        return postSupport.findByUsername(username);
     }
 
     @Transactional
     public RsData<PostMember> syncMember(MemberDto  memberDto){
-        PostMember postmember = postMemberRepository.save(new PostMember(
-                memberDto.getId(),
-                memberDto.getCreateDate(),
-                memberDto.getModifyDate(),
-                memberDto.getUsername(),
-                "",
-                memberDto.getNickname(),
-                memberDto.getActivityScore()
-                ));
-        return new RsData<>("201-3", "맴버 복사 저장 완료", postmember);
+        return postSyncMemberUserCase.sync(memberDto);
     }
 }

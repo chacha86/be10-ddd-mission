@@ -1,7 +1,6 @@
 package com.back.boundedContext.post.in;
 
-import com.back.boundedContext.post.app.facade.PostFacade;
-import com.back.boundedContext.post.domain.PostMember;
+import com.back.boundedContext.post.app.PostFacade;
 import com.back.shared.member.event.MemberJoinEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;

@@ -26,4 +26,8 @@ public abstract class BaseManualIdAndTime extends BaseEntity {
     private LocalDateTime createDate;
     @LastModifiedDate
     private LocalDateTime modifyDate;
+
+//    public BaseManualIdAndTime(int id){
+//        this.id = id;
+//    }
 }

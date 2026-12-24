@@ -1,4 +1,4 @@
-package com.back.boundedContext.cash.app;
+package com.back.boundedContext.cash.app.usecase;
 
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;

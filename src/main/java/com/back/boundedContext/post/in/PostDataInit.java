@@ -1,7 +1,6 @@
 package com.back.boundedContext.post.in;
 
-import com.back.boundedContext.post.app.PostFacade;
-import com.back.boundedContext.post.app.PostMemberFacade;
+import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import jakarta.transaction.Transactional;
@@ -15,16 +14,13 @@ import org.springframework.core.annotation.Order;
 public class PostDataInit {
     private final PostDataInit self;
     private final PostFacade postFacade;
-    private final PostMemberFacade postMemberFacade;
 
     public PostDataInit(
             @Lazy PostDataInit self,
-            PostFacade postFacade,
-            PostMemberFacade postMemberFacade
+            PostFacade postFacade
     ) {
         this.self = self;
         this.postFacade = postFacade;
-        this.postMemberFacade = postMemberFacade;
     }
 
     @Order(2)
@@ -40,9 +36,9 @@ public class PostDataInit {
     public void makeBasePosts() {
         if (postFacade.count() > 0) return;
 
-        PostMember user1Member = postMemberFacade.findByUsername("user1").get();
-        PostMember user2Member = postMemberFacade.findByUsername("user2").get();
-        PostMember user3Member = postMemberFacade.findByUsername("user3").get();
+        PostMember user1Member = postFacade.findByUsername("user1").get();
+        PostMember user2Member = postFacade.findByUsername("user2").get();
+        PostMember user3Member = postFacade.findByUsername("user3").get();
 
         Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
         Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
@@ -59,9 +55,9 @@ public class PostDataInit {
         Post post3 = postFacade.findById(3).get();
         Post post4 = postFacade.findById(4).get();
 
-        PostMember user1Member = postMemberFacade.findByUsername("user1").get();
-        PostMember user2Member = postMemberFacade.findByUsername("user2").get();
-        PostMember user3Member = postMemberFacade.findByUsername("user3").get();
+        PostMember user1Member = postFacade.findByUsername("user1").get();
+        PostMember user2Member = postFacade.findByUsername("user2").get();
+        PostMember user3Member = postFacade.findByUsername("user3").get();
 
         if (post1.hasComments()) return;
 

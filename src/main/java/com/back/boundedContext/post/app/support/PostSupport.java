@@ -1,28 +1,33 @@
-package com.back.boundedContext.post.app;
+package com.back.boundedContext.post.app.support;
 
+import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.repository.PostMemberRepository;
-import com.back.shared.member.dto.MemberDto;
+import com.back.boundedContext.post.out.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
-@Service
-@RequiredArgsConstructor
-public class PostMemberFacade {
 
+@Service
+@Transactional(readOnly = true)
+@RequiredArgsConstructor
+public class PostSupport {
+
+    private final PostRepository postRepository;
     private final PostMemberRepository postMemberRepository;
 
-    @Transactional
-    public void syncMember(MemberDto memberDto) {
-        postMemberRepository.save(memberDto.toPostMember());
+    public Optional<Post> findById(int id) {
+        return postRepository.findById(id);
     }
 
-    @Transactional(readOnly = true)
+    public long count() {
+        return postRepository.count();
+    }
+
     public Optional<PostMember> findByUsername(String username) {
         return postMemberRepository.findByUsername(username);
     }
-
 }

@@ -1,6 +1,6 @@
 package com.back.boundedContext.cash.in;
 
-import com.back.boundedContext.cash.app.CashSupport;
+import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import org.springframework.boot.ApplicationRunner;
@@ -15,14 +15,14 @@ import java.math.BigDecimal;
 @Configuration
 public class CashDataInit {
     private final CashDataInit self;
-    private final CashSupport cashSupport;
+    private final CashFacade cashFacade;
 
     public CashDataInit(
             @Lazy CashDataInit self,
-            CashSupport cashSupport
+            CashFacade cashFacade
     ) {
         this.self = self;
-        this.cashSupport = cashSupport;
+        this.cashFacade = cashFacade;
     }
 
     @Order(3)
@@ -35,11 +35,11 @@ public class CashDataInit {
 
     @Transactional
     public void creditCash() {
-        CashMember user1Member = cashSupport.findByUsername("user1").get();
-        CashMember user2Member = cashSupport.findByUsername("user2").get();
+        CashMember user1Member = cashFacade.findByUsername("user1").get();
+        CashMember user2Member = cashFacade.findByUsername("user2").get();
 
-        Wallet user1Wallet = cashSupport.findByHolder(user1Member);
-        Wallet user2Wallet = cashSupport.findByHolder(user2Member);
+        Wallet user1Wallet = cashFacade.findByHolder(user1Member);
+        Wallet user2Wallet = cashFacade.findByHolder(user2Member);
 
         user1Wallet.credit(BigDecimal.valueOf(100_000L));
         user1Wallet.credit(BigDecimal.valueOf(150_000L));

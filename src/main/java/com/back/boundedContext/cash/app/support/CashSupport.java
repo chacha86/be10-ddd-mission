@@ -1,4 +1,4 @@
-package com.back.boundedContext.cash.app;
+package com.back.boundedContext.cash.app.support;
 
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
@@ -22,7 +22,6 @@ public class CashSupport {
         return walletRepository.findByHolder(holder);
     }
 
-    @Transactional(readOnly = true)
     public Optional<CashMember> findByUsername(String username) {
         return cashMemberRepository.findByUsername(username);
     }

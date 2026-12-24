@@ -1,4 +1,4 @@
-package com.back.boundedContext.post.app;
+package com.back.boundedContext.post.app.usecase;
 
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -11,8 +11,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class PostWriteUseCase {
@@ -20,10 +18,6 @@ public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
     private final MemberApiClient memberApiClient;
-
-    public long count() {
-        return postRepository.count();
-    }
 
     @Transactional
     public RsData<Post> write(PostMember author, String title, String content) {
@@ -35,11 +29,5 @@ public class PostWriteUseCase {
         eventPublisher.publish(new PostCreatedEvent(author.getId()));
 
         return new RsData<>("201-1", tip, created);
-    }
-
-
-    @Transactional(readOnly = true)
-    public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
     }
 }

@@ -21,7 +21,7 @@ public class PostFacade {
     private final PostMemberRepository postMemberRepository;
 
     @Transactional
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
         return postWriteUseCase.write(author, title, content);
     }
     public long count() {
@@ -31,6 +31,11 @@ public class PostFacade {
     public Optional<Post> findById(int id) {
         return postRepository.findById(id);
     }
+
+    public Optional<PostMember> findByUsername(String username) {
+        return postMemberRepository.findByUsername(username);
+    }
+
 
     //복제본 PostMemebr repository saving transaction being called by MemberJoinedEvent every time member is created but currently just being
     // copied when they are created so their fields never get updated and perhaps don't get deleted either? -- 18강

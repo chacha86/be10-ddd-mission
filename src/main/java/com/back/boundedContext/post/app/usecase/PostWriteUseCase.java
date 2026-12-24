@@ -1,8 +1,9 @@
 package com.back.boundedContext.post.app.usecase;
 
 //20강! member를 참조하지 않게
-import com.back.boundedContext.member.domain.Member;
+
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
@@ -22,7 +23,7 @@ public class PostWriteUseCase {
     //위 직접 호출을 HTTP API 호출로 바꾼다
     //randomSecureTip 으로 호출
 
-    public RsData<Post> write(Member author, String title, String content) {
+    public RsData<Post> write(PostMember author, String title, String content) {
         //글 작성
         Post post = postRepository.save(new Post(author, title, content));
 

@@ -16,3 +16,5 @@ public class PostMember extends ReplicaMember {
         super(id, username, password, nickname, createDate, modifyDate, activityScore);
     }
 }
+
+

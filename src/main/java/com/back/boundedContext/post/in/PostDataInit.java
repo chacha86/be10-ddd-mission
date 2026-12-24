@@ -87,7 +87,7 @@ public class PostDataInit {
         post2.addComment(user2Member, "댓글5");
 
         post3.addComment(user3Member, "댓글6");
-        post3.addComment(user3Member, "댓글7");
+        post3.addComment(user1Member, "댓글7");
 
         post4.addComment(user1Member, "댓글8");
     }

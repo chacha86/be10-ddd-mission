@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.app.facade;
 
+import com.back.boundedContext.post.app.useCase.PostSyncMemberUseCase;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
@@ -20,14 +21,17 @@ public class PostFacade {
     private final PostWriteUseCase postWriteUseCase;
     private final PostMemberRepository postMemberRepository;
 
+    private final PostSyncMemberUseCase postSyncMemberUseCase;
+    private final PostSupport postSupport;
+
     @Transactional(readOnly = true)
     public long count() {
-        return postRepository.count();
+        return postSupport.count();
     }
 
     @Transactional(readOnly = true)
     public Optional<Post> findById(int id) {
-        return postRepository.findById(id);
+        return postSupport.findById(id);
     }
 
     @Transactional
@@ -37,21 +41,12 @@ public class PostFacade {
 
     @Transactional
     public PostMember syncMember(MemberDto member) {
-        PostMember _member = new PostMember(
-                member.getId(),
-                member.getCreateDate(),
-                member.getModifyDate(),
-                member.getUsername(),
-                "",
-                member.getNickname(),
-                member.getActivityScore()
-        ); //DB에 저장하기 위해 entity에 옮겨 심는 과정
-
-        return postMemberRepository.save(_member);
+        return postSyncMemberUseCase.syncMember(member);
     }
 
+    @Transactional(readOnly = true)
     public Optional<PostMember> findByUsername(String user) {
-        return postMemberRepository.findByUsername(user);
+        return postSupport.findMemberByUsername(user);
     }
 
 }

@@ -1,6 +1,7 @@
 package com.back.boundedContext.cash.in;
 
 import com.back.boundedContext.cash.app.CashFacade;
+import com.back.boundedContext.cash.domain.CashMember;
 import com.back.shared.member.event.MemberJoinEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -18,9 +19,8 @@ public class CashEventListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(MemberJoinEvent event){
-
-        cashFacade.syncMember(event.getMember());
-
+        CashMember cashMember = cashFacade.syncMember(event.getMember()).getData();
+        cashFacade.createWallet(cashMember);
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)

@@ -1,12 +1,19 @@
 package com.back.shared.post.dto;
 
 import com.back.boundedContext.post.domain.Post;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 
-@AllArgsConstructor
+//Jackson is the library that converts between Java objects and JSON.
+//For example, Jackson reads "id": 6 from the JSON and passes 6 into the PostDto constructor.
+// By the time MarketDataInit calls post.getId(), post is already a Java object. The conversion happens in
+// the API client’s .body(...) call.
+@AllArgsConstructor(
+        onConstructor_ = @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+)
 @Getter
 public class PostDto {
     private int id;

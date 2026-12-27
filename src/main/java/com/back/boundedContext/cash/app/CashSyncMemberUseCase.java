@@ -15,18 +15,18 @@ public class CashSyncMemberUseCase {
     private final CashMemberRepository cashMemberRepository;
     private final EventPublisher eventPublisher;
 
-    public CashMember syncMember(MemberDto member) {
-        boolean isNew = !cashMemberRepository.existsById(member.getId());
+    public CashMember syncMember(MemberDto memberDto) {
+        boolean isNew = !cashMemberRepository.existsById(memberDto.getId());
 
         CashMember _member = cashMemberRepository.save(
                 new CashMember(
-                        member.getId(),
-                        member.getCreateDate(),
-                        member.getModifyDate(),
-                        member.getUsername(),
+                        memberDto.getId(),
+                        memberDto.getCreateDate(),
+                        memberDto.getModifyDate(),
+                        memberDto.getUsername(),
                         "",
-                        member.getNickname(),
-                        member.getActivityScore()
+                        memberDto.getNickname(),
+                        memberDto.getActivityScore()
                 )
         );
 

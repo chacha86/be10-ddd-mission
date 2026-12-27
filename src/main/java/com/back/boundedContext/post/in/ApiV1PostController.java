@@ -4,10 +4,7 @@ import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,7 +26,7 @@ public class ApiV1PostController {
 
     @GetMapping("/{id}")
     @Transactional(readOnly = true)
-    public PostDto getItem(@RequestParam int id) {
+    public PostDto getItem(@PathVariable("id") int id) {
         return postFacade
                 .findById(id)
                 .map(PostDto::new)

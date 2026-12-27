@@ -1,7 +1,6 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.app.facade.MemberFacade;
-import com.back.boundedContext.member.service.MemberService;
 import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;

@@ -23,7 +23,6 @@ public class CashEventListener {
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event) {
        cashFacade.syncMember(event.getMemberDto());
-
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)

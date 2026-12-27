@@ -2,6 +2,9 @@ package com.back.boundedContext.cash.app;
 
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
+import com.back.global.eventPublisher.EventPublisher;
+import com.back.shared.cash.dto.CashMemberDto;
+import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +18,7 @@ public class CashFacade {
     private final CashSupport cashSupport;
     private final CashSyncMemberUseCase cashSyncMemberUseCase;
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
+    private final EventPublisher eventPublisher;
 
     @Transactional
     public CashMember syncMember(MemberDto member) {
@@ -22,8 +26,8 @@ public class CashFacade {
     }
 
     @Transactional
-    public Wallet createWallet(CashMember holder) {
-        return cashCreateWalletUseCase.createWallet(holder);
+    public Wallet createWallet(CashMemberDto holderDto) {
+        return cashCreateWalletUseCase.createWallet(holderDto);
     }
 
     @Transactional(readOnly = true)

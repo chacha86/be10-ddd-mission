@@ -85,9 +85,10 @@ public class MarketFacade {
         return marketSupport.findOrderById(id);
     }
 
-    @Transactional
+    @Transactional // JPA 영속성 컨텍스트 개념이 필요하다.
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        findOrderById(order.getId()).get().requestPayment(pgPaymentAmount); // 사소한 버그 해결(트랜잭션으로 끊긴 데이터를 불러올 수 있게 함)
+        //order.requestPayment(pgPaymentAmount);
     }
 
     @Transactional

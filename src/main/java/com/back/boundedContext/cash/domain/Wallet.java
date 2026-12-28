@@ -17,6 +17,7 @@ import static jakarta.persistence.CascadeType.REMOVE;
 @NoArgsConstructor
 public class Wallet extends BaseManualIdAndTime {
 
+	@Getter
 	@ManyToOne(fetch = FetchType.LAZY)
 	private CashMember holder;
 

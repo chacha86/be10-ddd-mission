@@ -6,8 +6,6 @@ import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
-import com.back.shared.cash.event.CashResponseFailedOrderEvent;
-import com.back.shared.cash.event.CashResponseSuccessOrderEvent;
 import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
@@ -15,8 +13,6 @@ import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor

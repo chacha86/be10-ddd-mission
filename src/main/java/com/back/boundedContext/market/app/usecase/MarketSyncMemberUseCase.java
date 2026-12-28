@@ -1,7 +1,6 @@
 package com.back.boundedContext.market.app.usecase;
 
 import com.back.boundedContext.market.domain.MarketMember;
-import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.OrderRepository;
 import com.back.global.eventPublisher.EventPublisher;
@@ -10,8 +9,6 @@ import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

@@ -1,16 +1,13 @@
 package com.back.boundedContext.cash.app.usecase;
 
 import com.back.boundedContext.cash.domain.CashLog;
-import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.boundedContext.cash.out.CashWalletRepository;
 import com.back.global.eventPublisher.EventPublisher;
-import com.back.global.exception.DomainException;
 import com.back.shared.cash.event.CashResponseFailedOrderEvent;
 import com.back.shared.cash.event.CashResponseSuccessOrderEvent;
 import com.back.shared.market.dto.MarketOrderDto;
-import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

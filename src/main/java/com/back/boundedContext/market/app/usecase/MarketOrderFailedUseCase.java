@@ -3,7 +3,6 @@ package com.back.boundedContext.market.app.usecase;
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.out.OrderRepository;
 import com.back.global.exception.DomainException;
-import com.back.shared.cash.event.CashResponseFailedOrderEvent;
 import com.back.shared.market.dto.MarketOrderDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

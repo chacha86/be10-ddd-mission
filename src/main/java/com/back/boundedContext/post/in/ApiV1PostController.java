@@ -1,4 +1,4 @@
-package com.back.boundedContext.market.in;
+package com.back.boundedContext.post.in;
 
 import com.back.boundedContext.post.app.facade.PostFacade;
 import com.back.shared.post.dto.PostDto;

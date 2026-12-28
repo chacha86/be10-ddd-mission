@@ -1,6 +1,7 @@
 package com.back.boundedContext.cash.app.usecase;
 
 import com.back.boundedContext.cash.domain.CashMember;
+import com.back.boundedContext.cash.domain.CashPolicy;
 import com.back.boundedContext.cash.domain.CashWallet;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.boundedContext.cash.out.CashWalletRepository;
@@ -21,5 +22,13 @@ public class CashSupport {
 
     public Optional<CashWallet> findWalletByHolder(CashMember holder) {
         return cashWalletRepository.findByHolder(holder);
+    }
+
+    public Optional<CashWallet> findWalletByHolderId(int holderId) {
+        return cashWalletRepository.findByHolderId(holderId);
+    }
+
+    public Optional<CashWallet> findHoldingWallet() {
+        return cashWalletRepository.findByHolderId(CashPolicy.HOLDING_MEMBER_ID);
     }
 }

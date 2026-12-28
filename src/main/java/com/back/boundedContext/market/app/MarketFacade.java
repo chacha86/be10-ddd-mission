@@ -1,21 +1,21 @@
 package com.back.boundedContext.market.app;
 
-import com.back.boundedContext.market.app.usecase.MarketCreateCartUseCase;
-import com.back.boundedContext.market.app.usecase.MarketCreateOrderUseCase;
-import com.back.boundedContext.market.app.usecase.MarketSaveProductUseCase;
-import com.back.boundedContext.market.app.usecase.MarketSupport;
-import com.back.boundedContext.market.app.usecase.MarketSyncMemberUseCase;
+import com.back.boundedContext.market.app.usecase.*;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
+import com.back.shared.cash.event.CashResponseFailedOrderEvent;
+import com.back.shared.cash.event.CashResponseSuccessOrderEvent;
 import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -25,6 +25,9 @@ public class MarketFacade {
     private final MarketSupport marketSupport;
     private final MarketCreateCartUseCase marketCreateCartUseCase;
     private final MarketCreateOrderUseCase marketCreateOrderUseCase;
+    private final MarketOrderRequestPaymentUseCase marketOrderRequestPaymentUseCase;
+    private final MarketOrderFailedUseCase marketOrderFailedUseCase;
+    private final MarketOrderSuccessUseCase marketOrderSuccessUseCase;
 
     @Transactional
     public RsData<MarketMember> syncMember(MemberDto memberDto){
@@ -70,4 +73,26 @@ public class MarketFacade {
     public RsData<Order> createOrder(Cart cart){
         return marketCreateOrderUseCase.create(cart);
     }
+
+    @Transactional
+    public Order findOrderById(int id){
+        return marketSupport.findOrderById(id);
+    }
+
+    @Transactional
+    public void requestPayment(Order order, long payment){
+        marketOrderRequestPaymentUseCase.requestPayment(order, payment);
+    }
+
+    @Transactional
+    public void failedPayment(CashResponseFailedOrderEvent event){
+        marketOrderFailedUseCase.handle(event);
+    }
+
+    @Transactional
+    public void successPayment(CashResponseSuccessOrderEvent event){
+        marketOrderSuccessUseCase.handle(event);
+    }
+
+
 }

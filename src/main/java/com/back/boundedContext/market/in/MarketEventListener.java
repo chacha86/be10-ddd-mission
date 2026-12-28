@@ -1,6 +1,8 @@
 package com.back.boundedContext.market.in;
 
 import com.back.boundedContext.market.app.MarketFacade;
+import com.back.shared.cash.event.CashResponseFailedOrderEvent;
+import com.back.shared.cash.event.CashResponseSuccessOrderEvent;
 import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
@@ -35,5 +37,16 @@ public class MarketEventListener {
         marketFacade.createCart(event.getMember());
     }
 
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void handle(CashResponseSuccessOrderEvent event){
+        marketFacade.successPayment(event);
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void handle(CashResponseFailedOrderEvent event){
+        marketFacade.failedPayment(event);
+    }
 
 }

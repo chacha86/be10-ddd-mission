@@ -1,6 +1,8 @@
 package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.shared.market.dto.MarketOrderDto;
+import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -8,6 +10,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +30,9 @@ public class Order extends BaseIdAndTime {
 
     private long salePrice;
 
+    private LocalDateTime requestPaymentDate;
+    private LocalDateTime paymentDate;
+
     @OneToMany(mappedBy = "order", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
@@ -35,6 +41,24 @@ public class Order extends BaseIdAndTime {
 
         cart.getCartItems().forEach(this::addItem);
     }
+
+    public boolean isPaid(){
+        return paymentDate != null;
+    }
+
+    public void clearRequestPaymentDate(){
+        this.requestPaymentDate = null;
+    }
+
+    public void completeOrder(){
+        this.paymentDate = LocalDateTime.now();
+    }
+
+    public void requestPayment(){
+        this.requestPaymentDate = LocalDateTime.now();
+    }
+
+
 
     // 주문 이후 상품 정보가 바뀌어도 주문 금액이 유지되도록 주문 당시의 값을 복사한다.
     public void addItem(Product product) {
@@ -48,5 +72,9 @@ public class Order extends BaseIdAndTime {
 
         price += product.getFixedPrice();
         salePrice += product.getSalePrice();
+    }
+
+    public MarketOrderDto toDto(long payment){
+        return new MarketOrderDto(getId(), getCreateDate(), getModifyDate(), getBuyer().getId(), getSalePrice(), payment, getRequestPaymentDate(), getPaymentDate(), getModelTypeCode());
     }
 }

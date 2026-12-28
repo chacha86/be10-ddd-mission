@@ -1,7 +1,9 @@
 package com.back.boundedContext.market.app.usecase;
 
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.out.MarketMemberRepository;
+import com.back.boundedContext.market.out.OrderRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.rsData.RsData;
 import com.back.shared.market.event.MarketMemberCreatedEvent;
@@ -9,12 +11,15 @@ import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class MarketSyncMemberUseCase {
 
     private final MarketMemberRepository marketMemberRepository;
     private final EventPublisher eventPublisher;
+    private final OrderRepository orderRepository;
 
     public RsData<MarketMember> syncMember(MemberDto memberDto){
         boolean isNew = true;

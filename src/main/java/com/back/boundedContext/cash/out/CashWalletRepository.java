@@ -8,4 +8,6 @@ import java.util.Optional;
 
 public interface CashWalletRepository extends JpaRepository<CashWallet, Integer> {
     Optional<CashWallet> findByHolder(CashMember cashMember);
+
+    Optional<CashWallet> findByHolderId(int holderId);
 }

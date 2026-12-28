@@ -3,6 +3,7 @@ package com.back.boundedContext.market.in;
 import com.back.boundedContext.market.app.MarketFacade;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.out.PostApiClient;
@@ -11,7 +12,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -33,12 +33,13 @@ public class MarketDataInit {
     }
 
     @Bean
-    @Order(3)
+    @org.springframework.core.annotation.Order(3)
     public ApplicationRunner marketDataInitApplicationRunner() {
         return args -> {
             self.makeBaseProducts();
             self.makeBaseCartItems();
             self.makeBaseOrders();
+            self.makeBasePaidOrders();
         };
     }
 
@@ -140,5 +141,15 @@ public class MarketDataInit {
         cart1.addItem(marketFacade.findProductById(2));
         cart1.addItem(marketFacade.findProductById(3));
         cart1.addItem(marketFacade.findProductById(4));
+    }
+
+    @Transactional
+    public void makeBasePaidOrders() {
+        Order order1 = marketFacade.findOrderById(1);
+
+        if (order1.isPaid()) return;
+
+//        marketFacade.requestPayment(order1, 0);
+        marketFacade.requestPayment(order1, 0);
     }
 }

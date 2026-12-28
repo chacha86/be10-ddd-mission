@@ -1,4 +1,4 @@
-package com.back.standard;
+package com.back.shared;
 
 public interface HasModelTypeCode {
     String getModelTypeCode();

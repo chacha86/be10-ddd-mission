@@ -1,6 +1,6 @@
 package com.back.shared.member.dto;
 
-import com.back.standard.HasModelTypeCode;
+import com.back.shared.HasModelTypeCode;
 import lombok.Getter;
 
 import java.time.LocalDateTime;

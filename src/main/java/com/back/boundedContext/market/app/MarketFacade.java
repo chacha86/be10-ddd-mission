@@ -94,7 +94,8 @@ public class MarketFacade {
 
     @Transactional
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        Order _order = findOrderById(order.getId()).get(); // LAZY 문제 떄문에
+        _order.requestPayment(pgPaymentAmount);
     }
 
     @Transactional

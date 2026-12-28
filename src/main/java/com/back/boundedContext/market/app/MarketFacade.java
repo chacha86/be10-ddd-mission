@@ -9,6 +9,7 @@ import com.back.global.rsData.RsData;
 import com.back.shared.cash.event.CashResponseFailedOrderEvent;
 import com.back.shared.cash.event.CashResponseSuccessOrderEvent;
 import com.back.shared.market.dto.MarketMemberDto;
+import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
@@ -85,13 +86,13 @@ public class MarketFacade {
     }
 
     @Transactional
-    public void failedPayment(CashResponseFailedOrderEvent event){
-        marketOrderFailedUseCase.handle(event);
+    public void failedPayment(MarketOrderDto dto){
+        marketOrderFailedUseCase.handle(dto);
     }
 
     @Transactional
-    public void successPayment(CashResponseSuccessOrderEvent event){
-        marketOrderSuccessUseCase.handle(event);
+    public void successPayment(MarketOrderDto dto){
+        marketOrderSuccessUseCase.handle(dto);
     }
 
 

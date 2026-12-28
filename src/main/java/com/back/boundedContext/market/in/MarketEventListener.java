@@ -40,13 +40,13 @@ public class MarketEventListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(CashResponseSuccessOrderEvent event){
-        marketFacade.successPayment(event);
+        marketFacade.successPayment(event.getOrder());
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void handle(CashResponseFailedOrderEvent event){
-        marketFacade.failedPayment(event);
+        marketFacade.failedPayment(event.getOrder());
     }
 
 }

@@ -1,5 +1,6 @@
 package com.back.boundedContext.market.domain;
 
+import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -21,5 +22,16 @@ public class MarketMember extends ReplicaMember {
                         LocalDateTime modifyDate,
                         int ActivityScore) {
         super(id, username, password, nickname, createDate, modifyDate, ActivityScore);
+    }
+
+    public MarketMemberDto toDto() {
+        return new MarketMemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
     }
 }

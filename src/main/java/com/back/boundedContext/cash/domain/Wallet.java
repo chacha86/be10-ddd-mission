@@ -97,4 +97,18 @@ public class Wallet extends BaseManualIdAndTime {
     public boolean hasBalance() {
         return balance > 0;
     }
+
+    public boolean canPay(long amount) {
+        return balance >= amount;
+    }
+
+    public void holdOrderPayment(long amount, int orderId) {
+        credit(amount, CashEventType.HOLD_ORDER_PAYMENT,
+                "Order", orderId);
+    }
+
+    public void chargeByTossPaymentsForOrder(long amount, int orderId) {
+        credit(amount, CashEventType.CHARGE_TOSS_PAYMENTS,
+                "Order", orderId);
+    }
 }

@@ -1,15 +1,14 @@
 package com.back.boundedContext.market.app.facade;
 
 import com.back.boundedContext.market.app.service.MarketQueryService;
-import com.back.boundedContext.market.app.useCase.MarketCreateCartUseCase;
-import com.back.boundedContext.market.app.useCase.MarketCreateOrderUseCase;
-import com.back.boundedContext.market.app.useCase.MarketCreateProductUseCase;
-import com.back.boundedContext.market.app.useCase.MarketSyncMemberUseCase;
+import com.back.boundedContext.market.app.useCase.*;
 import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
 import com.back.boundedContext.market.domain.entity.Order;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.global.rsData.RsData;
+import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
+import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.market.dto.MarketMemberInfo;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +27,18 @@ public class MarketFacade {
     private final MarketCreateProductUseCase marketCreateProductUseCase;
     private final MarketCreateCartUseCase marketCreateCartUseCase;
     private final MarketCreateOrderUseCase marketCreateOrderUseCase;
+    private final MarketRequestOrderPaymentUseCase marketRequestOrderPaymentUseCase;
+    private final MarketCompleteOrderPaymentUseCase marketCompleteOrderPaymentUseCase;
+    private final MarketCancelOrderRequestPaymentUseCase marketCancelOrderRequestPaymentUseCase;
+    @Transactional(readOnly = true)
+    public Optional<Order> findOrderById(int id) {
+        return marketQueryService.findOrderById(id);
+    }
+
+    @Transactional
+    public void requestPayment(Order order, long pgPaymentAmount) {
+        marketRequestOrderPaymentUseCase.requestPayment(order, pgPaymentAmount);
+    }
 
     @Transactional
     public RsData<Cart> createCart(MarketMemberInfo memberInfo) {
@@ -77,14 +88,22 @@ public class MarketFacade {
         return marketQueryService.findProductById(id);
     }
 
-    @Transactional(readOnly = true)
     public long productsCount() {
         return marketQueryService.countProducts();
     }
 
-    @Transactional(readOnly = true)
     public Optional<MarketMember> findMemberByUsername(String username) {
         return marketQueryService.findMemberByUsername(username);
+    }
+
+    @Transactional
+    public void handle(CashOrderPaymentSucceededEvent event) {
+        marketCompleteOrderPaymentUseCase.handle(event);
+    }
+
+    @Transactional
+    public void handle(CashOrderPaymentFailedEvent event) {
+        marketCancelOrderRequestPaymentUseCase.handle(event);
     }
 
 }

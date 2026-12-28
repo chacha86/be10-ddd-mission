@@ -2,6 +2,7 @@ package com.back.boundedContext.market.app.service;
 
 import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
+import com.back.boundedContext.market.domain.entity.Order;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.boundedContext.market.out.repository.CartRepository;
 import com.back.boundedContext.market.out.repository.MarketMemberRepository;
@@ -20,6 +21,10 @@ public class MarketQueryService {
     private final MarketMemberRepository marketMemberRepository;
     private final CartRepository cartRepository;
     private final OrderRepository orderRepository;
+
+    public Optional<Order> findOrderById(int id) {
+        return orderRepository.findById(id);
+    }
 
     public long countOrders() {
         return orderRepository.count();

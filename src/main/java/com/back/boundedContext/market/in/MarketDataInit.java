@@ -3,6 +3,7 @@ package com.back.boundedContext.market.in;
 import com.back.boundedContext.market.app.facade.MarketFacade;
 import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
+import com.back.boundedContext.market.domain.entity.Order;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.shared.post.dto.post.PostInfo;
 import com.back.shared.post.out.PostApiClient;
@@ -10,7 +11,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.annotation.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
@@ -34,13 +34,26 @@ public class MarketDataInit {
     }
 
     @Bean
-    @Order(3)
+    @org.springframework.core.annotation.Order(3)
     public ApplicationRunner marketDataInitApplicationRunner() {
         return args -> {
             makeBaseProducts();
             self.makeBaseCartItems();
             self.makeBaseOrders();
+            self.makeBasePaidOrders();
         };
+    }
+
+    @Transactional
+    public void makeBasePaidOrders() {
+
+        Order order1 = marketFacade.findOrderById(1)
+                .orElseThrow();
+
+        if (order1.isPaid()) return;
+
+        marketFacade.requestPayment(order1, 0);
+
     }
 
     @Transactional

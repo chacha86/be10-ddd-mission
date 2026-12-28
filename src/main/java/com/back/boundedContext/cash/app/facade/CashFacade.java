@@ -1,11 +1,13 @@
 package com.back.boundedContext.cash.app.facade;
 
 import com.back.boundedContext.cash.app.service.CashQueryService;
+import com.back.boundedContext.cash.app.useCase.CashCompleteOrderPaymentUseCase;
 import com.back.boundedContext.cash.app.useCase.CashCreateWalletUseCase;
 import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.shared.cash.dto.CashMemberInfo;
+import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,6 +23,7 @@ public class CashFacade {
     private final CashQueryService cashQueryService;
     private final CashSyncMemberUseCase cashSyncMemberUseCase;
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
+    private final CashCompleteOrderPaymentUseCase cashCompleteOrderPaymentUseCase;
 
     @Transactional
     public CashMember syncMember(MemberInfo memberInfo) {
@@ -40,5 +43,8 @@ public class CashFacade {
         return cashQueryService.findWalletByHolder(holder);
     }
 
-
+    @Transactional
+    public void handle(MarketOrderPaymentRequestedEvent event) {
+        cashCompleteOrderPaymentUseCase.handle(event);
+    }
 }

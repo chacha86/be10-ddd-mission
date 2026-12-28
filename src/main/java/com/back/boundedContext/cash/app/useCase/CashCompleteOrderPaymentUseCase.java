@@ -5,8 +5,8 @@ import com.back.boundedContext.cash.domain.CashLog;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
+import com.back.shared.market.dto.OrderDto;
 import com.back.shared.market.event.CashOrderPaymentFailedEvent;
-import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,50 +16,50 @@ public class CashCompleteOrderPaymentUseCase {
   private final CashSupport cashSupport;
   private final EventPublisher eventPublisher;
 
-  public void handle(MarketOrderPaymentRequestedEvent event) {
-    Wallet customerWallet = cashSupport.findWalletByHolderId(event.getOrder().getCustomerId()).get();
+  public void completeOrderPayment(OrderDto orderDto, long pgPaymentAmount) {
+    Wallet customerWallet = cashSupport.findWalletByHolderId(orderDto.getCustomerId()).get();
     Wallet holdingWallet = cashSupport.findHoldingWallet().get();
 
-    if (event.getPgPaymentAmount() > 0) {
+    if (pgPaymentAmount > 0) {
       customerWallet.credit(
-          event.getPgPaymentAmount(),
+          pgPaymentAmount,
           CashLog.EventType.충전__PG결제_토스페이먼츠,
           "Order",
-          event.getOrder().getId()
+          orderDto.getId()
       );
     }
 
-    boolean canPay = customerWallet.getBalance() >= event.getOrder().getSalePrice();
+    boolean canPay = customerWallet.getBalance() >= orderDto.getSalePrice();
 
     if (canPay) {
       customerWallet.debit(
-          event.getOrder().getSalePrice(),
+          orderDto.getSalePrice(),
           CashLog.EventType.사용__주문결제,
           "Order",
-          event.getOrder().getId()
+          orderDto.getId()
       );
 
       holdingWallet.credit(
-          event.getOrder().getSalePrice(),
+          orderDto.getSalePrice(),
           CashLog.EventType.임시보관__주문결제,
           "Order",
-          event.getOrder().getId()
+          orderDto.getId()
       );
 
       eventPublisher.publish(
           new CashOrderPaymentSucceededEvent(
-              event.getOrder(),
-              event.getPgPaymentAmount()
+              orderDto,
+              pgPaymentAmount
           )
       );
     } else {
       eventPublisher.publish(
           new CashOrderPaymentFailedEvent(
               "400-1",
-              "충전은 완료했지만 %d번 주문을 결제완료처리를 하기에는 예치금이 부족합니다.".formatted(event.getOrder().getId()),
-              event.getOrder(),
-              event.getPgPaymentAmount(),
-              event.getPgPaymentAmount() - customerWallet.getBalance()
+              "충전은 완료했지만 %d번 주문을 결제완료처리를 하기에는 예치금이 부족합니다.".formatted(orderDto.getId()),
+              orderDto,
+              pgPaymentAmount,
+              pgPaymentAmount - customerWallet.getBalance()
           )
       );
     }

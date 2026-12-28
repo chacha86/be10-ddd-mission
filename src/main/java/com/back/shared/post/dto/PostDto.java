@@ -1,6 +1,5 @@
 package com.back.shared.post.dto;
 
-import com.back.boundedContext.post.domain.Post;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,12 +16,4 @@ public class PostDto {
     private final String title;
     private final String content;
 
-    public PostDto(Post post){
-        id = post.getId();
-        createDate = post.getCreateDate();
-        modifyDate = post.getModifyDate();
-        authorId = post.getAuthor().getId();
-        title = post.getTitle();
-        content = post.getContent();
-    }
 }

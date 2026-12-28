@@ -1,6 +1,5 @@
 package com.back.shared.member.dto;
 
-import com.back.boundedContext.member.domain.Member;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -16,12 +15,4 @@ public class MemberDto {
     private final String username;
     private final int activityScore;
 
-    public MemberDto(Member member){
-        id = member.getId();
-        createDate = member.getCreateDate();
-        modifyDate = member.getModifyDate();
-        nickname = member.getNickname();
-        username = member.getUsername();
-        activityScore = member.getActivityScore();
-    }
 }

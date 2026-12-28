@@ -1,15 +1,12 @@
 package com.back.boundedContext.cash.domain;
 
-import com.back.boundedContext.cash.domain.CashMember;
 import com.back.global.entity.BaseEntity;
 import com.back.global.entity.BaseManualIdAndTime;
-import com.back.shared.member.domain.ReplicaMember;
+import com.back.shared.cash.dto.WalletDto;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,6 +75,17 @@ public class Wallet extends BaseManualIdAndTime {
         );
         cashLogs.add(cashLog);
         return cashLog;
+    }
+
+    public WalletDto toDto() {
+        return new WalletDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getHolder().getId(),
+                getHolder().getUsername(),
+                getBalance()
+        );
     }
 
 }

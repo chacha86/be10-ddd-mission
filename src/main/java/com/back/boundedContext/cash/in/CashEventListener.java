@@ -3,6 +3,7 @@ package com.back.boundedContext.cash.in;
 import com.back.boundedContext.cash.app.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
+import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
@@ -19,21 +20,43 @@ public class CashEventListener {
 
     private final CashFacade cashFacade;
 
+    /**
+     * Member 등록 이벤트를 수신하여 CashMember 동기화 로직 호출
+     * @param event Member 등록 이벤트
+     */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event) {
         cashFacade.syncMember(event.getMemberDto());
     }
 
+    /**
+     * Member 수정 이벤트를 수신하여 CashMember 동기화 로직 호출
+     * @param event Member 수정 이벤트
+     */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberModifiedEvent event) {
         cashFacade.syncMember(event.getMemberDto());
     }
 
+    /**
+     * Member 등록 시 해당 Member의 Wallet을 생성하는 로직 호출
+     * @param event CashMember 생성 이벤트
+     */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(CashMemberCreatedEvent event) {
         cashFacade.createWallet(event.getCashMemberDto());
+    }
+
+    /**
+     * Market에서 Order 결제 요청 이벤트를 수신하여 처리 로직 호출
+     * @param event 결제 요청 이벤트
+     */
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(MarketOrderPaymentRequestedEvent event) {
+        cashFacade.handle(event);
     }
 }

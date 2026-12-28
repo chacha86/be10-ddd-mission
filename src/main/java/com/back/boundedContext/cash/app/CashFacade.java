@@ -2,9 +2,8 @@ package com.back.boundedContext.cash.app;
 
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
-import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.dto.CashMemberDto;
-import com.back.shared.cash.event.CashMemberCreatedEvent;
+import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,7 +17,7 @@ public class CashFacade {
     private final CashSupport cashSupport;
     private final CashSyncMemberUseCase cashSyncMemberUseCase;
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
-    private final EventPublisher eventPublisher;
+    private final CashCompleteOrderPaymentUseCase cashCompleteOrderPaymentUseCase;
 
     @Transactional
     public CashMember syncMember(MemberDto member) {
@@ -35,8 +34,22 @@ public class CashFacade {
         return cashSupport.findMemberByUsername(username);
     }
 
+    /**
+     * CashMember를 통해 지갑 조회
+     * @param holder CashMember
+     * @return Wallet
+     */
     @Transactional(readOnly = true)
     public Optional<Wallet> findWalletByHolder(CashMember holder) {
         return cashSupport.findWalletByHolder(holder);
+    }
+
+    /**
+     * Order의 결제 요청 시 발생하는 이벤트를 수신하여 처리 로직 호출
+     * @param event 결제 요청 이벤트
+     */
+    @Transactional
+    public void handle(MarketOrderPaymentRequestedEvent event) {
+        cashCompleteOrderPaymentUseCase.handle(event);
     }
 }

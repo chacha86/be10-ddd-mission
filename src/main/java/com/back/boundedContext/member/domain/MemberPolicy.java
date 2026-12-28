@@ -1,10 +1,19 @@
 package com.back.boundedContext.member.domain;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+@Service
 public class MemberPolicy {
-    public final static int PASSWORD_CHANGE_DAYS = 90;
+    public static int PASSWORD_CHANGE_DAYS;
+
+    @Value("${custom.member.password.changeDays}")
+    public void setPasswordChangeDays(int id){
+        PASSWORD_CHANGE_DAYS = id;
+    }
 
     public int getNeedToChangePasswordDays(){
         return PASSWORD_CHANGE_DAYS;

@@ -12,10 +12,8 @@ public class MarketCancelOrderRequestPaymentUseCase {
 
     private final OrderRepository orderRepository;
 
-    public void handle(CashOrderPaymentFailedEvent event) {
-
-        Order order = orderRepository
-                .findById(event.orderInfo().id())
+    public void cancelRequestPayment(int orderId) {
+        Order order = orderRepository.findById(orderId)
                 .orElseThrow();
 
         order.cancelRequestPayment();

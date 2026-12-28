@@ -6,7 +6,6 @@ import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
 import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.market.dto.OrderInfo;
-import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +16,7 @@ public class CashCompleteOrderPaymentUseCase {
     private final CashQueryService cashQueryService;
     private final EventPublisher eventPublisher;
 
-    public void handle(MarketOrderPaymentRequestedEvent event) {
-
-        OrderInfo orderInfo = event.getOrderInfo();
-        long pgPaymentAmount = event.getPgPaymentAmount();
+    public void completeOrderPayment(OrderInfo orderInfo, long pgPaymentAmount) {
 
         Wallet customerWallet = cashQueryService
                 .findWalletByHolderId(orderInfo.customerId())
@@ -68,4 +64,5 @@ public class CashCompleteOrderPaymentUseCase {
             );
         }
     }
+
 }

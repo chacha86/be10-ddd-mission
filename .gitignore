@@ -39,3 +39,5 @@ out/
 ### H2 DB ###
 *.mv.db
 *.trace.db
+
+.env

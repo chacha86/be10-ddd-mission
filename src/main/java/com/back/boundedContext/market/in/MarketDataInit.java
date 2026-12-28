@@ -1,8 +1,10 @@
 package com.back.boundedContext.market.in;
 
+
 import com.back.boundedContext.market.app.MarketFacade;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.out.PostApiClient;
@@ -11,7 +13,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
-import com.back.boundedContext.market.domain.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -22,7 +23,6 @@ public class MarketDataInit {
     private final MarketDataInit self;
     private final MarketFacade marketFacade;
     private final PostApiClient postApiClient;
-
 
     public MarketDataInit(
             @Lazy MarketDataInit self,
@@ -35,31 +35,31 @@ public class MarketDataInit {
 
     @Bean
     @org.springframework.core.annotation.Order(3)
-    public ApplicationRunner marketDataInitApplicationRunner(){
+    public ApplicationRunner marketDataInitApplicationRunner() {
         return args -> {
             self.makeBaseProducts();
             self.makeBaseCartItems();
             self.makeBaseOrders();
+            self.makeBasePaidOrders();
         };
     }
 
     @Transactional
-    public void makeBaseProducts(){
-        if(marketFacade.productsCount()>0)  return;
+    public void makeBaseProducts() {
+        if (marketFacade.productsCount() > 0) return;
 
-        List<PostDto> posts= postApiClient
-                .getItems();
+        List<PostDto> posts = postApiClient.getItems();
 
-        PostDto post1=posts.get(5);
-        PostDto post2=posts.get(4);
-        PostDto post3=posts.get(3);
-        PostDto post4=posts.get(2);
-        PostDto post5=posts.get(1);
-        PostDto post6=posts.get(0);
+        PostDto post1 = posts.get(5);
+        PostDto post2 = posts.get(4);
+        PostDto post3 = posts.get(3);
+        PostDto post4 = posts.get(2);
+        PostDto post5 = posts.get(1);
+        PostDto post6 = posts.get(0);
 
-        MarketMember user1MarketMember=marketFacade.findMemberByUsername("user1").get();
-        MarketMember user2MarketMember=marketFacade.findMemberByUsername("user2").get();
-        MarketMember user3MarketMember=marketFacade.findMemberByUsername("user3").get();
+        MarketMember user1MarketMember = marketFacade.findMemberByUsername("user1").get();
+        MarketMember user2MarketMember = marketFacade.findMemberByUsername("user2").get();
+        MarketMember user3MarketMember = marketFacade.findMemberByUsername("user3").get();
 
         Product product1 = marketFacade.createProduct(
                 user1MarketMember,
@@ -182,5 +182,14 @@ public class MarketDataInit {
         cart1.addItem(product2);
         cart1.addItem(product3);
         cart1.addItem(product4);
+    }
+
+    @Transactional
+    public void makeBasePaidOrders() {
+        Order order1 = marketFacade.findOrderById(1).get();
+
+        if (order1.isPaid()) return;
+
+        marketFacade.requestPayment(order1, 0);
     }
 }

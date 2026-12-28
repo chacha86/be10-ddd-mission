@@ -1,8 +1,7 @@
 package com.back.boundedContext.post.domain;
 
-
 import com.back.global.jpa.entity.BaseIdAndTime;
-import com.back.shared.post.dto.PostCommentDto;
+import com.back.shared.post.dto.PostDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -34,6 +33,18 @@ public class Post extends BaseIdAndTime {
         this.content = content;
     }
 
+    public PostDto toDto() {
+        return new PostDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                author.getId(),
+                author.getNickname(),
+                title,
+                content
+        );
+    }
+
     /**
      * 게시글에 댓글을 추가하고 댓글 생성 이벤트를 발행합니다.
      * {@code Post}는 Aggregate Root로서 게시글과 댓글의 양방향 연관관계를 관리합니다.
@@ -47,7 +58,7 @@ public class Post extends BaseIdAndTime {
 
         comments.add(postComment);
 
-        publishEvent(new PostCommentCreatedEvent(new PostCommentDto(postComment)));
+        publishEvent(new PostCommentCreatedEvent(postComment.toDto()));
 
         return postComment;
     }

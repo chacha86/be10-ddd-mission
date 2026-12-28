@@ -17,6 +17,17 @@ public class Member extends SourceMember {
         super(username, password, nickname);
     }
 
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getUsername(),
+                getNickname(),
+                getCreateDate(),
+                getModifyDate(),
+                getActivityScore()
+        );
+    }
+
     /**
      * 회원의 활동 점수를 입력받은 만큼 증가시킵니다.
      *
@@ -27,11 +38,7 @@ public class Member extends SourceMember {
         if(score < 0) return getActivityScore();
 
         setActivityScore(getActivityScore() + score);
-        publishEvent(
-                new MemberModifiedEvent(
-                        new MemberDto(this)
-                )
-        );
+        publishEvent(new MemberModifiedEvent(toDto()));
 
         return getActivityScore();
     }

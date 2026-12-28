@@ -2,6 +2,7 @@ package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.market.dto.MarketOrderDto;
+import com.back.shared.market.event.MarketOrderPaymentCompletedEvent;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -50,8 +51,9 @@ public class Order extends BaseIdAndTime {
         this.requestPaymentDate = null;
     }
 
-    public void completeOrder(){
+    public void completePayment(long payment){
         this.paymentDate = LocalDateTime.now();
+        publishEvent(new MarketOrderPaymentCompletedEvent(this.toDto(payment)));
     }
 
     public boolean isCanceled(){

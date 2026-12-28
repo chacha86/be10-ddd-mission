@@ -15,6 +15,6 @@ public class MarketOrderSuccessUseCase {
 
     public void handle(MarketOrderDto dto){
         Order order = orderRepository.findById(dto.getId()).orElseThrow(() -> new DomainException("404-4", "주문을 찾을 수 없습니다."));
-        order.completeOrder();
+        order.completePayment(dto.getPayment());
     }
 }

@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -36,6 +37,7 @@ public class ApiV1OrderController {
             allowedHeaders = "*",
             methods = {RequestMethod.POST}
     )
+    @Transactional
     @PostMapping("/{id}/payment/confirm/by/tossPayments")
     public RsData<Void> confirmPaymentByTossPayments(
             @PathVariable int id,

@@ -1,16 +1,15 @@
 package com.back;
 
 
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
-@SpringBootApplication
-@EnableJpaAuditing
-public class BackApplicationTests {
-
-    public static void main(String[] args) {
-        SpringApplication.run(BackApplicationTests.class, args);
+@SpringBootTest
+class BackApplicationTests {
+    @Test
+    void contextLoads() {
     }
-
 }

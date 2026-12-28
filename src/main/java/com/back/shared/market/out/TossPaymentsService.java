@@ -34,8 +34,6 @@ public class TossPaymentsService {
     }
 
     public Map<String, Object> confirmCardPayment(String paymentKey, String orderId, long amount) {
-        System.out.println("키 길이: " + tossSecretKey.length()
-                + ", 앞부분: " + tossSecretKey.substring(0, Math.min(8, tossSecretKey.length())));
         TossPaymentsConfirmRequest requestBody = new TossPaymentsConfirmRequest(
                 paymentKey,
                 orderId,

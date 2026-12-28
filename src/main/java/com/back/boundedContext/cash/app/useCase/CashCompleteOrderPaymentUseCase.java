@@ -58,8 +58,8 @@ public class CashCompleteOrderPaymentUseCase {
                             "400-1",
                             "충전은 완료했지만 %d번 주문을 결제완료처리를 하기에는 예치금이 부족합니다.".formatted(event.getOrder().getId()),
                             event.getOrder(),
-                            event.getOrder().getSalePrice(),
-                            event.getPgPaymentAmount() - customerWallet.getBalance()
+                            event.getPgPaymentAmount(),                                   // PG 결제 금액 전달
+                            event.getOrder().getSalePrice() - customerWallet.getBalance() // 부족한 금액(주문 금액 - 현재 잔액)
                     )
             );
         }

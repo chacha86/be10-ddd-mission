@@ -1,12 +1,16 @@
 package com.back.shared.post.dto;
 
 import com.back.boundedContext.post.domain.Post;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 
-@AllArgsConstructor
+@AllArgsConstructor(
+        // http 통신 후 전달받은 JSON 데이터를 역직렬화 할 때 사용할 생성자를 전체 필드 생성자로 명시
+        onConstructor_ = @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+)
 @Getter
 public class PostDto {
     private final int id;

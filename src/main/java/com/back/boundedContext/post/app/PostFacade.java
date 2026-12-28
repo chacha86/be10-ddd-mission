@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -38,6 +39,10 @@ public class PostFacade {
         return postSupport.findMemberByUsername(username);
     }
 
+    @Transactional(readOnly = true)
+    public List<Post> findByOrderByIdDesc() {
+        return postSupport.findByOrderByIdDesc();
+    }
 
     /**
      * 게시글을 작성 요청은 postWriteUseCase에 위임하고, 게시글 저장과 이벤트 발행을 하나의 트랜잭션으로 관리합니다.

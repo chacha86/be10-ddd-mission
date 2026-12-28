@@ -5,6 +5,7 @@ import com.back.boundedContext.market.domain.entity.MarketMember;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.boundedContext.market.out.repository.CartRepository;
 import com.back.boundedContext.market.out.repository.MarketMemberRepository;
+import com.back.boundedContext.market.out.repository.OrderRepository;
 import com.back.boundedContext.market.out.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,11 @@ public class MarketQueryService {
     private final ProductRepository productRepository;
     private final MarketMemberRepository marketMemberRepository;
     private final CartRepository cartRepository;
+    private final OrderRepository orderRepository;
+
+    public long countOrders() {
+        return orderRepository.count();
+    }
 
     public Optional<Cart> findCartByBuyer(MarketMember buyer) {
         return cartRepository.findByBuyer(buyer);

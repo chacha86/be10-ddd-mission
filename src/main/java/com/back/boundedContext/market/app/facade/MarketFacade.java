@@ -2,10 +2,12 @@ package com.back.boundedContext.market.app.facade;
 
 import com.back.boundedContext.market.app.service.MarketQueryService;
 import com.back.boundedContext.market.app.useCase.MarketCreateCartUseCase;
+import com.back.boundedContext.market.app.useCase.MarketCreateOrderUseCase;
 import com.back.boundedContext.market.app.useCase.MarketCreateProductUseCase;
 import com.back.boundedContext.market.app.useCase.MarketSyncMemberUseCase;
 import com.back.boundedContext.market.domain.entity.Cart;
 import com.back.boundedContext.market.domain.entity.MarketMember;
+import com.back.boundedContext.market.domain.entity.Order;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.global.rsData.RsData;
 import com.back.shared.market.dto.MarketMemberInfo;
@@ -25,14 +27,20 @@ public class MarketFacade {
     private final MarketQueryService marketQueryService;
     private final MarketCreateProductUseCase marketCreateProductUseCase;
     private final MarketCreateCartUseCase marketCreateCartUseCase;
+    private final MarketCreateOrderUseCase marketCreateOrderUseCase;
 
     @Transactional
     public RsData<Cart> createCart(MarketMemberInfo memberInfo) {
         return marketCreateCartUseCase.createCart(memberInfo);
     }
+
     @Transactional
     public MarketMember syncMember(MemberInfo memberInfo) {
         return marketSyncMemberUseCase.syncMember(memberInfo);
+    }
+
+    public long ordersCount() {
+        return marketQueryService.countOrders();
     }
 
     @Transactional
@@ -54,6 +62,11 @@ public class MarketFacade {
                 price,
                 salePrice
         );
+    }
+
+    @Transactional
+    public RsData<Order> createOrder(Cart cart) {
+        return marketCreateOrderUseCase.createOrder(cart);
     }
 
     public Optional<Cart> findCartByBuyer(MarketMember buyer) {

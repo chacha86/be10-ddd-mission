@@ -39,9 +39,33 @@ public class MarketDataInit {
         return args -> {
             makeBaseProducts();
             self.makeBaseCartItems();
+            self.makeBaseOrders();
         };
     }
 
+    @Transactional
+    public void makeBaseOrders() {
+        if (marketFacade.ordersCount() > 0) return;
+
+        MarketMember user1 = marketFacade.findMemberByUsername("user1").get();
+        MarketMember user2 = marketFacade.findMemberByUsername("user2").get();
+        MarketMember user3 = marketFacade.findMemberByUsername("user3").get();
+
+        Cart cart1 = marketFacade.findCartByBuyer(user1).get();
+        Cart cart2 = marketFacade.findCartByBuyer(user2).get();
+        Cart cart3 = marketFacade.findCartByBuyer(user3).get();
+
+        marketFacade.createOrder(cart1);
+        marketFacade.createOrder(cart2);
+        marketFacade.createOrder(cart3);
+
+        for (int i = 1; i <= 4; i++) {
+            Product product = marketFacade.findProductById(i).get();
+            cart1.addItem(product);
+        }
+    }
+
+    @Transactional
     public void makeBaseProducts() {
 
         if (marketFacade.productsCount() > 0) {

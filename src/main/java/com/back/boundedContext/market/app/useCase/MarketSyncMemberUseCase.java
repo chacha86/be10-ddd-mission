@@ -22,8 +22,8 @@ public class MarketSyncMemberUseCase {
                 new MarketMember(
                         member.getId(),
                         member.getUsername(),
-                        member.getNickname(),
                         "",
+                        member.getNickname(),
                         member.getCreateDate(),
                         member.getModifyDate(),
                         member.getActivityScore()

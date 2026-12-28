@@ -5,6 +5,7 @@ import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.EventType;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.domain.Entry;
+import com.back.standard.ModelTypeCodes;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -46,28 +47,28 @@ public class CashDataInit {
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
                 .amount(BigDecimal.valueOf(100_000L))
-                .relTypeCode("credit")
+                .relTypeCode(ModelTypeCodes.CASH_MEMBER)
                 .relId(0)
                 .build());
 
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
                 .amount(BigDecimal.valueOf(150_000L))
-                .relTypeCode("credit")
+                .relTypeCode(ModelTypeCodes.CASH_MEMBER)
                 .relId(1)
                 .build());
 
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
                 .amount(BigDecimal.valueOf(50_000L))
-                .relTypeCode("credit")
+                .relTypeCode(ModelTypeCodes.CASH_MEMBER)
                 .relId(2)
                 .build());
 
         user2Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
                 .amount(BigDecimal.valueOf(100_000L))
-                .relTypeCode("credit")
+                .relTypeCode(ModelTypeCodes.CASH_MEMBER)
                 .relId(3)
                 .build());
     }

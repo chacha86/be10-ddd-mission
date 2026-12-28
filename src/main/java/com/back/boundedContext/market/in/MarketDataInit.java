@@ -124,7 +124,7 @@ public class MarketDataInit {
 
         Product product1 = marketFacade.createProduct(new ProductCreateCommand(
                 user1MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post1.getId(),
                 post1.getTitle(),
                 post1.getContent(),
@@ -134,7 +134,7 @@ public class MarketDataInit {
 
         Product product2 = marketFacade.createProduct(new ProductCreateCommand(
                 user1MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post2.getId(),
                 post2.getTitle(),
                 post2.getContent(),
@@ -144,7 +144,7 @@ public class MarketDataInit {
 
         Product product3 = marketFacade.createProduct(new ProductCreateCommand(
                 user1MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post3.getId(),
                 post3.getTitle(),
                 post3.getContent(),
@@ -154,7 +154,7 @@ public class MarketDataInit {
 
         Product product4 = marketFacade.createProduct(new ProductCreateCommand(
                 user2MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post4.getId(),
                 post4.getTitle(),
                 post4.getContent(),
@@ -164,7 +164,7 @@ public class MarketDataInit {
 
         Product product5 = marketFacade.createProduct(new ProductCreateCommand(
                 user2MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post5.getId(),
                 post5.getTitle(),
                 post5.getContent(),
@@ -174,7 +174,7 @@ public class MarketDataInit {
 
         Product product6 = marketFacade.createProduct(new ProductCreateCommand(
                 user3MarketMember.getId(),
-                "Post",
+                post1.getModelTypeCode(),
                 post6.getId(),
                 post6.getTitle(),
                 post6.getContent(),

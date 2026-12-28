@@ -9,6 +9,7 @@ import com.back.boundedContext.cash.domain.Wallet;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
 import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
+import com.back.standard.ModelTypeCodes;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -65,7 +66,7 @@ public class WalletCreditUseCase {
         return Entry.builder()
                 .eventType(eventType)
                 .amount(amount)
-                .relTypeCode("ORDER")
+                .relTypeCode(ModelTypeCodes.ORDER)
                 .relId(orderId)
                 .build();
     }

@@ -13,12 +13,9 @@ import com.back.boundedContext.market.app.usecase.product.command.ProductCreateC
 import com.back.boundedContext.market.domain.*;
 import com.back.boundedContext.market.out.toss.executor.TossPaymentExecutor;
 import com.back.global.exception.DomainException;
-import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
-import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.cash.out.CashApiClient;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +23,6 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 @Service
-@Slf4j
 @RequiredArgsConstructor
 public class MarketFacade {
 

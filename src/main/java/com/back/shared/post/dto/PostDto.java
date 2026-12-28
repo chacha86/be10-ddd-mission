@@ -1,5 +1,7 @@
 package com.back.shared.post.dto;
 
+import com.back.standard.HasModelTypeCode;
+import com.back.standard.ModelTypeCodes;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -7,7 +9,7 @@ import lombok.Getter;
 import java.time.LocalDateTime;
 
 @Getter
-public class PostDto {
+public class PostDto implements HasModelTypeCode {
     private final int id;
     private final LocalDateTime createDate;
     private final LocalDateTime modifyDate;
@@ -34,5 +36,10 @@ public class PostDto {
         this.authorName = authorName;
         this.title = title;
         this.content = content;
+    }
+
+    @Override
+    public String getModelTypeCode() {
+        return ModelTypeCodes.POST;
     }
 }

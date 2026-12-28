@@ -1,11 +1,12 @@
 package com.back.shared.member.dto;
 
+import com.back.standard.HasModelTypeCode;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 
 @Getter
-public class MemberDto {
+public class MemberDto implements HasModelTypeCode {
     private int id;
     private String username;
     private String nickname;
@@ -20,5 +21,10 @@ public class MemberDto {
         this.activityScore = activityScore;
         this.createDate = createDate;
         this.modifyDate = modifyDate;
+    }
+
+    @Override
+    public String getModelTypeCode() {
+        return "Member";
     }
 }

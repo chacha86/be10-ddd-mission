@@ -1,6 +1,5 @@
 package com.back.boundedContext.member.domain;
 
-
 import com.back.shared.member.domain.SourceMember;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.member.event.MemberModifiedEvent;
@@ -18,10 +17,21 @@ public class Member extends SourceMember {
     public Member(String username, String password, String nickname) {
         super(username, password, nickname);
     }
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
+
     public int increaseActivityScore(int amount) {
 
         setActivityScore(getActivityScore() + amount);
-        publishEvent(new MemberModifiedEvent(new MemberDto(this)));
+        publishEvent(new MemberModifiedEvent(toDto()));
         return getActivityScore();
     }
 }

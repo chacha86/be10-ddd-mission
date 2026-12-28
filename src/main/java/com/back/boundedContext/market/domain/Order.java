@@ -35,6 +35,20 @@ public class Order extends BaseIdAndTime {
         cart.getItems().forEach(item -> additem(item.getProduct()));
     }
 
+    public OrderDto toDto() {
+        return new OrderDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                buyer.getId(),
+                buyer.getNickname(),
+                price,
+                salePrice,
+                requestPaymentDate,
+                paymentDate
+        );
+    }
+
     public void additem(Product product){
         OrderItem orderItem = new OrderItem(
                 this,
@@ -60,7 +74,7 @@ public class Order extends BaseIdAndTime {
         requestPaymentDate = LocalDateTime.now();
         publishEvent(
                 new MarketOrderPaymentRequestedEvent(
-                        new OrderDto(this),
+                        toDto(),
                         pgPaymentAmount
                 )
         );

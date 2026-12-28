@@ -1,6 +1,7 @@
-package com.back.boundedContext.market.in;
+package com.back.boundedContext.post.in;
 
 import com.back.boundedContext.post.app.facade.PostFacade;
+import com.back.boundedContext.post.domain.Post;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/post/posts")
 @RequiredArgsConstructor
-public class MarketPostController {
+public class PostController {
     private final PostFacade postFacade;
 
     @GetMapping
@@ -23,7 +24,7 @@ public class MarketPostController {
         return postFacade
                 .findByOrderByIdDesc()
                 .stream()
-                .map(PostDto::new)
+                .map(Post::toDto)
                 .toList();
     }
 
@@ -34,7 +35,7 @@ public class MarketPostController {
     ) {
         return postFacade
                 .findById(id)
-                .map(PostDto::new)
+                .map(Post::toDto)
                 .get();
     }
 }

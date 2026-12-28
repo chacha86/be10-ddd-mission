@@ -13,6 +13,6 @@ public class MarketCancelOrderRequestPaymentUseCase {
 
     public void handle(CashOrderPaymentFailedEvent event){
         Order order = orderRepository.findById(event.getOrder().getId()).get();
-        order.cancelRequestPayment();
+        order.cancelRequestPayment();// 보상
     }
 }

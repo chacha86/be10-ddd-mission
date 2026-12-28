@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 public class MarketPolicy {
     public static double PRODUCT_PAYOUT_RATE;
 
-    @Value("${market.product.payoutRate}")
+    @Value("${custom.market.product.payoutRate}")
     public void setProductPayoutRete(double rate){
         PRODUCT_PAYOUT_RATE = rate;
     }

@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-import static jakarta.persistence.FetchType.*;
+import static jakarta.persistence.FetchType.LAZY;
 
 @Entity
 @Table(name = "CASH_WALLET")
@@ -24,7 +24,7 @@ public class Wallet extends BaseManualIdAndTime {
     private List<CashLog> cashLogs = new ArrayList<>();
 
     @Getter
-    @Column(nullable = false, updatable = false, precision = 18)
+    @Column(nullable = false, precision = 18)
     private BigDecimal balance;
 
     public Wallet(
@@ -35,19 +35,39 @@ public class Wallet extends BaseManualIdAndTime {
         this.balance = BigDecimal.ZERO;
     }
 
-    public void credit(BigDecimal amount) {
-        balance = balance.add(amount);
-        addCashLog(EventType.CREDIT, amount, balance, 0, "relTypeCode");
+    public boolean canPay(BigDecimal amount) {
+        return balance.subtract(amount).signum() >= 0;
     }
 
-    public void addCashLog(
-            EventType eventType,
-            BigDecimal amount,
-            BigDecimal balance,
-            int relId,
-            String relTypeCode
-    ) {
-        CashLog log = new CashLog(this, eventType, amount, balance, relId, relTypeCode);
-        this.cashLogs.add(log);
+    public void credit(Entry credit) {
+        balance = balance.add(credit.amount());
+        addCashLogCredit(credit);
+    }
+
+    public void debit(Entry debit) {
+        balance = balance.subtract(debit.amount());
+        addCashLogDebit(debit);
+    }
+
+    private void addCashLogCredit(Entry credit) {
+        cashLogs.add(CashLog.builder()
+                .wallet(this)
+                .eventType(credit.eventType())
+                .amount(credit.amount())
+                .balance(balance)
+                .relTypeCode(credit.relTypeCode())
+                .relId(credit.relId())
+                .build());
+    }
+
+    private void addCashLogDebit(Entry debit) {
+        cashLogs.add(CashLog.builder()
+                .wallet(this)
+                .eventType(debit.eventType())
+                .amount(debit.amount().negate())
+                .balance(balance)
+                .relTypeCode(debit.relTypeCode())
+                .relId(debit.relId())
+                .build());
     }
 }

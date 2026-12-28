@@ -5,12 +5,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import static jakarta.persistence.FetchType.LAZY;
+import static lombok.AccessLevel.PROTECTED;
 
 @Entity
-@NoArgsConstructor
+@NoArgsConstructor(access = PROTECTED)
 @Table(name = "MARKET_PRODUCT")
 public class Product extends BaseIdAndTime {
 
@@ -19,13 +21,18 @@ public class Product extends BaseIdAndTime {
 
     private String sourceTypeCode;
     private int sourceId;
+
+    @Getter
     private String name;
 
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    private long price;
-    private long salePrice;
+    @Getter
+    private Long price;
+
+    @Getter
+    private Long salePrice;
 
     public Product(
             MarketMember seller,
@@ -33,8 +40,8 @@ public class Product extends BaseIdAndTime {
             int sourceId,
             String name,
             String description,
-            long price,
-            long salePrice
+            Long price,
+            Long salePrice
     ) {
         this.seller = seller;
         this.sourceTypeCode = sourceTypeCode;

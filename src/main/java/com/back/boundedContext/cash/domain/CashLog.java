@@ -2,11 +2,13 @@ package com.back.boundedContext.cash.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
-import static jakarta.persistence.FetchType.*;
+import static jakarta.persistence.FetchType.LAZY;
 import static lombok.AccessLevel.PROTECTED;
 
 @Entity
@@ -34,6 +36,7 @@ public class CashLog extends BaseIdAndTime {
     @Column(nullable = false, updatable = false)
     private int relId;
 
+    @Builder(access = AccessLevel.PACKAGE)
     public CashLog(
             Wallet wallet,
             EventType eventType,

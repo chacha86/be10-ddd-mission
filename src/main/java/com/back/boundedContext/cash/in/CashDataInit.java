@@ -2,7 +2,9 @@ package com.back.boundedContext.cash.in;
 
 import com.back.boundedContext.cash.app.facade.CashFacade;
 import com.back.boundedContext.cash.domain.CashMember;
+import com.back.boundedContext.cash.domain.EventType;
 import com.back.boundedContext.cash.domain.Wallet;
+import com.back.boundedContext.cash.domain.Entry;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,13 +40,35 @@ public class CashDataInit {
         CashMember user1Member = cashFacade.findByUsername("user1").get();
         CashMember user2Member = cashFacade.findByUsername("user2").get();
 
-        Wallet user1Wallet = cashFacade.findByHolder(user1Member);
-        Wallet user2Wallet = cashFacade.findByHolder(user2Member);
+        Wallet user1Wallet = cashFacade.findByHolder(user1Member).get();
+        Wallet user2Wallet = cashFacade.findByHolder(user2Member).get();
 
-        user1Wallet.credit(BigDecimal.valueOf(100_000L));
-        user1Wallet.credit(BigDecimal.valueOf(150_000L));
-        user1Wallet.credit(BigDecimal.valueOf(50_000L));
+        user1Wallet.credit(Entry.builder()
+                .eventType(EventType.CREDIT_PG_TOSS)
+                .amount(BigDecimal.valueOf(100_000L))
+                .relTypeCode("credit")
+                .relId(0)
+                .build());
 
-        user2Wallet.credit(BigDecimal.valueOf(150_000L));
+        user1Wallet.credit(Entry.builder()
+                .eventType(EventType.CREDIT_PG_TOSS)
+                .amount(BigDecimal.valueOf(150_000L))
+                .relTypeCode("credit")
+                .relId(1)
+                .build());
+
+        user1Wallet.credit(Entry.builder()
+                .eventType(EventType.CREDIT_PG_TOSS)
+                .amount(BigDecimal.valueOf(50_000L))
+                .relTypeCode("credit")
+                .relId(2)
+                .build());
+
+        user2Wallet.credit(Entry.builder()
+                .eventType(EventType.CREDIT_PG_TOSS)
+                .amount(BigDecimal.valueOf(100_000L))
+                .relTypeCode("credit")
+                .relId(3)
+                .build());
     }
 }

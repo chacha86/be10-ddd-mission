@@ -1,11 +1,12 @@
 package com.back.boundedContext.cash.in.listener;
 
 import com.back.boundedContext.cash.app.facade.CashFacade;
+import com.back.boundedContext.cash.app.facade.command.PaymentRequestCommand;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
+import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -35,5 +36,16 @@ public class CashEventListener {
     @Transactional(propagation = REQUIRES_NEW)
     public void consumeCashMemberCreatedEvent(CashMemberCreatedEvent event) {
         cashFacade.createWallet(event.getCashMemberDto());
+    }
+
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void consumeOrderPaymentRequestEvent(MarketOrderPaymentRequestedEvent event) {
+        cashFacade.requestPgPayment(new PaymentRequestCommand(
+                event.orderId(),
+                event.buyerId(),
+                event.pgPaymentAmount(),
+                event.totalSalePrice()
+        ));
     }
 }

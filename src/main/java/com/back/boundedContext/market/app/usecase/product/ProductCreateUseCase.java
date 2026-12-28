@@ -1,13 +1,16 @@
-package com.back.boundedContext.market.app.usecase;
+package com.back.boundedContext.market.app.usecase.product;
 
+import com.back.boundedContext.market.app.usecase.product.command.ProductCreateCommand;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Product;
 import com.back.boundedContext.market.out.repository.MarketMemberRepository;
 import com.back.boundedContext.market.out.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class ProductCreateUseCase {
 

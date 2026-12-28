@@ -1,4 +1,4 @@
-package com.back.boundedContext.market.app.usecase;
+package com.back.boundedContext.market.app.usecase.product.command;
 
 public record ProductCreateCommand(
         int sellerId,

@@ -18,11 +18,15 @@ public class CashSupport {
     private final WalletRepository walletRepository;
     private final CashMemberRepository cashMemberRepository;
 
-    public Wallet findByHolder(CashMember holder) {
+    public Optional<Wallet> findByHolder(CashMember holder) {
         return walletRepository.findByHolder(holder);
     }
 
     public Optional<CashMember> findByUsername(String username) {
         return cashMemberRepository.findByUsername(username);
+    }
+
+    public Optional<Wallet> findById(int ownerId) {
+        return walletRepository.findById(ownerId);
     }
 }

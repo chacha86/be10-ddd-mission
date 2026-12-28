@@ -7,8 +7,10 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+import static lombok.AccessLevel.PROTECTED;
+
 @Entity
-@NoArgsConstructor
+@NoArgsConstructor(access = PROTECTED)
 @Table(name = "MARKET_MEMBER")
 public class MarketMember extends ReplicaMember {
 

@@ -1,5 +1,6 @@
 package com.back.boundedContext.cash.domain;
 
+import com.back.shared.member.dto.MemberDto;
 import com.back.shared.member.entity.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -22,5 +23,17 @@ public class CashMember extends ReplicaMember {
             LocalDateTime modifyDate
     ) {
         super(id, username, password, nickname, activityScore, createDate, modifyDate);
+    }
+
+    public static CashMember of(MemberDto memberDto) {
+        return new CashMember(
+                memberDto.getId(),
+                memberDto.getUsername(),
+                "",
+                memberDto.getNickname(),
+                memberDto.getActivityScore(),
+                memberDto.getCreateDate(),
+                memberDto.getModifyDate()
+        );
     }
 }

@@ -1,6 +1,5 @@
 package com.back.shared.cash.dto;
 
-import com.back.boundedContext.cash.domain.CashMember;
 import com.back.shared.member.dto.MemberDto;
 import lombok.Getter;
 
@@ -32,18 +31,6 @@ public class CashMemberDto {
                 member.getActivityScore(),
                 member.getCreateDate(),
                 member.getModifyDate()
-        );
-    }
-
-    public CashMember toCashMember() {
-        return new CashMember(
-                this.getId(),
-                this.getUsername(),
-                "",
-                this.getNickname(),
-                this.getActivityScore(),
-                this.getCreateDate(),
-                this.getModifyDate()
         );
     }
 }

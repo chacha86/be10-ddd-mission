@@ -44,7 +44,7 @@ public class PostFacade {
 
     public RsData<List<PostDto>> findPostsAll() {
         List<PostDto> postDtoList = postSupport.findAll().stream()
-                .map(PostDto::new)
+                .map(Post::toDto)
                 .toList();
 
         return new RsData<>("200-1", "글 목록", postDtoList);
@@ -52,7 +52,7 @@ public class PostFacade {
 
     public RsData<PostDto> findPostAndAuthorById(int postId) {
         PostDto post = postSupport.findPostAndAuthorById(postId)
-                .map(PostDto::new)
+                .map(Post::toDto)
                 .get();
 
         return new RsData<>("200-1", "글 단건", post);

@@ -5,7 +5,6 @@ import com.back.boundedContext.member.out.repository.MemberRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
-import com.back.shared.member.dto.MemberDto;
 import com.back.shared.member.event.MemberJoinedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +26,7 @@ public class MemberJoinUseCase {
 
         Member newMember = memberRepository.save(new Member(username, password, nickname));
 
-        eventPublisher.publish(new MemberJoinedEvent(MemberDto.of(newMember)));
+        eventPublisher.publish(new MemberJoinedEvent(newMember.toDto()));
 
         return new RsData<>("201-1", "CREATED", newMember);
     }

@@ -21,7 +21,7 @@ public class CashSyncMemberUseCase {
         if (isNewMember(memberDto.getId()))
             publishCashMemberCreatedEvent(memberDto);
 
-        return cashMemberRepository.save(memberDto.toCashMember());
+        return cashMemberRepository.save(CashMember.of(memberDto));
     }
 
     private void publishCashMemberCreatedEvent(MemberDto memberDto) {

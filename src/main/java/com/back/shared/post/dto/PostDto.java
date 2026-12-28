@@ -1,6 +1,5 @@
 package com.back.shared.post.dto;
 
-import com.back.boundedContext.post.domain.Post;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -35,18 +34,5 @@ public class PostDto {
         this.authorName = authorName;
         this.title = title;
         this.content = content;
-    }
-
-    // 엔티티 → DTO 변환용
-    public PostDto(Post post) {
-        this(
-                post.getId(),
-                post.getCreateDate(),
-                post.getModifyDate(),
-                post.getAuthor().getId(),
-                post.getAuthor().getNickname(),
-                post.getTitle(),
-                post.getContent()
-        );
     }
 }

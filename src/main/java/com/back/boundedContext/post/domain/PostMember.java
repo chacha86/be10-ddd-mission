@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.domain;
 
+import com.back.shared.member.dto.MemberDto;
 import com.back.shared.member.entity.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -23,5 +24,17 @@ public class PostMember extends ReplicaMember {
             LocalDateTime modifyDate
     ) {
         super(id, username, password, nickname, activityScore, createDate, modifyDate);
+    }
+
+    public static PostMember of(MemberDto memberDto) {
+        return new PostMember(
+                memberDto.getId(),
+                memberDto.getUsername(),
+                "",
+                memberDto.getNickname(),
+                memberDto.getActivityScore(),
+                memberDto.getCreateDate(),
+                memberDto.getModifyDate()
+        );
     }
 }

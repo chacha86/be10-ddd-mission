@@ -20,7 +20,7 @@ public class MarketSyncMemberUseCase {
     public MarketMember syncMember(MemberDto memberDto) {
         boolean isNew = isNewMember(memberDto.getId());
 
-        MarketMember saved = marketMemberRepository.save(memberDto.toMarketMember());
+        MarketMember saved = marketMemberRepository.save(MarketMember.of(memberDto));
 
         if (isNew)
             eventPublisher.publish(new MarketMemberCreatedEvent(memberDto.getId()));

@@ -1,6 +1,7 @@
 package com.back.boundedContext.cash.in.controller;
 
 import com.back.boundedContext.cash.app.facade.CashFacade;
+import com.back.boundedContext.cash.domain.Wallet;
 import com.back.global.rsData.RsData;
 import com.back.shared.cash.dto.WalletDto;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ public class CashController {
             @PathVariable int walletId
     ) {
         WalletDto walletDto = cashFacade.findById(walletId)
-                .map(WalletDto::of)
+                .map(Wallet::toDto)
                 .orElseThrow(() -> new IllegalStateException("지갑이 없습니다. walletId = " + walletId));
 
         return new RsData(

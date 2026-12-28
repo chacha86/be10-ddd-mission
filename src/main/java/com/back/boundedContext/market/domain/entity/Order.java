@@ -1,5 +1,6 @@
 package com.back.boundedContext.market.domain.entity;
 
+import com.back.global.exception.DomainException;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -27,8 +28,11 @@ public class Order extends BaseIdAndTime {
 
     private long price;
     private long salePrice;
+
     private LocalDateTime requestPaymentDate;
     private LocalDateTime paymentDate;
+    private LocalDateTime cancelDate;
+
 
     @OneToMany(
             mappedBy = "order",
@@ -74,5 +78,29 @@ public class Order extends BaseIdAndTime {
 
     public void cancelRequestPayment() {
         requestPaymentDate = null;
+    }
+
+    public boolean isCanceled() {
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress() {
+        return requestPaymentDate != null
+                && !isPaid()
+                && !isCanceled();
+    }
+
+    public void validatePayable() {
+        if (isCanceled()) {
+            throw new DomainException("400-1", "이미 취소된 주문입니다.");
+        }
+
+        if (isPaymentInProgress()) {
+            throw new DomainException("400-2", "이미 결제 진행 중인 주문입니다.");
+        }
+
+        if (isPaid()) {
+            throw new DomainException("400-3", "이미 결제된 주문입니다.");
+        }
     }
 }

@@ -7,6 +7,7 @@ import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.shared.cash.dto.CashMemberInfo;
+import com.back.shared.cash.dto.WalletInfo;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
@@ -46,5 +47,13 @@ public class CashFacade {
     @Transactional
     public void handle(MarketOrderPaymentRequestedEvent event) {
         cashCompleteOrderPaymentUseCase.handle(event);
+    }
+
+    public WalletInfo findWalletByHolderId(int holderId) {
+
+        Wallet wallet = cashQueryService.findWalletByHolderId(holderId)
+                .orElseThrow();
+
+        return new WalletInfo(wallet);
     }
 }

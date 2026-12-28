@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
+import static org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED;
+
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
@@ -30,6 +32,18 @@ public class MarketFacade {
     private final MarketRequestOrderPaymentUseCase marketRequestOrderPaymentUseCase;
     private final MarketCompleteOrderPaymentUseCase marketCompleteOrderPaymentUseCase;
     private final MarketCancelOrderRequestPaymentUseCase marketCancelOrderRequestPaymentUseCase;
+    private final MarketConfirmOrderPaymentUseCase marketConfirmOrderPaymentUseCase;
+
+
+    @Transactional(propagation = NOT_SUPPORTED)
+    public void confirmPayment(
+            int id, String paymentKey, String orderId, long amount
+    ) {
+        marketConfirmOrderPaymentUseCase.confirmPayment(
+                id, paymentKey, orderId, amount
+        );
+    }
+
     @Transactional(readOnly = true)
     public Optional<Order> findOrderById(int id) {
         return marketQueryService.findOrderById(id);

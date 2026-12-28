@@ -14,8 +14,8 @@ public class CashCompleteOrderPaymentUseCase {
 
     private final OrderRepository orderRepository;
 
-    public void completePayment(CashOrderPaymentSucceededEvent event) {
-        Order order = findOrder(event.orderId());
+    public void completePayment(int orderId) {
+        Order order = findOrder(orderId);
         order.completePayment();
     }
 

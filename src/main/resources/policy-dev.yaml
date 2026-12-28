@@ -2,6 +2,8 @@
 member:
   policy:
     password-change-days: 90
+    post-creation-reward: 3
+    post-comment-creation-reward: 1
 
 ####### member ######
 

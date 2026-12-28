@@ -14,8 +14,8 @@ public class CashCancelOrderPaymentUseCase {
 
     private final OrderRepository orderRepository;
 
-    public void failurePayment(CashOrderPaymentFailedEvent event) {
-        Order order = findOrder(event.orderId());
+    public void failurePayment(int orderId) {
+        Order order = findOrder(orderId);
         order.failurePayment();
     }
 

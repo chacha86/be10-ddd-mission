@@ -19,16 +19,12 @@ public class MemberEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void consumePostCreatedEvent(PostCreatedEvent event) {
-        memberFacade
-                .findById(event.getCreatorId())
-                .ifPresent(member -> member.increaseActivityScore(3));
+        memberFacade.rewardPostCreation(event.getCreatorId());
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void consumePostCommentCreatedEvent(PostCommentCreatedEvent event) {
-        memberFacade
-                .findById(event.getCreatorId())
-                .ifPresent(member -> member.increaseActivityScore(1));
+        memberFacade.rewardPostCommentCreation(event.getCreatorId());
     }
 }

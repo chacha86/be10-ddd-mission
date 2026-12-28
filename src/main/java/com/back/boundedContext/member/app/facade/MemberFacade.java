@@ -3,8 +3,9 @@ package com.back.boundedContext.member.app.facade;
 import com.back.boundedContext.member.app.support.MemberSupport;
 import com.back.boundedContext.member.app.usecase.MemberGetRandomSecureTipUseCase;
 import com.back.boundedContext.member.app.usecase.MemberJoinUseCase;
+import com.back.boundedContext.member.app.usecase.MemberRewardPostCommentCreationUseCase;
+import com.back.boundedContext.member.app.usecase.MemberRewardPostCreationUseCase;
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,8 @@ public class MemberFacade {
     private final MemberJoinUseCase memberJoinUseCase;
     private final MemberSupport memberSupport;
     private final MemberGetRandomSecureTipUseCase memberGetRandomSecureTipUseCase;
+    private final MemberRewardPostCreationUseCase memberRewardPostCreationUseCase;
+    private final MemberRewardPostCommentCreationUseCase memberRewardPostCommentCreationUseCase;
 
     public RsData<Member> join(String username, String password, String nickname) {
         return memberJoinUseCase.join(username, password, nickname);
@@ -40,5 +43,15 @@ public class MemberFacade {
 
     public RsData<String> getRandomSecureTip() {
         return memberGetRandomSecureTipUseCase.getRandomSecureTip();
+    }
+
+    @Transactional
+    public void rewardPostCreation(int memberId) {
+        memberRewardPostCreationUseCase.rewardPostCreation(memberId);
+    }
+
+    @Transactional
+    public void rewardPostCommentCreation(int memberId) {
+        memberRewardPostCommentCreationUseCase.rewardPostCommentCreation(memberId);
     }
 }

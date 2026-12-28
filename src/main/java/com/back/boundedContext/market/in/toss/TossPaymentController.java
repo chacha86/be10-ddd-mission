@@ -29,10 +29,6 @@ public class TossPaymentController {
             @PathVariable int orderId,
             @RequestBody PaymentConfirmCommand request
     ) {
-
-        log.info("---------");
-        log.info("orderId = " + orderId);
-        log.info(request.paymentKey());
         PaymentConfirmationResult result = marketFacade.requestTossPayment(orderId, request);
 
         return new RsData<>("201-1", result.getMessage(), result);

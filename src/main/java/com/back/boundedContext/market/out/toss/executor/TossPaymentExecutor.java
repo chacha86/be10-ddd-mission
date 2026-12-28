@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.ObjectMapper;
 
-import java.util.concurrent.TimeoutException;
 import java.util.function.Predicate;
 
 @Component
@@ -24,7 +23,7 @@ public class TossPaymentExecutor {
 
 
     // TODO: 추후 에러 핸들링 추가 할 것
-    public PaymentExecutionResult execute(PaymentConfirmCommand command) {
+    public PaymentExecutionResult  execute(PaymentConfirmCommand command) {
         TossPaymentConfirmationResponse body = tossPaymentRestClient.post()
                 .uri(URL)
                 .header("Idempotency-key", command.orderId())
@@ -80,14 +79,5 @@ public class TossPaymentExecutor {
                 .isUnknown(error.isUnknown())
                 .isRetryable(error.isRetryableError())
                 .build();
-    }
-
-    private static boolean isPSPRetryableError(Throwable throwable) {
-        return throwable instanceof PSPConfirmationException pspException
-                && pspException.isRetryable();
-    }
-
-    private static boolean isTimeoutError(Throwable throwable) {
-        return throwable instanceof TimeoutException;
     }
 }

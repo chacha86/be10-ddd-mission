@@ -42,12 +42,12 @@ public class MarketEventListener {
     @EventListener
     @Transactional
     public void consumeCashOrderPaymentSucceededEvent(CashOrderPaymentSucceededEvent event) {
-        marketFacade.completePayment(event);
+        marketFacade.completePayment(event.orderId());
     }
 
     @EventListener
     @Transactional
     public void consumeCashOrderPaymentFailedEvent(CashOrderPaymentFailedEvent event) {
-        marketFacade.cancelPayment(event);
+        marketFacade.cancelPayment(event.orderId());
     }
 }

@@ -90,4 +90,8 @@ public class Order extends BaseIdAndTime {
     public boolean isExecuting() {
         return this.status.equals(OrderStatus.EXECUTING);
     }
+
+    public int getBuyerId() {
+        return buyer.getId();
+    }
 }

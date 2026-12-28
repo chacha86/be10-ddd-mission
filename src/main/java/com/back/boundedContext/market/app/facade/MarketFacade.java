@@ -2,14 +2,14 @@ package com.back.boundedContext.market.app.facade;
 
 import com.back.boundedContext.market.app.support.MarketSupport;
 import com.back.boundedContext.market.app.usecase.cart.CartCreateUseCase;
-import com.back.boundedContext.market.app.usecase.order.command.PaymentConfirmCommand;
-import com.back.boundedContext.market.app.usecase.order.response.PaymentConfirmationResult;
-import com.back.boundedContext.market.app.usecase.product.command.ProductCreateCommand;
 import com.back.boundedContext.market.app.usecase.member.MarketSyncMemberUseCase;
 import com.back.boundedContext.market.app.usecase.order.CashCancelOrderPaymentUseCase;
 import com.back.boundedContext.market.app.usecase.order.CashCompleteOrderPaymentUseCase;
 import com.back.boundedContext.market.app.usecase.order.CreateOrderUseCase;
+import com.back.boundedContext.market.app.usecase.order.command.PaymentConfirmCommand;
+import com.back.boundedContext.market.app.usecase.order.response.PaymentConfirmationResult;
 import com.back.boundedContext.market.app.usecase.product.ProductCreateUseCase;
+import com.back.boundedContext.market.app.usecase.product.command.ProductCreateCommand;
 import com.back.boundedContext.market.domain.*;
 import com.back.boundedContext.market.out.toss.executor.TossPaymentExecutor;
 import com.back.global.exception.DomainException;
@@ -77,12 +77,12 @@ public class MarketFacade {
         return marketSupport.ordersCount();
     }
 
-    public void completePayment(CashOrderPaymentSucceededEvent event) {
-        cashCompleteOrderPaymentUseCase.completePayment(event);
+    public void completePayment(int orderId) {
+        cashCompleteOrderPaymentUseCase.completePayment(orderId);
     }
 
-    public void cancelPayment(CashOrderPaymentFailedEvent event) {
-        cashCancelOrderPaymentUseCase.failurePayment(event);
+    public void cancelPayment(int orderId) {
+        cashCancelOrderPaymentUseCase.failurePayment(orderId);
     }
 
     public Optional<Order> findOrderById(int orderId) {
@@ -95,8 +95,8 @@ public class MarketFacade {
 
     @Transactional
     public PaymentConfirmationResult requestTossPayment(int orderId, PaymentConfirmCommand command) {
-        Order order = marketSupport.findOrderById(orderId).get();
-        BigDecimal walletBalance = cashApiClient.getWalletById(orderId).balance();
+        Order order = findOrder(orderId);
+        BigDecimal walletBalance = cashApiClient.getWalletById(order.getBuyerId()).balance();
 
         validateOrderStatus(order);
         validateOrder(order, walletBalance, command);
@@ -107,6 +107,11 @@ public class MarketFacade {
             order.requestPayment(BigDecimal.valueOf(command.amount()));
 
         return confirmationResult;
+    }
+
+    private Order findOrder(int orderId) {
+        return marketSupport.findOrderById(orderId)
+                .orElseThrow(() -> new DomainException("501", "없는 주문입니다. orderId = " + orderId));
     }
 
     private static void validateOrder(Order order, BigDecimal walletBalance, PaymentConfirmCommand command) {

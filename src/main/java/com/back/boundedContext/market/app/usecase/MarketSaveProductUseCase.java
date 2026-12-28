@@ -20,7 +20,7 @@ public class MarketSaveProductUseCase {
         MarketMember member = marketMemberRepository.findById(postDto.getAuthorId()).orElseThrow(() -> new DomainException("404-3", "맴버가 존재하지 않습니다"));
         Product saved = marketProductRepository.save(new Product(
                 member,
-                "Post",
+                postDto.getModelTypeCode(),
                 postDto.getId(),
                 postDto.getTitle(),
                 postDto.getContent(),

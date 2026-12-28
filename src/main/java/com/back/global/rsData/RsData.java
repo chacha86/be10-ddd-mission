@@ -1,9 +1,10 @@
 package com.back.global.rsData;
 
+import com.back.standard.resultType.ResultType;
 import lombok.Getter;
 
 @Getter
-public class RsData <T>{
+public class RsData <T> implements ResultType {
     private String resultCode;
     private String msg;
     private T data;

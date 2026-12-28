@@ -28,7 +28,7 @@ public class CashResponseOrderUseCase {
             buyerWallet.credit(
                     dto.getPayment(),
                     CashLog.EventType.충전__PG결제_토스페이먼츠,
-                    "Order",
+                    dto.getModelTypeCode(),
                     dto.getId()
             );
         }

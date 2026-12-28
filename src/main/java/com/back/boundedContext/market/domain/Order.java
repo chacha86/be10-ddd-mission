@@ -83,6 +83,6 @@ public class Order extends BaseIdAndTime {
     }
 
     public MarketOrderDto toDto(long payment){
-        return new MarketOrderDto(getId(), getCreateDate(), getModifyDate(), getBuyer().getId(), getSalePrice(), payment, getRequestPaymentDate(), getPaymentDate(), getModelTypeCode());
+        return new MarketOrderDto(getId(), getCreateDate(), getModifyDate(), getBuyer().getId(), getSalePrice(), payment, getRequestPaymentDate(), getPaymentDate());
     }
 }

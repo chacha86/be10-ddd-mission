@@ -17,12 +17,14 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 public class PostEventListener {
     private final PostFacade postFacade;
 
+    //회원가입
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event) {
         postFacade.syncMember(event.getMember());
     }
 
+    //점수 수정
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberModifiedEvent event) {

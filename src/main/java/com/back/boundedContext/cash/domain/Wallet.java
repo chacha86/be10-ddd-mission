@@ -16,6 +16,7 @@ import static jakarta.persistence.CascadeType.REMOVE;
 @Table(name = "CASH_WALLET")
 @NoArgsConstructor
 @Getter
+//id를 직접넣기 위해 BaseManualIdAndTime 상속
 public class Wallet extends BaseManualIdAndTime {
     @ManyToOne(fetch = FetchType.LAZY)
     private CashMember holder;
@@ -34,36 +35,33 @@ public class Wallet extends BaseManualIdAndTime {
         return balance > 0;
     }
 
-    public void credit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
-        balance += amount;
+    public void credit(long amount, CashLog.EventType eventType, String relTypeCode, int relId){
+        balance+=amount;
 
         addCashLog(amount, eventType, relTypeCode, relId);
     }
 
-    public void credit(long amount, CashLog.EventType eventType, BaseEntity rel) {
+    public void credit(long amount, CashLog.EventType eventType, BaseEntity rel){
         credit(amount, eventType, rel.getModelTypeCode(), rel.getId());
     }
 
-    public void credit(long amount, CashLog.EventType eventType) {
+    public void credit(long amount, CashLog.EventType eventType){
         credit(amount, eventType, holder);
     }
 
-    public void debit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
-        balance -= amount;
+    public void debit(long amount, CashLog.EventType eventType, String relTypeCode, int relId){
+        balance-=amount;
 
-        addCashLog(-amount, eventType, relTypeCode, relId);
+        addCashLog(amount, eventType, relTypeCode, relId);
     }
 
-    public void debit(long amount, CashLog.EventType eventType, BaseEntity rel) {
+    public void debit(long amount, CashLog.EventType eventType, BaseEntity rel){
         debit(amount, eventType, rel.getModelTypeCode(), rel.getId());
     }
 
-    public void debit(long amount, CashLog.EventType eventType) {
-        debit(amount, eventType, holder);
-    }
+    public CashLog addCashLog(long amount, CashLog.EventType eventType, String relTypeCode, int relId){
 
-    private CashLog addCashLog(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
-        CashLog cashLog = new CashLog(
+        CashLog cashLog=new CashLog(
                 eventType,
                 relTypeCode,
                 relId,
@@ -74,7 +72,7 @@ public class Wallet extends BaseManualIdAndTime {
         );
 
         cashLogs.add(cashLog);
-
         return cashLog;
     }
+
 }

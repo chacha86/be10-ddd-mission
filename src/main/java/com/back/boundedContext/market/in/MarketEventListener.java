@@ -38,22 +38,24 @@ public class MarketEventListener {
     }
 
     /**
-     * 결제 시도 성공 이벤트를 수신하여 Order 상태를 변경할 수 있는 메서드를 호출
+     * 결제 성공 이벤트에서 주문 ID를 꺼내 결제 완료 처리를 요청한다.
      * @param event 결제 성공 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(CashOrderPaymentSucceededEvent event) {
-        marketFacade.handle(event);
+        int orderId = event.getOrder().getId();
+        marketFacade.completeOrderPayment(orderId);
     }
 
     /**
-     * 결제 시도 실패 이벤트를 수신하여 Order 상태를 변경할 수 있는 메서드를 호출
+     * 결제 실패 이벤트에서 주문 ID를 꺼내 결제 요청을 취소한다.
      * @param event 결제 실패 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(CashOrderPaymentFailedEvent event) {
-        marketFacade.handle(event);
+        int orderId = event.getOrder().getId();
+        marketFacade.cancelOrderRequestPayment(orderId);
     }
 }

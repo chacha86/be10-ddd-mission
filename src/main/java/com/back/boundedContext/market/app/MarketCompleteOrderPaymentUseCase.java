@@ -2,7 +2,6 @@ package com.back.boundedContext.market.app;
 
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.out.OrderRepository;
-import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,11 +12,11 @@ public class MarketCompleteOrderPaymentUseCase {
     private final OrderRepository orderRepository;
 
     /**
-     * 결제 성공 시 Order의 결제일시를 변경해주는 로직 호출
-     * @param event 결제 성공 이벤트
+     * 주문을 조회해 결제 완료 시각을 기록한다.
+     * @param orderId 주문 ID
      */
-    public void handle(CashOrderPaymentSucceededEvent event) {
-        Order order = orderRepository.findById(event.getOrder().getId()).get();
+    public void completePayment(int orderId) {
+        Order order = orderRepository.findById(orderId).get();
 
         order.completePayment();
     }

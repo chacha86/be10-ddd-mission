@@ -5,8 +5,6 @@ import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
-import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
-import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -110,20 +108,20 @@ public class MarketFacade {
     }
 
     /**
-     * 결제 성공 시 Listener에게 이벤트를 전달받아 성공 처리 로직 호출
-     * @param event 결제 성공 이벤트
+     * 결제에 성공한 주문의 완료 처리를 위임한다.
+     * @param orderId 주문 ID
      */
     @Transactional
-    public void handle(CashOrderPaymentSucceededEvent event) {
-        marketCompleteOrderPaymentUseCase.handle(event);
+    public void completeOrderPayment(int orderId) {
+        marketCompleteOrderPaymentUseCase.completePayment(orderId);
     }
 
     /**
-     * 결제 실패 시 Listener에게 이벤트를 전달받아 실패 처리 로직 호출
-     * @param event 결제 실패 이벤트
+     * 결제에 실패한 주문의 결제 요청 취소를 위임한다.
+     * @param orderId 주문 ID
      */
     @Transactional
-    public void handle(CashOrderPaymentFailedEvent event) {
-        marketCancelOrderRequestPaymentUseCase.handle(event);
+    public void cancelOrderRequestPayment(int orderId) {
+        marketCancelOrderRequestPaymentUseCase.cancelRequestPayment(orderId);
     }
 }

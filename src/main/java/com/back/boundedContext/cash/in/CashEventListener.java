@@ -1,7 +1,6 @@
 package com.back.boundedContext.cash.in;
 
 import com.back.boundedContext.cash.app.CashFacade;
-import com.back.boundedContext.cash.domain.CashMember;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
@@ -51,12 +50,12 @@ public class CashEventListener {
     }
 
     /**
-     * Market에서 Order 결제 요청 이벤트를 수신하여 처리 로직 호출
+     * 결제 요청 이벤트에서 주문 정보와 PG 충전 금액을 꺼내 CashFacade에 전달한다.
      * @param event 결제 요청 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MarketOrderPaymentRequestedEvent event) {
-        cashFacade.handle(event);
+        cashFacade.completeOrderPayment(event.getOrder(), event.getPgPaymentAmount());
     }
 }

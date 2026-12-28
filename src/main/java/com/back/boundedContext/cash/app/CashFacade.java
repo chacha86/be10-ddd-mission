@@ -3,7 +3,7 @@ package com.back.boundedContext.cash.app;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.shared.cash.dto.CashMemberDto;
-import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
+import com.back.shared.market.dto.OrderDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -50,11 +50,12 @@ public class CashFacade {
     }
 
     /**
-     * Order의 결제 요청 시 발생하는 이벤트를 수신하여 처리 로직 호출
-     * @param event 결제 요청 이벤트
+     * 주문 결제를 지갑 결제 유스케이스에 위임한다.
+     * @param order 주문 정보
+     * @param pgPaymentAmount 외부 PG를 통한 추가 충전 금액
      */
     @Transactional
-    public void handle(MarketOrderPaymentRequestedEvent event) {
-        cashCompleteOrderPaymentUseCase.handle(event);
+    public void completeOrderPayment(OrderDto order, long pgPaymentAmount) {
+        cashCompleteOrderPaymentUseCase.completeOrderPayment(order, pgPaymentAmount);
     }
 }

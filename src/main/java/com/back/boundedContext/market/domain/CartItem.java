@@ -18,6 +18,7 @@ import static jakarta.persistence.FetchType.LAZY;
 public class CartItem extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)
     private Cart cart;
+
     @ManyToOne(fetch = LAZY)
     private Product product;
 }

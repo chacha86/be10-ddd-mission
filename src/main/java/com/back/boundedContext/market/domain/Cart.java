@@ -37,4 +37,8 @@ public class Cart extends BaseIdAndTime {
         return !cartItems.isEmpty();
     }
 
+    public void clearItems() {
+        this.getCartItems().clear();
+    }
+
 }

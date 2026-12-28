@@ -6,6 +6,7 @@ import com.back.boundedContext.market.domain.Product;
 import com.back.boundedContext.market.out.MarketCartRepository;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
+import com.back.boundedContext.market.out.OrderRepository;
 import com.back.global.exception.DomainException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,9 +18,14 @@ public class MarketSupport {
     private final MarketProductRepository marketProductRepository;
     private final MarketMemberRepository marketMemberRepository;
     private final MarketCartRepository marketCartRepository;
+    private final OrderRepository orderRepository;
 
     public long count(){
         return marketProductRepository.count();
+    }
+
+    public long countOrders(){
+        return orderRepository.count();
     }
 
     public MarketMember findMemberByUsername(String username){

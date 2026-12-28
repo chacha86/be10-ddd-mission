@@ -38,6 +38,7 @@ public class MarketDataInit {
         return args -> {
             self.makeBaseProducts();
             self.makeBaseCartItems();
+            self.makeBaseOrders();
         };
     }
 
@@ -116,5 +117,28 @@ public class MarketDataInit {
 
         cart3.addItem(product1);
         cart3.addItem(product2);
+    }
+
+    @Transactional
+    public void makeBaseOrders() {
+        if (marketFacade.ordersCount() > 0) return;
+
+        MarketMember user1Member = marketFacade.findMemberByUsername("user1");
+        MarketMember user2Member = marketFacade.findMemberByUsername("user2");
+        MarketMember user3Member = marketFacade.findMemberByUsername("user3");
+
+        Cart cart1 = marketFacade.findCartByMarketMember(user1Member);
+        Cart cart2 = marketFacade.findCartByMarketMember(user2Member);
+        Cart cart3 = marketFacade.findCartByMarketMember(user3Member);
+
+        marketFacade.createOrder(cart1);
+        marketFacade.createOrder(cart2);
+        marketFacade.createOrder(cart3);
+
+        // 주문 생성으로 cart1이 비었으므로 다시 품목을 추가한다.
+        cart1.addItem(marketFacade.findProductById(1));
+        cart1.addItem(marketFacade.findProductById(2));
+        cart1.addItem(marketFacade.findProductById(3));
+        cart1.addItem(marketFacade.findProductById(4));
     }
 }

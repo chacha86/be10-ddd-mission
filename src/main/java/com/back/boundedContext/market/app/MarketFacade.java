@@ -94,7 +94,10 @@ public class MarketFacade {
 
     @Transactional
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        // 컨트롤러에서 넘어온 order는 준영속 상태일 수 있으므로, 현재 트랜잭션에서 다시 조회한다.
+        Order managedOrder = marketSupport.findOrderById(order.getId()).orElseThrow();
+
+        managedOrder.requestPayment(pgPaymentAmount);
     }
 
     @Transactional

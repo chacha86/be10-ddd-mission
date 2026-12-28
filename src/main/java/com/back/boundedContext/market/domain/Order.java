@@ -32,6 +32,7 @@ public class Order extends BaseIdAndTime {
 
     private LocalDateTime requestPaymentDate;
     private LocalDateTime paymentDate;
+    private LocalDateTime cancelDate;
 
     @OneToMany(mappedBy = "order", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
@@ -52,6 +53,14 @@ public class Order extends BaseIdAndTime {
 
     public void completeOrder(){
         this.paymentDate = LocalDateTime.now();
+    }
+
+    public boolean isCanceled(){
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress(){
+        return this.paymentDate == null && this.requestPaymentDate != null;
     }
 
     public void requestPayment(){

@@ -8,6 +8,7 @@ import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
 import com.back.global.rsData.RsData;
 import com.back.shared.cash.dto.CashMemberDto;
+import com.back.shared.cash.dto.WalletDto;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,12 @@ public class CashFacade {
     public Optional<CashWallet> findWalletByHolder(CashMember holder) {
         return cashSupport.findWalletByHolder(holder);
     }
+
+    @Transactional(readOnly = true)
+    public WalletDto findWalletById(int holderId) {
+        return cashSupport.findWalletById(holderId);
+    }
+
 
     @Transactional
     public RsData<CashMember> syncMember(MemberDto memberDto){

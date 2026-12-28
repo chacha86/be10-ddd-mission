@@ -38,8 +38,8 @@ public class MarketEventListener {
     }
 
     /**
-     * 결제 시도 성공 이벤트를 수신하여
-     * @param event
+     * 결제 시도 성공 이벤트를 수신하여 Order 상태를 변경할 수 있는 메서드를 호출
+     * @param event 결제 성공 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
@@ -48,8 +48,8 @@ public class MarketEventListener {
     }
 
     /**
-     * 결제 시도 실패 이벤트를 수신하여
-     * @param event
+     * 결제 시도 실패 이벤트를 수신하여 Order 상태를 변경할 수 있는 메서드를 호출
+     * @param event 결제 실패 이벤트
      */
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)

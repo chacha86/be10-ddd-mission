@@ -32,11 +32,13 @@ public class Order extends BaseIdAndTime {
     // 주문 생성 당시 this.items 구매가 합계
     private long salePrice;
 
-    // 결제요청일시
+    // 결제요청일시 (결제 실패 시 null로 변경)
     private LocalDateTime requestPaymentDate;
 
     // 결제완료일시 (결제 성공 케이스만 값 존재)
     private LocalDateTime paymentDate;
+
+    private LocalDateTime cancelDate;
 
     public Order(Cart cart) {
         this.buyer = cart.getBuyer();
@@ -83,7 +85,6 @@ public class Order extends BaseIdAndTime {
         );
     }
 
-
     /**
      * 결제 성공 시 호출) 결제일자 값을 현재로 변경
      */
@@ -91,12 +92,20 @@ public class Order extends BaseIdAndTime {
         paymentDate = LocalDateTime.now();
     }
 
-
     /**
      * 결제 실패 시 호출) 결제일자 값을 null로 변경
      */
     public void cancelRequestPayment() {
         requestPaymentDate = null;
     }
+
+    public boolean isCanceled() {
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress() {
+        return requestPaymentDate != null && paymentDate == null && cancelDate == null;
+    }
+
 
 }

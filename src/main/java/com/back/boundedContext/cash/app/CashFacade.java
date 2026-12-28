@@ -44,6 +44,11 @@ public class CashFacade {
         return cashSupport.findWalletByHolder(holder);
     }
 
+    @Transactional(readOnly = true)
+    public Optional<Wallet> findWalletByHolderId(int holderId) {
+        return cashSupport.findWalletByHolderId(holderId);
+    }
+
     /**
      * Order의 결제 요청 시 발생하는 이벤트를 수신하여 처리 로직 호출
      * @param event 결제 요청 이벤트

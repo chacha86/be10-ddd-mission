@@ -185,7 +185,7 @@ public class MarketDataInit {
 
     @Transactional
     public void makeBasePaidOrders() {
-        Order order1 = marketFacade.findOrderById(3).get();
+        Order order1 = marketFacade.findOrderById(1).get();
 
         if (order1.isPaid()) return;
 

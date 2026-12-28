@@ -10,3 +10,13 @@ member-api:
 
 post-api:
   base-url: http://localhost:8080
+
+cash-api:
+  base-url: http://localhost:8080
+
+
+
+PSP:
+  toss:
+    url: https://api.tosspayments.com
+    secretKey: ${TOSS_PAYMENTS_SECRET_KEY:}

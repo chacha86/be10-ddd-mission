@@ -43,4 +43,9 @@ public class CashFacade {
     public void requestPgPayment(PaymentRequestCommand request) {
         walletCreditUseCase.requestTossPayment(request);
     }
+
+    @Transactional(readOnly = true)
+    public Optional<Wallet> findById(int walletId) {
+        return cashSupport.findById(walletId);
+    }
 }

@@ -3,6 +3,7 @@ package com.back.boundedContext.market.domain;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
@@ -31,6 +32,8 @@ public class Order extends BaseIdAndTime {
     private OrderStatus status;
 
     private Long totalPrice = 0L;
+
+    @Getter
     private Long totalSalePrice = 0L;
 
     private LocalDateTime requestPaymentDate;
@@ -78,5 +81,13 @@ public class Order extends BaseIdAndTime {
 
     public boolean isPaid() {
         return status.equals(OrderStatus.SUCCESS);
+    }
+
+    public boolean isCanceled() {
+        return status.equals(OrderStatus.FAILURE);
+    }
+
+    public boolean isExecuting() {
+        return this.status.equals(OrderStatus.EXECUTING);
     }
 }

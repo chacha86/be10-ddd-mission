@@ -25,4 +25,13 @@ public class RestClientConfig {
                 .baseUrl(baseUrl + "/api/v1/post")
                 .build();
     }
+
+    @Bean
+    public RestClient cashRestClient(
+            @Value("${cash-api.base-url}") String baseUrl
+    ) {
+        return RestClient.builder()
+                .baseUrl(baseUrl + "/api/v1/cash")
+                .build();
+    }
 }

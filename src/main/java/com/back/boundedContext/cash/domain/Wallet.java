@@ -81,4 +81,6 @@ public class Wallet extends BaseManualIdAndAutoTime {
 
         return cashLog;
     }
+
+
 }

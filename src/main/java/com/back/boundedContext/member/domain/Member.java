@@ -31,8 +31,8 @@ public class Member extends SourceMember {
                 getId(),
                 getCreateDate(),
                 getModifyDate(),
-                getUsername(),
                 getNickname(),
+                getUsername(),
                 getActivityScore()
         );
     }

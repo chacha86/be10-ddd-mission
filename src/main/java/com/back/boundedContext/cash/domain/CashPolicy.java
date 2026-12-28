@@ -1,5 +1,18 @@
 package com.back.boundedContext.cash.domain;
 
+import lombok.Getter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+@Getter
 public class CashPolicy {
-    public static final int HOLDING_MEMBER_ID = 2;
+
+    private final int holdingMemberId;
+
+    public CashPolicy(
+            @Value("${custom.global.holding-member-id}") int holdingMemberId
+    ) {
+        this.holdingMemberId = holdingMemberId;
+    }
 }

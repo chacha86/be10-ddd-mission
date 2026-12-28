@@ -1,6 +1,5 @@
 package com.back.boundedContext.market.domain.entity;
 
-import com.back.boundedContext.market.domain.MarketPolicy;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -25,14 +24,16 @@ public class OrderItem extends BaseIdAndTime {
     private String productName;
     private long price;
     private long salePrice;
-    private double payoutRate = MarketPolicy.PRODUCT_PAYOUT_RATE;
+    private double payoutRate;
 
     public OrderItem(Order order, Product product,
-                     String productName, long price, long salePrice) {
+                     String productName, long price,
+                     long salePrice, double payoutRate) {
         this.order = order;
         this.product = product;
         this.productName = productName;
         this.price = price;
         this.salePrice = salePrice;
+        this.payoutRate = payoutRate;
     }
 }

@@ -16,6 +16,7 @@ public class CashQueryService {
 
     private final CashMemberRepository cashMemberRepository;
     private final WalletRepository walletRepository;
+    private final CashPolicy cashPolicy;
 
     public Optional<CashMember> findMemberByUsername(String username) {
         return cashMemberRepository.findByUsername(username);
@@ -30,8 +31,7 @@ public class CashQueryService {
     }
 
     public Optional<Wallet> findHoldingWallet() {
-        return walletRepository.findByHolderId(
-                CashPolicy.HOLDING_MEMBER_ID
-        );
+        return findWalletByHolderId(cashPolicy.getHoldingMemberId());
     }
+
 }

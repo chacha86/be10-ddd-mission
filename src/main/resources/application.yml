@@ -1,9 +1,17 @@
 custom:
   market:
+    product:
+      payout-rate: 90
     toss:
       payments:
         secret-key: ${TOSS_PAYMENTS_SECRET_KEY}
         base-url: https://api.tosspayments.com
+  global:
+    internal-back-url: http://localhost:${server.port:8080}
+    holding-member-id: 2
+  member:
+    password:
+      change-days: 90
 server:
   port: 8080
 spring:

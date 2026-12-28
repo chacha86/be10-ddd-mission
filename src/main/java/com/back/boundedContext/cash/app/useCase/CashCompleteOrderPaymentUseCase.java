@@ -5,6 +5,7 @@ import com.back.boundedContext.cash.domain.CashLog;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
+import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -42,6 +43,12 @@ public class CashCompleteOrderPaymentUseCase {
                     CashLog.EventType.임시보관__주문결제,
                     "Order",
                     event.getOrder().getId()
+            );
+            eventPublisher.publish(
+                    new CashOrderPaymentSucceededEvent(
+                            event.getOrder(),
+                            event.getPgPaymentAmount()
+                    )
             );
         }
         else{

@@ -1,6 +1,8 @@
 package com.back.shared.market.dto;
 
 import com.back.boundedContext.market.domain.entity.Order;
+import com.back.standard.modelType.HasModelTypeCode;
+
 import java.time.LocalDateTime;
 
 public record OrderInfo(
@@ -13,7 +15,7 @@ public record OrderInfo(
         long salePrice,
         LocalDateTime requestPaymentDate,
         LocalDateTime paymentDate
-) {
+) implements HasModelTypeCode {
     public OrderInfo(Order order) {
         this(
                 order.getId(),
@@ -26,5 +28,10 @@ public record OrderInfo(
                 order.getRequestPaymentDate(),
                 order.getPaymentDate()
         );
+    }
+
+    @Override
+    public String getModelTypeCode() {
+        return "Order";
     }
 }

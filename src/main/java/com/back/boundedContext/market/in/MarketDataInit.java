@@ -107,7 +107,7 @@ public class MarketDataInit {
 
             marketFacade.createProduct(
                     seller,
-                    "Post",
+                    post.getModelTypeCode(),
                     post.id(),
                     post.title(),
                     post.content(),

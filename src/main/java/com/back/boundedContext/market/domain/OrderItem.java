@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.shared.market.dto.OrderItemDto;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -28,7 +29,6 @@ public class OrderItem extends BaseIdAndTime {
     private long salePrice;
 
     private double payoutRate = MarketPolicy.PRODUCT_PAYOUT_RATE;
-//    private double payoutRate = MarketPolicy.PRODUCT_PAYOUT_RATE;
 
     public OrderItem(Order order, Product product, String productName, long price, long salePrice) {
         this.order = order;
@@ -38,5 +38,21 @@ public class OrderItem extends BaseIdAndTime {
         this.salePrice = salePrice;
     }
 
-
+    public OrderItemDto toDto() {
+        return new OrderItemDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                order.getId(),
+                order.getBuyer().getId(),
+                order.getBuyer().getNickname(),
+                product.getSeller().getId(),
+                product.getSeller().getNickname(),
+                product.getId(),
+                productName,
+                price,
+                salePrice,
+                payoutRate
+        );
+    }
 }

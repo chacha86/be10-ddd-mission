@@ -2,6 +2,7 @@ package com.back;
 
 import com.back.boundedContext.market.app.MarketFacade;
 import com.back.shared.cash.out.CashApiClient;
+import com.back.shared.market.out.MarketApiClient;
 import com.back.shared.market.out.TossPaymentsService;
 import com.back.shared.member.out.MemberApiClient;
 import com.back.shared.post.out.PostApiClient;
@@ -75,16 +76,17 @@ class OrderPaymentTests {
 
     @TestConfiguration
     static class TestApiConfig {
-        // 초기 데이터를 만들기 전에 8080으로 고정된 내부 API 호출을 테스트 서버로 연결한다.
+        // 초기 데이터를 만들기 전에 내부 API 호출을 테스트 서버의 실제 포트로 연결한다.
         @Bean
         @Order(0)
         ApplicationRunner useTestServer(Environment env, MemberApiClient member,
-                                        PostApiClient post, CashApiClient cash) {
+                                        PostApiClient post, CashApiClient cash, MarketApiClient market) {
             return args -> {
                 String baseUrl = "http://127.0.0.1:" + env.getRequiredProperty("local.server.port") + "/api/v1";
                 ReflectionTestUtils.setField(member, "restClient", RestClient.create(baseUrl + "/member/members"));
                 ReflectionTestUtils.setField(post, "restClient", RestClient.create(baseUrl + "/post"));
                 ReflectionTestUtils.setField(cash, "restClient", RestClient.create(baseUrl + "/cash"));
+                ReflectionTestUtils.setField(market, "restClient", RestClient.create(baseUrl + "/market"));
             };
         }
     }

@@ -38,6 +38,19 @@ public class OrderItem extends BaseIdAndTime {
     }
 
     public OrderItemDto toDto(){
-        return new OrderItemDto(getId(), getCreateDate(), getModifyDate(), getOrder().getId(), getProduct().getId(), getProductName(), getSalePrice(), getPayoutRate());
+        return new OrderItemDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getOrder().getId(),
+                getProduct().getId(),
+                getOrder().getBuyer().getId(),
+                getProduct().getSeller().getId(),
+                getProductName(),
+                getSalePrice(),
+                (long) (getSalePrice() - (getSalePrice()/ 100) * getPayoutRate()),
+                (long) ((long)(getSalePrice() / 100) * getPayoutRate()),
+                getPayoutRate()
+        );
     }
 }

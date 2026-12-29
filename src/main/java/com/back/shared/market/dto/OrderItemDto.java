@@ -16,7 +16,11 @@ public class OrderItemDto {
 
     private final int orderId;
     private final int productId;
+    private final int buyerId;
+    private final int sellerId;
     private final String productName;
     private final long salePrice;
+    private final long payoutFee;
+    private final long salePriceWithoutFee;
     private final double payoutRate;
 }

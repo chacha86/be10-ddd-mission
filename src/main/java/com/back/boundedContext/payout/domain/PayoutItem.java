@@ -25,7 +25,16 @@ public class PayoutItem extends BaseIdAndTime {
 	private PayoutMember payee;
 	private long amount;
 
-	public PayoutItem(Payout payout, PayoutEventType eventType, String relTypeCode, int relId, LocalDateTime payDate, PayoutMember payer, PayoutMember payee, long amount) {
+	public PayoutItem(
+		Payout payout,
+		PayoutEventType eventType,
+		String relTypeCode,
+		int relId,
+		LocalDateTime payDate,
+		PayoutMember payer,
+		PayoutMember payee,
+		long amount
+	) {
 		this.payout = payout;
 		this.eventType = eventType;
 		this.relTypeCode = relTypeCode;

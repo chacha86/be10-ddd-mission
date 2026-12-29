@@ -22,7 +22,7 @@ public class CashDataInit {
     }
 
     @Bean
-    @Order(3)
+    @Order(2)
     public ApplicationRunner cashDataInitDataRunner() {
         return args -> {
             self.makeBaseCredits();

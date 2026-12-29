@@ -94,7 +94,8 @@ public class MarketFacade {
 
     @Transactional
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        Order managedOrder = marketSupport.findOrderById(order.getId()).get();
+        managedOrder.requestPayment(pgPaymentAmount);
     }
 
     @Transactional

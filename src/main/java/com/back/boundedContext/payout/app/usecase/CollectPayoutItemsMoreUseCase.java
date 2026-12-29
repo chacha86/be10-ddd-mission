@@ -23,7 +23,7 @@ public class CollectPayoutItemsMoreUseCase {
     private final PayoutRepository payoutRepository;
     private final PayoutItemRepository payoutItemRepository;
 
-    public void collect(int limit){
+    public int collect(int limit){
         List<PayoutCandidateItem> candidates = payoutCandidateItemRepository
                 .findByIsMovedFalseAndPayoutAvailableDateLessThanEqualOrderByPayoutAvailableDateAsc(LocalDateTime.now(), Limit.of(limit));
 
@@ -43,5 +43,6 @@ public class CollectPayoutItemsMoreUseCase {
             payout.addItem(payoutItem);
 
         }
+        return (int) candidates.stream().count();
     }
 }

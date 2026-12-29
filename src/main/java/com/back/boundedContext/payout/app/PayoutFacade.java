@@ -3,13 +3,17 @@ package com.back.boundedContext.payout.app;
 import com.back.boundedContext.payout.app.usecase.CollectPayoutItemsMoreUseCase;
 import com.back.boundedContext.payout.app.usecase.PayoutAddUseCase;
 import com.back.boundedContext.payout.app.usecase.PayoutCreateUseCase;
+import com.back.boundedContext.payout.app.usecase.PayoutSupport;
 import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
+import com.back.boundedContext.payout.domain.PayoutCandidateItem;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.payout.dto.PayoutMemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -19,6 +23,7 @@ public class PayoutFacade {
     private final PayoutCreateUseCase payoutCreateUseCase;
     private final PayoutAddUseCase payoutAddUseCase;
     private final CollectPayoutItemsMoreUseCase collectPayoutItemsMoreUseCase;
+    private final PayoutSupport payoutSupport;
 
     @Transactional
     public PayoutMemberDto syncMember(MemberDto dto){
@@ -36,8 +41,13 @@ public class PayoutFacade {
     }
 
     @Transactional
-    public void collectPayoutItemsMore(int limit){
-        collectPayoutItemsMoreUseCase.collect(limit);
+    public int collectPayoutItemsMore(int limit){
+        return collectPayoutItemsMoreUseCase.collect(limit);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PayoutCandidateItem> findPayoutCandidateItems(){
+        return payoutSupport.findPayoutCandidateItems();
     }
 
 }

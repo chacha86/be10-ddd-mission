@@ -23,6 +23,7 @@ public class Order extends BaseIdAndTime {
 
     @ManyToOne(fetch = LAZY)
     private MarketMember buyer;
+    private LocalDateTime cancelDate;
     private LocalDateTime requestPaymentDate;
     private LocalDateTime paymentDate;
     private long price;
@@ -70,6 +71,14 @@ public class Order extends BaseIdAndTime {
     public void requestPayment(long pgPaymentAmount) {
         this.requestPaymentDate = LocalDateTime.now();
         publish(new MarketOrderPaymentRequestedEvent(new OrderDto(this), pgPaymentAmount));
+    }
+
+    public boolean isCanceled() {
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress() {
+        return requestPaymentDate != null && paymentDate == null && cancelDate == null;
     }
 
 

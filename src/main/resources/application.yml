@@ -17,6 +17,10 @@ custom:
 server:
   port: 8080
 spring:
+  spring:
+    batch:
+      job:
+        enabled: false
   application:
     name: back
   profiles:

@@ -38,6 +38,10 @@ dependencies {
 
     //validation 의존성 추가
     implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    //batch 추가
+    implementation("org.springframework.boot:spring-boot-starter-batch")
+    testImplementation("org.springframework.batch:spring-batch-test")
 }
 
 tasks.withType<Test> {

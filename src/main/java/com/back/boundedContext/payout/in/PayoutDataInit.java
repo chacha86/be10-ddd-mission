@@ -4,11 +4,11 @@ import com.back.boundedContext.payout.app.facade.PayoutFacade;
 import com.back.boundedContext.payout.domain.PayoutPolicy;
 import com.back.standard.ut.Util;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.ApplicationRunner;
-import org.springframework.context.annotation.Bean;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.core.annotation.Order;
+import org.springframework.context.event.EventListener;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -27,13 +27,11 @@ public class PayoutDataInit {
         this.payoutFacade = payoutFacade;
     }
 
-    @Bean
+    @EventListener(ApplicationReadyEvent.class)
     @Order(4)
-    public ApplicationRunner payoutDataInitApplicationRunner() {
-        return args -> {
-            self.forceMakePayoutReadyCandidatesItems();
-            self.collectPayoutItemsMore();
-        };
+    public void payoutDataInitApplicationRunner() {
+        self.forceMakePayoutReadyCandidatesItems();
+        self.collectPayoutItemsMore();
     }
 
     @Transactional

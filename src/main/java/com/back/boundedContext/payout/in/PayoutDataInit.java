@@ -30,18 +30,18 @@ public class PayoutDataInit {
     private final PayoutDataInit self;
     private final PayoutFacade payoutFacade;
     private final JobOperator jobOperator;
-    private final Job payoutCollectItemsJob;
+    private final Job payoutCollectItemsAndCompletePayoutsJob;
 
     public PayoutDataInit(
             @Lazy PayoutDataInit self,
             PayoutFacade payoutFacade,
             JobOperator jobOperator,
-            Job payoutCollectItemsJob
+            Job payoutCollectItemsAndCompletePayoutsJob
     ) {
         this.self = self;
         this.payoutFacade = payoutFacade;
         this.jobOperator = jobOperator;
-        this.payoutCollectItemsJob = payoutCollectItemsJob;
+        this.payoutCollectItemsAndCompletePayoutsJob = payoutCollectItemsAndCompletePayoutsJob;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -49,8 +49,8 @@ public class PayoutDataInit {
     public void payoutDataInitApplicationRunner() {
         self.forceMakePayoutReadyCandidatesItems();
         self.collectPayoutItemsMore();
-        self.runCollectPayoutItemsBatchJob();
         self.completePayoutsMore();
+        self.runCollectItemsAndCompletePayoutsBatchJob();
     }
 
     @Transactional
@@ -66,10 +66,15 @@ public class PayoutDataInit {
 
     @Transactional
     public void collectPayoutItemsMore() {
-        payoutFacade.collectPayoutItemsMore(4);
+        payoutFacade.collectPayoutItemsMore(2);
     }
 
-    public void runCollectPayoutItemsBatchJob() {
+    @Transactional
+    public void completePayoutsMore () {
+        payoutFacade.completePayoutsMore(1);
+    }
+
+    public void runCollectItemsAndCompletePayoutsBatchJob () {
         JobParameters jobParameters = new JobParametersBuilder()
                 .addString(
                         "runDate",
@@ -77,23 +82,18 @@ public class PayoutDataInit {
                 )
                 .toJobParameters();
 
-        try {
-            JobExecution execution = jobOperator.start(payoutCollectItemsJob, jobParameters);
-        } catch (JobInstanceAlreadyCompleteException e) {
-            log.error("Job instance already complete", e);
-        } catch (JobExecutionAlreadyRunningException e) {
-            log.error("Job execution already running", e);
-        } catch (InvalidJobParametersException e) {
-            log.error("Invalid job parameters", e);
-        } catch (JobRestartException e) {
-            log.error("job restart exception", e);
+            try {
+                JobExecution execution = jobOperator.start(payoutCollectItemsAndCompletePayoutsJob, jobParameters);
+            } catch (JobInstanceAlreadyCompleteException e) {
+                log.error("Job instance already complete", e);
+            } catch (JobExecutionAlreadyRunningException e) {
+                log.error("Job execution already running", e);
+            } catch (InvalidJobParametersException e) {
+                log.error("Invalid job parameters", e);
+            } catch (JobRestartException e) {
+                log.error("job restart exception", e);
+            }
         }
-    }
 
-    @Transactional
-    public void completePayoutsMore() {
-        payoutFacade.completePayoutsMore(4);
-        payoutFacade.completePayoutsMore(2);
-        payoutFacade.completePayoutsMore(2);
-    }
+
 }

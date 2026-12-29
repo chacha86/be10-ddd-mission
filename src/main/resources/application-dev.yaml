@@ -17,6 +17,9 @@ post-api:
 cash-api:
   base-url: http://localhost:8080
 
+market-api:
+  base-url: http://localhost:8080
+
 
 
 PSP:

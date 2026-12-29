@@ -1,7 +1,7 @@
 package com.back.shared.post.dto;
 
-import com.back.shared.HasModelTypeCode;
-import com.back.standard.ModelTypeCodes;
+import com.back.standard.HasModelTypeCode;
+import com.back.shared.ModelTypeCodes;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;

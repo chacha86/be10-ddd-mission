@@ -5,7 +5,7 @@ import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.EventType;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.domain.Entry;
-import com.back.standard.ModelTypeCodes;
+import com.back.shared.ModelTypeCodes;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

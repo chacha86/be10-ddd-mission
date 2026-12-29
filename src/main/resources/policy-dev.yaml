@@ -4,20 +4,28 @@ member:
     password-change-days: 90
     post-creation-reward: 3
     post-comment-creation-reward: 1
-
 ####### member ######
+
+
 
 ####### cash ######
 cash:
   policy:
     holder-id: 2
-
 ####### cash ######
+
+
 
 ####### market ######
 market:
   policy:
     product-payout-rate: 90
-
 ####### market ######
 
+
+
+####### payout ######
+payout:
+  policy:
+    payout-ready-waiting-days: 14
+####### payout ######

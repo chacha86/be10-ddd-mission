@@ -1,7 +1,7 @@
 package com.back.global.jpa.entity;
 
 import com.back.global.config.GlobalConfig;
-import com.back.shared.HasModelTypeCode;
+import com.back.standard.HasModelTypeCode;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 

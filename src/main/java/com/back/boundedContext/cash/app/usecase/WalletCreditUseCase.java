@@ -9,7 +9,7 @@ import com.back.boundedContext.cash.domain.Wallet;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
 import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
-import com.back.standard.ModelTypeCodes;
+import com.back.shared.ModelTypeCodes;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

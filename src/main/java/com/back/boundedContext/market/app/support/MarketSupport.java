@@ -1,9 +1,6 @@
 package com.back.boundedContext.market.app.support;
 
-import com.back.boundedContext.market.domain.Cart;
-import com.back.boundedContext.market.domain.MarketMember;
-import com.back.boundedContext.market.domain.Order;
-import com.back.boundedContext.market.domain.Product;
+import com.back.boundedContext.market.domain.*;
 import com.back.boundedContext.market.out.repository.CartRepository;
 import com.back.boundedContext.market.out.repository.MarketMemberRepository;
 import com.back.boundedContext.market.out.repository.OrderRepository;
@@ -12,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -46,5 +44,9 @@ public class MarketSupport {
 
     public Optional<Order> findOrderById(int orderId) {
         return orderRepository.findById(orderId);
+    }
+
+    public Optional<Order> findOrderItemsByOrderId(int orderId) {
+        return orderRepository.findOrderAndOrderItemsById(orderId);
     }
 }

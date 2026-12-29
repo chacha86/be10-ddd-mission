@@ -16,6 +16,7 @@ import static lombok.AccessLevel.PROTECTED;
 @Table(name = "MARKET_PRODUCT")
 public class Product extends BaseIdAndTime {
 
+    @Getter
     @ManyToOne(fetch = LAZY)
     private MarketMember seller;
 

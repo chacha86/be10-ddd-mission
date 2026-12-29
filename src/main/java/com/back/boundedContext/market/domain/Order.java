@@ -23,9 +23,11 @@ import static lombok.AccessLevel.PROTECTED;
 @NoArgsConstructor(access = PROTECTED)
 public class Order extends BaseIdAndTime {
 
+    @Getter
     @ManyToOne(fetch = LAZY)
     private MarketMember buyer;
 
+    @Getter
     @OneToMany(mappedBy = "order", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
@@ -70,7 +72,7 @@ public class Order extends BaseIdAndTime {
     public void completePayment() {
         this.paymentDate = LocalDateTime.now();
         this.status = OrderStatus.SUCCESS;
-        publishEvent(new MarketOrderPaymentCompletedEvent(this.getId()));
+        publishEvent(new MarketOrderPaymentCompletedEvent(this.getId(), this.paymentDate));
     }
 
     public void failurePayment() {

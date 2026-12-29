@@ -40,6 +40,6 @@ public class PayoutEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void consumeOrderPaymentCompletedEvent(MarketOrderPaymentCompletedEvent event) {
-        payoutFacade.addPayoutCandidateItems(event.orderId());
+        payoutFacade.addPayoutCandidateItems(event.orderId(), event.paymentDate());
     }
 }

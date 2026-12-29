@@ -1,5 +1,6 @@
 package com.back.boundedContext.market.domain.entity;
 
+import com.back.boundedContext.market.domain.MarketPolicy;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -35,5 +36,17 @@ public class OrderItem extends BaseIdAndTime {
         this.price = price;
         this.salePrice = salePrice;
         this.payoutRate = payoutRate;
+    }
+
+    public long getPayoutFee() {
+        return MarketPolicy.calculatePayoutFee(
+                getSalePrice(), getPayoutRate()
+        );
+    }
+
+    public long getSalePriceWithoutFee() {
+        return MarketPolicy.calculateSalePriceWithoutFee(
+                getSalePrice(), getPayoutRate()
+        );
     }
 }

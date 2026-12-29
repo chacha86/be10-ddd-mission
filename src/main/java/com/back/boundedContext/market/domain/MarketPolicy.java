@@ -15,4 +15,19 @@ public class MarketPolicy {
     ) {
         this.productPayoutRate = productPayoutRate;
     }
+
+    public static long calculateSalePriceWithoutFee(
+            long salePrice,
+            double payoutRate
+    ) {
+        return Math.round(salePrice * payoutRate / 100);
+    }
+
+    public static long calculatePayoutFee(
+            long salePrice,
+            double payoutRate
+    ) {
+        return salePrice
+                - calculateSalePriceWithoutFee(salePrice, payoutRate);
+    }
 }

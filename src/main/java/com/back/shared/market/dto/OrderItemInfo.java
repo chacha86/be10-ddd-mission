@@ -15,6 +15,8 @@ public record OrderItemInfo(
         String productName,
         long price,
         long salePrice,
-        double payoutRate
+        double payoutRate,
+        long payoutFee,
+        long salePriceWithoutFee
 ) {
 }

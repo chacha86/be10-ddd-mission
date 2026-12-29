@@ -22,7 +22,9 @@ public final class OrderItemMapper {
                 item.getProductName(),
                 item.getPrice(),
                 item.getSalePrice(),
-                item.getPayoutRate()
+                item.getPayoutRate(),
+                item.getPayoutFee(),
+                item.getSalePriceWithoutFee()
         );
     }
 }

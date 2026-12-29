@@ -1,4 +1,6 @@
 custom:
+  payout:
+    readyWaitingDays: 14
   market:
     product:
       payout-rate: 90

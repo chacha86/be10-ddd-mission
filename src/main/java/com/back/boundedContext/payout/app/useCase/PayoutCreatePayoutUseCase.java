@@ -1,13 +1,24 @@
 package com.back.boundedContext.payout.app.useCase;
 
-import lombok.extern.slf4j.Slf4j;
+import com.back.boundedContext.payout.domain.entity.Payout;
+import com.back.boundedContext.payout.domain.entity.PayoutMember;
+import com.back.boundedContext.payout.out.PayoutMemberRepository;
+import com.back.boundedContext.payout.out.PayoutRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@Slf4j
 @Service
+@RequiredArgsConstructor
 public class PayoutCreatePayoutUseCase {
 
-    public void createPayout(int payeeId) {
-        log.debug("createPayout.payee: {}", payeeId);
+    private final PayoutRepository payoutRepository;
+    private final PayoutMemberRepository payoutMemberRepository;
+
+    public Payout createPayout(int payeeId) {
+
+        PayoutMember payoutMember =
+                payoutMemberRepository.getReferenceById(payeeId);
+
+        return payoutRepository.save(new Payout(payoutMember));
     }
 }

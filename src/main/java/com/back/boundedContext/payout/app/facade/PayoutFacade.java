@@ -3,6 +3,7 @@ package com.back.boundedContext.payout.app.facade;
 import com.back.boundedContext.payout.app.useCase.PayoutAddPayoutCandidateItemsUseCase;
 import com.back.boundedContext.payout.app.useCase.PayoutCreatePayoutUseCase;
 import com.back.boundedContext.payout.app.useCase.PayoutSyncMemberUseCase;
+import com.back.boundedContext.payout.domain.entity.Payout;
 import com.back.shared.market.dto.OrderInfo;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
@@ -24,8 +25,8 @@ public class PayoutFacade {
     }
 
     @Transactional
-    public void createPayout(int payeeId) {
-        payoutCreatePayoutUseCase.createPayout(payeeId);
+    public Payout createPayout(int payeeId) {
+        return payoutCreatePayoutUseCase.createPayout(payeeId);
     }
 
     @Transactional

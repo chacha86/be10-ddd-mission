@@ -2,6 +2,7 @@ package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.market.dto.OrderDto;
+import com.back.shared.market.event.MarketOrderPaymentCompletedEvent;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -100,10 +101,11 @@ public class Order extends BaseIdAndTime {
     }
 
     /**
-     * 결제 성공 시 호출) 결제일자 값을 현재로 변경
+     * 결제 완료 시각을 기록하고 결제 완료 이벤트를 발행한다.
      */
     public void completePayment() {
         paymentDate = LocalDateTime.now();
+        publishEvent(new MarketOrderPaymentCompletedEvent(toDto()));
     }
 
     /**

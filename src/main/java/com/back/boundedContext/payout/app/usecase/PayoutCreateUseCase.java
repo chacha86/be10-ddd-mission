@@ -20,6 +20,6 @@ public class PayoutCreateUseCase {
     public void create(PayoutMemberDto dto){
         PayoutMember member = payoutMemberRepository.findById(dto.getId()).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
 
-        payoutRepository.save(new Payout(member, 0));
+        payoutRepository.save(new Payout(member));
     }
 }

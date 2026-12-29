@@ -18,15 +18,16 @@ public class Payout extends BaseIdAndTime {
     private List<PayoutItem> items;
 
     @ManyToOne
-    private PayoutMember member;
+    private PayoutMember receiver;
 
     private LocalDateTime executionTime;
     private long totalPrice;
 
-    public Payout(PayoutMember member, long totalPrice){
-        this.member = member;
+    public Payout(PayoutMember receiver){
+        this.receiver = receiver;
         this.totalPrice = totalPrice;
         this.items = new ArrayList<>();
+        this.totalPrice = 0L;
     }
 
     public void addItem(PayoutItem item){

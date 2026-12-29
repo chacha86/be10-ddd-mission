@@ -10,12 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Getter
 public class PayoutItem extends BaseIdAndTime {
-
-    public enum EventType{
-        수수료,
-        판매_대금
-    }
-
     @ManyToOne(fetch = FetchType.LAZY)
     private Payout payout;
 
@@ -23,7 +17,7 @@ public class PayoutItem extends BaseIdAndTime {
     private PayoutMember sender;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private PayoutMember reciver;
+    private PayoutMember receiver;
 
     private int orderId;
     private String orderItemName;
@@ -31,4 +25,14 @@ public class PayoutItem extends BaseIdAndTime {
     @Enumerated(EnumType.STRING)
     private EventType eventType;
     private long price;
+
+    public PayoutItem(Payout payout, PayoutMember sender, PayoutMember receiver, int orderId, String orderItemName, EventType eventType, long price) {
+        this.payout = payout;
+        this.sender = sender;
+        this.receiver = receiver;
+        this.orderId = orderId;
+        this.orderItemName = orderItemName;
+        this.eventType = eventType;
+        this.price = price;
+    }
 }

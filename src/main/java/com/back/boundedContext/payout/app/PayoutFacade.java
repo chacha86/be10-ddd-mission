@@ -1,5 +1,6 @@
 package com.back.boundedContext.payout.app;
 
+import com.back.boundedContext.payout.app.usecase.CollectPayoutItemsMoreUseCase;
 import com.back.boundedContext.payout.app.usecase.PayoutAddUseCase;
 import com.back.boundedContext.payout.app.usecase.PayoutCreateUseCase;
 import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
@@ -17,6 +18,7 @@ public class PayoutFacade {
     private final PayoutSyncMemberUseCase payoutSyncMemberUseCase;
     private final PayoutCreateUseCase payoutCreateUseCase;
     private final PayoutAddUseCase payoutAddUseCase;
+    private final CollectPayoutItemsMoreUseCase collectPayoutItemsMoreUseCase;
 
     @Transactional
     public PayoutMemberDto syncMember(MemberDto dto){
@@ -31,6 +33,11 @@ public class PayoutFacade {
     @Transactional
     public void addPayment(MarketOrderDto dto){
         payoutAddUseCase.add(dto);
+    }
+
+    @Transactional
+    public void collectPayoutItemsMore(int limit){
+        collectPayoutItemsMoreUseCase.collect(limit);
     }
 
 }

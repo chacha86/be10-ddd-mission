@@ -14,36 +14,33 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 public class PayoutCandidateItem extends BaseIdAndTime {
-    public PayoutCandidateItem(PayoutMember seller, PayoutMember buyer, int orderId, String productName, EventType eventType, long salePrice) {
-        this.sender = buyer;
-        this.reciver = seller;
+    public PayoutCandidateItem(PayoutMember sender, PayoutMember receiver, int orderId, String orderItemName, EventType eventType, long price) {
+        this.sender = sender;
+        this.receiver = receiver;
         this.orderId = orderId;
-        this.orderItemName = productName;
+        this.orderItemName = orderItemName;
         this.eventType = eventType;
-        this.price = salePrice;
-        this.waitingTime = LocalDateTime.now().plusDays(14);
-    }
-
-    public enum EventType{
-        수수료,
-        판매_대금
+        this.price = price;
+        this.payoutAvailableDate = LocalDateTime.now().plusDays(PayoutPolicy.PAYOUT_READY_WAITING_DAYS);
     }
 
     @ManyToOne(fetch = FetchType.LAZY)
     private PayoutMember sender;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private PayoutMember reciver;
+    private PayoutMember receiver;
 
     private int orderId;
     private String orderItemName;
 
     @Enumerated(EnumType.STRING)
-    private PayoutCandidateItem.EventType eventType;
+    private EventType eventType;
     private long price;
 
-    private LocalDateTime waitingTime;
+    private LocalDateTime payoutAvailableDate;
     private boolean isMoved = false;
 
-
+    public void moved(){
+        isMoved = true;
+    }
 }

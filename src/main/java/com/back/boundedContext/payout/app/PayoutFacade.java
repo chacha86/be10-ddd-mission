@@ -1,5 +1,6 @@
 package com.back.boundedContext.payout.app;
 
+import com.back.boundedContext.payout.domain.Payout;
 import com.back.shared.market.dto.OrderDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.payout.dto.PayoutMemberDto;
@@ -21,8 +22,8 @@ public class PayoutFacade {
 
     //회원 당 하나의 정산서 만들기
     @Transactional
-    public void createPayout(PayoutMemberDto member) {
-        payoutCreatePayoutUseCase.createPayout(member);
+    public Payout createPayout(PayoutMemberDto payee) {
+        return payoutCreatePayoutUseCase.createPayout(payee);
     }
 
     @Transactional

@@ -1,11 +1,8 @@
 package com.back.shared.member.event;
 
 import com.back.shared.member.dto.MemberInfo;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import com.back.standard.event.HasEventName;
 
-@Getter
-@RequiredArgsConstructor
-public class MemberJoinedEvent {
-    private final MemberInfo memberInfo;
+public record MemberJoinedEvent(MemberInfo member)
+        implements HasEventName {
 }

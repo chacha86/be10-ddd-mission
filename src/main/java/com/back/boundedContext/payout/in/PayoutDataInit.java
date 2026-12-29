@@ -85,10 +85,8 @@ public class PayoutDataInit {
     public void runCollectPayoutItemsBatchJob() {
 
         JobParameters jobParameters = new JobParametersBuilder()
-                .addString(
-                        "runDate",
-                        LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
-                )
+                .addString("runDate", LocalDate.now().toString())
+                .addLong("timestamp", System.currentTimeMillis())
                 .toJobParameters();
 
         try {

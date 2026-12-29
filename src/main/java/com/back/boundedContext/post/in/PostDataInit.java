@@ -44,22 +44,22 @@ public class PostDataInit {
         PostMember user3Member = postFacade.findMemberByUsername("user3").get();
 
         RsData<Post> post1RsData = postFacade.write(user1Member, "제목1", "내용1");
-        log.debug(post1RsData.getMsg());
+        log.debug(post1RsData.getMessage());
 
         RsData<Post> post2RsData = postFacade.write(user1Member, "제목2", "내용2");
-        log.debug(post2RsData.getMsg());
+        log.debug(post2RsData.getMessage());
 
         RsData<Post> post3RsData = postFacade.write(user1Member, "제목3", "내용3");
-        log.debug(post3RsData.getMsg());
+        log.debug(post3RsData.getMessage());
 
         RsData<Post> post4RsData = postFacade.write(user2Member, "제목4", "내용4");
-        log.debug(post4RsData.getMsg());
+        log.debug(post4RsData.getMessage());
 
         RsData<Post> post5RsData = postFacade.write(user2Member, "제목5", "내용5");
-        log.debug(post5RsData.getMsg());
+        log.debug(post5RsData.getMessage());
 
         RsData<Post> post6RsData = postFacade.write(user3Member, "제목6", "내용6");
-        log.debug(post6RsData.getMsg());
+        log.debug(post6RsData.getMessage());
     }
 
     @Transactional

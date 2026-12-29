@@ -14,4 +14,12 @@ public class MarketPolicy {
     public void setProductPayoutRete(double rate){
         PRODUCT_PAYOUT_RATE = rate;
     }
+
+    public static long calculatePayoutFee(long salePrice, double payoutRate) {
+        return salePrice - calculateSalePriceWithoutFee(salePrice, payoutRate);
+    }
+
+    public static long calculateSalePriceWithoutFee(long salePrice, double payoutRate) {
+        return Math.round(salePrice * payoutRate / 100);
+    }
 }

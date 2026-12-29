@@ -35,6 +35,14 @@ public class OrderItem extends BaseIdAndTime {
         this.salePrice = salePrice;
     }
 
+    public long getPayoutFee(){
+        return MarketPolicy.calculatePayoutFee(getSalePrice(), getPayoutRate());
+    }
+
+    public long getSalePriceWithoutFee(){
+        return MarketPolicy.calculateSalePriceWithoutFee(getSalePrice(), getPayoutRate());
+    }
+
     public OrderItemDto toDto(){
         return new OrderItemDto(
                 getId(),
@@ -49,7 +57,9 @@ public class OrderItem extends BaseIdAndTime {
                 productName,
                 price,
                 salePrice,
-                payoutRate
+                payoutRate,
+                getPayoutFee(),
+                getSalePriceWithoutFee()
         );
     }
 }

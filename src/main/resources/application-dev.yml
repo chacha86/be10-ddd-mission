@@ -2,7 +2,7 @@ spring:
   kafka:
     bootstrap-servers: localhost:19092
     consumer:
-      auto-offset-reset: latest
+      auto-offset-reset: earliest
   datasource:
     url: jdbc:h2:./db_dev;MODE=MySQL
     username: sa

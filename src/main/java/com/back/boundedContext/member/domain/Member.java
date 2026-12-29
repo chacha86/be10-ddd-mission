@@ -20,12 +20,23 @@ public class Member extends SourceMember {
        super(username, password, nickname); //부모 객체에 넣기
     }
 
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
+
     public int increaseActivityScore(int amount){
         if (amount == 0) return getActivityScore();
         setActivityScore(getActivityScore() + amount);
         publishEvent(
                 new MemberModifiedEvent(
-                        new MemberDto(this)
+                        toDto()
                 )
         );
         return getActivityScore();

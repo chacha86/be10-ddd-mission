@@ -41,7 +41,7 @@ public class CashEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MarketOrderPaymentRequestedEvent event) {
-        cashFacade.handle(event);
+        cashFacade.completeOrderPayment(event.getOrder(), event.getPgPaymentAmount());
         // order 지불 발생 이벤트 -> cashFacade의 CashCompleteOrderPayUseCase로
     }
 

@@ -3,7 +3,6 @@ package com.back.boundedContext.cash.app.useCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.out.CashMemberRepository;
 import com.back.global.eventPublisher.EventPublisher;
-import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class CashSynncUseCase {
+public class CashSyncUseCase {
 
     private final CashMemberRepository cashMemberRepository;
     private final EventPublisher eventPublisher;
@@ -38,7 +37,7 @@ public class CashSynncUseCase {
         if (isNew) {
             eventPublisher.publish(
                     new CashMemberCreatedEvent(
-                            new CashMemberDto(_member)
+                            _member.toDto()
                     )
             );
         }

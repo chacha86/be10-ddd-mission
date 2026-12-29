@@ -1,6 +1,6 @@
 package com.back.boundedContext.market.app;
 
-import com.back.boundedContext.cash.app.usecase.CashPayoutPaymentUseCase;
+
 import com.back.boundedContext.market.app.usecase.*;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
@@ -29,7 +29,7 @@ public class MarketFacade {
     private final MarketOrderRequestPaymentUseCase marketOrderRequestPaymentUseCase;
     private final MarketOrderFailedUseCase marketOrderFailedUseCase;
     private final MarketOrderSuccessUseCase marketOrderSuccessUseCase;
-    private final CashPayoutPaymentUseCase cashPayoutPaymentUseCase;
+
 
     @Transactional
     public RsData<MarketMember> syncMember(MemberDto memberDto){

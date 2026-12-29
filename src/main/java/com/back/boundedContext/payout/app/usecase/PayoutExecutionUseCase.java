@@ -5,6 +5,7 @@ import com.back.boundedContext.payout.out.PayoutRepository;
 import com.back.global.eventPublisher.EventPublisher;
 import com.back.shared.payout.event.PayoutPaymentEvent;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,11 +17,10 @@ public class PayoutExecutionUseCase {
     private final PayoutRepository payoutRepository;
     private final EventPublisher eventPublisher;
 
-    public void execution(){
-        List<Payout> list = payoutRepository.findByExecutionTimeLessThanEqual(LocalDateTime.now());
+    public int execution(int limit){
+        List<Payout> list = payoutRepository.findByIsExecuteFalseAndExecutionTimeLessThanEqualAndTotalPriceGreaterThanOrderByCreateDateAsc(LocalDateTime.now(),0, Limit.of(limit));
+
         for(Payout payout : list){
-            if(payout.getTotalPrice() == 0) continue;
-            if(payout.isExecute()) continue;
 
             eventPublisher.publish(new PayoutPaymentEvent(payout.toDto()));
             payout.execute();
@@ -28,5 +28,7 @@ public class PayoutExecutionUseCase {
             payoutRepository.save(newPayout);
 
         }
+
+        return list.size();
     }
 }

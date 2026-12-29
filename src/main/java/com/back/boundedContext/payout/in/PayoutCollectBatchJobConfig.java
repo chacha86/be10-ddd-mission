@@ -13,22 +13,24 @@ import org.springframework.context.annotation.Configuration;
 
 @Slf4j
 @Configuration
-public class PayoutCollectItemsBatchJobConfig {
+public class PayoutCollectBatchJobConfig {
     private static final int CHUNK_SIZE = 10;
 
     private final PayoutFacade payoutFacade;
 
-    public PayoutCollectItemsBatchJobConfig(PayoutFacade payoutFacade) {
+    public PayoutCollectBatchJobConfig(PayoutFacade payoutFacade) {
         this.payoutFacade = payoutFacade;
     }
 
     @Bean
-    public Job payoutCollectItemsJob(
+    public Job payoutCollectJob(
             JobRepository jobRepository,
-            Step payoutCollectItemsStep
+            Step payoutCollectItemsStep,
+            Step payoutCollectStep
     ) {
-        return new JobBuilder("payoutCollectItemsJob", jobRepository)
+        return new JobBuilder("payoutCollectJob", jobRepository)
                 .start(payoutCollectItemsStep)
+                .next(payoutCollectStep)
                 .build();
     }
 
@@ -37,6 +39,23 @@ public class PayoutCollectItemsBatchJobConfig {
         return new StepBuilder("payoutCollectItemsStep", jobRepository)
                 .tasklet((contribution, chunkContext) -> {
                     int processedCount = payoutFacade.collectPayoutItemsMore(CHUNK_SIZE);
+
+                    if (processedCount == 0) {
+                        return RepeatStatus.FINISHED;
+                    }
+
+                    contribution.incrementWriteCount(processedCount);
+
+                    return RepeatStatus.CONTINUABLE;
+                })
+                .build();
+    }
+
+    @Bean
+    public Step payoutCollectStep(JobRepository jobRepository) {
+        return new StepBuilder("payoutCollectStep", jobRepository)
+                .tasklet((contribution, chunkContext) -> {
+                    int processedCount = payoutFacade.execution(CHUNK_SIZE);
 
                     if (processedCount == 0) {
                         return RepeatStatus.FINISHED;

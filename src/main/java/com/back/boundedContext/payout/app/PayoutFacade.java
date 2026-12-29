@@ -54,7 +54,7 @@ public class PayoutFacade {
     }
 
     @Transactional
-    public void execution(){
-        payoutExecutionUseCase.execution();
+    public int execution(int limit){
+        return payoutExecutionUseCase.execution(limit);
     }
 }

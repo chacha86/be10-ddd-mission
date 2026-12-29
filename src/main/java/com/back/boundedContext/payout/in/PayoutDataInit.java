@@ -29,18 +29,18 @@ public class PayoutDataInit {
     private final PayoutDataInit self;
     private final PayoutFacade payoutFacade;
     private final JobOperator jobOperator;
-    private final Job payoutCollectItemsJob;
+    private final Job payoutCollectJob;
 
     public PayoutDataInit(
             @Lazy PayoutDataInit self,
             PayoutFacade payoutFacade,
             JobOperator jobOperator,
-            Job payoutCollectItemsJob
+            Job payoutCollectJob
     ) {
         this.self = self;
         this.payoutFacade = payoutFacade;
         this.jobOperator = jobOperator;
-        this.payoutCollectItemsJob = payoutCollectItemsJob;
+        this.payoutCollectJob = payoutCollectJob;
     }
 
     @Bean
@@ -49,9 +49,10 @@ public class PayoutDataInit {
         return args -> {
             self.forceMakePayoutReadyCandidatesItems();
             self.collectPayoutItemsMore();
-            self.runCollectPayoutItemsBatchJob();
             self.forceMakePayoutsReadyToExecute();
-            payoutFacade.execution();
+            self.runCollectPayoutBatchJob();
+
+
         };
     }
 
@@ -83,7 +84,7 @@ public class PayoutDataInit {
     }
 
 
-    public void runCollectPayoutItemsBatchJob() {
+    public void runCollectPayoutBatchJob() {
         JobParameters jobParameters = new JobParametersBuilder()
                 .addString(
                         "runDate",
@@ -92,7 +93,7 @@ public class PayoutDataInit {
                 .toJobParameters();
 
         try {
-            JobExecution execution = jobOperator.start(payoutCollectItemsJob, jobParameters);
+            JobExecution execution = jobOperator.start(payoutCollectJob, jobParameters);
         } catch (JobInstanceAlreadyCompleteException e) {
             log.error("Job instance already complete", e);
         } catch (JobExecutionAlreadyRunningException e) {
@@ -103,4 +104,6 @@ public class PayoutDataInit {
             log.error("job restart exception", e);
         }
     }
+
+
 }

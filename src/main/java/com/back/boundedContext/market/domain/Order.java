@@ -1,5 +1,6 @@
 package com.back.boundedContext.market.domain;
 
+import com.back.global.exception.DomainException;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.market.event.MarketOrderPaymentCompletedEvent;
@@ -52,6 +53,7 @@ public class Order extends BaseIdAndTime {
     }
 
     public void completePayment(long payment){
+        if(this.isPaid()) throw new DomainException("404-4", "이미 처리 완료된 주문입니다.");
         this.paymentDate = LocalDateTime.now();
         publishEvent(new MarketOrderPaymentCompletedEvent(this.toDto(payment)));
     }
@@ -65,6 +67,8 @@ public class Order extends BaseIdAndTime {
     }
 
     public void requestPayment(){
+        if(this.isPaymentInProgress()) throw new DomainException("404-3", "해당 주문은 처리중입니다.");
+        if(this.isPaid()) throw new DomainException("404-4", "이미 처리 완료된 주문입니다.");
         this.requestPaymentDate = LocalDateTime.now();
     }
 

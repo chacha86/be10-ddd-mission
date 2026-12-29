@@ -1,6 +1,7 @@
 package com.back.boundedContext.cash.domain;
 
 
+import com.back.global.exception.DomainException;
 import com.back.global.jpa.entity.BaseEntity;
 import com.back.global.jpa.entity.BaseManualIdAndTime;
 import com.back.shared.cash.dto.WalletDto;
@@ -34,6 +35,7 @@ public class CashWallet extends BaseManualIdAndTime {
     }
 
     public void credit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
+        if(amount < 0) throw new DomainException("404-1", "잘못된 금액");
         balance += amount;
 
         addCashLog(amount, eventType, relTypeCode, relId);
@@ -48,6 +50,8 @@ public class CashWallet extends BaseManualIdAndTime {
     }
 
     public void debit(long amount, CashLog.EventType eventType, String relTypeCode, int relId) {
+        if(amount < 0) throw new DomainException("404-1", "잘못된 금액");
+        if(balance < amount) throw new DomainException("404-4", "잔액이 모자랍니다.");
         balance -= amount;
 
         addCashLog(-amount, eventType, relTypeCode, relId);

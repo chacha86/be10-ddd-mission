@@ -41,13 +41,15 @@ public class MarketEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(CashOrderPaymentSucceededEvent event) {
-        marketFacade.handle(event);
+        int orderId=event.getOrder().getId();
+        marketFacade.completeOrderPayment(orderId);
     }
 
     //@TransactionalEventListener 있어야 이벤트 받을 수 있음
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(CashOrderPaymentFailedEvent event) {
-        marketFacade.handle(event);
+        int orderId=event.getOrder().getId();
+        marketFacade.cancelRequestPayment(orderId);
     }
 }

@@ -189,6 +189,6 @@ public class MarketDataInit {
 
         if (order1.isPaid()) return;
 
-        marketFacade.requestPayment(order1, 0);
+        marketFacade.requestPayment(order1.getId(), 0);
     }
 }

@@ -25,8 +25,10 @@ import static jakarta.persistence.FetchType.LAZY;
 public class Order extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)
     private MarketMember buyer;
+    private LocalDateTime cancelDate;
     private LocalDateTime requestPaymentDate;
     private LocalDateTime paymentDate;
+
     private long price;
     private long salePrice;
 
@@ -64,9 +66,19 @@ public class Order extends BaseIdAndTime {
         return paymentDate != null;
     }
 
+    public boolean isCanceled() {
+        return cancelDate != null;
+    }
+
+    public boolean isPaymentInProgress() {
+        return requestPaymentDate != null && paymentDate == null && cancelDate == null;
+    }
+
+
+
     public void requestPayment(long pgPaymentAmount) {
         requestPaymentDate = LocalDateTime.now();
-
+        //Order가 준영속인데 new OrderDto 만들다가
         publishEvent(
                 new MarketOrderPaymentRequestedEvent(
                         new OrderDto(this),

@@ -23,7 +23,7 @@ public class CashCompleteOrderPaymentUseCase {
         //홀딩함. -> 환불 가능 기간 지난 후 주려고. -모아놓는 곳 : cashpolicy 지정
         Wallet holdingWallet = cashSupport.findHoldingWallet().get();
 
-        //토스를 통해 전송한 돈의 양을 wallet에 추가함
+        //event의 pgpayment: 추가로 토스로  충전하는 양  양.
         if (event.getPgPaymentAmount() > 0) {
             customerWallet.credit(
                     event.getPgPaymentAmount(),

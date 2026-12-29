@@ -1,13 +1,9 @@
 package com.back.boundedContext.market.app.facade;
 
 
-import com.back.boundedContext.market.app.MarketCancelOrderRequestPaymentUseCase;
-import com.back.boundedContext.market.app.MarketCompleteOrderPaymentUseCase;
 import com.back.boundedContext.market.app.MarketCreateOrderUseCase;
 import com.back.boundedContext.market.app.support.MarketSupport;
-import com.back.boundedContext.market.app.useCase.MarketCreateCartUseCase;
-import com.back.boundedContext.market.app.useCase.MarketCreateProductUseCase;
-import com.back.boundedContext.market.app.useCase.MarketSyncMemberUseCase;
+import com.back.boundedContext.market.app.useCase.*;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
 import com.back.boundedContext.market.domain.Order;
@@ -108,7 +104,10 @@ public class MarketFacade {
     }
 
     @Transactional
-    public void requestPayment(Order order, long pgPaymentAmount) {
+    public void requestPayment(int orderId, long pgPaymentAmount) {
+        Order order = marketSupport.findOrderById(orderId).get();
+
+
         order.requestPayment(pgPaymentAmount);
     }
 

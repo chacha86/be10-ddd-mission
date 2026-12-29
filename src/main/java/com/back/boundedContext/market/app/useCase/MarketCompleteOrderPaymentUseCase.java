@@ -1,4 +1,4 @@
-package com.back.boundedContext.market.app;
+package com.back.boundedContext.market.app.useCase;
 
 import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.out.OrderRepository;

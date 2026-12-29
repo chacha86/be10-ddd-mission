@@ -17,11 +17,9 @@ public class CashCompleteOrderPaymentUseCase {
     private final CashSupport cashSupport;
     private final EventPublisher eventPublisher;
 
-    public void handle(MarketOrderPaymentRequestedEvent event) {
-        OrderDto order = event.getOrderDto();
+    public void completeOrderPayment(OrderDto order, long pgPaymentAmount) {
         Wallet buyerWallet = cashSupport.findWalletByHolderId(order.getCustomerId()).orElseThrow();
         Wallet holdingWallet = cashSupport.findHoldingWallet().orElseThrow();
-        long pgPaymentAmount = event.getPgPaymentAmount();
 
         if (pgPaymentAmount > 0) {
             buyerWallet.credit(pgPaymentAmount, CashLog.EventType.충전__PG결제_토스페이먼츠, "Order", order.getId());

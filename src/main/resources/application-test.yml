@@ -1,0 +1,5 @@
+spring:
+  kafka:
+    consumer:
+      # 저장된 Offset이 없으면 가장 오래된 메시지부터 소비
+      auto-offset-reset: earliest

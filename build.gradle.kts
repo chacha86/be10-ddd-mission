@@ -42,6 +42,12 @@ dependencies {
     //batch 추가
     implementation("org.springframework.boot:spring-boot-starter-batch")
     testImplementation("org.springframework.batch:spring-batch-test")
+
+    // Kafka 메시지 발행 및 수신
+    implementation("org.springframework.boot:spring-boot-starter-kafka")
+
+// Embedded Kafka 및 Kafka 테스트 지원
+    testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
 }
 
 tasks.withType<Test> {

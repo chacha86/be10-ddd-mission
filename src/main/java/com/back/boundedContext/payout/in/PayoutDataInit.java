@@ -50,6 +50,8 @@ public class PayoutDataInit {
             self.forceMakePayoutReadyCandidatesItems();
             self.collectPayoutItemsMore();
             self.forceMakePayoutsReadyToExecute();
+            payoutFacade.execution(1);              // 정산서 1건 직접 집행
+            self.forceMakePayoutsReadyToExecute();  // 새로 생긴 정산서도 당기기
             self.runCollectPayoutBatchJob();
 
 
@@ -70,7 +72,7 @@ public class PayoutDataInit {
     @Transactional
     public void forceMakePayoutsReadyToExecute() {
         payoutFacade.findPayouts().forEach(payout -> {
-            if (payout.isExecute() || payout.getTotalPrice() == 0) return;
+            if (payout.isExecute()) return;
 
             // 30일을 기다리지 않고 집행을 확인하기 위해, 집행 예정 시각을 어제로 바꾼다.
             new DirectFieldAccessor(payout)
@@ -80,7 +82,7 @@ public class PayoutDataInit {
 
     @Transactional
     public void collectPayoutItemsMore() {
-        payoutFacade.collectPayoutItemsMore(4);
+        payoutFacade.collectPayoutItemsMore(2);
     }
 
 

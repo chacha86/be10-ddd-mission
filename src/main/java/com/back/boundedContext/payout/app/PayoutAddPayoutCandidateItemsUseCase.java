@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 결제가 완료된 주문의 상품마다 플랫폼 수수료와 판매 대금에 대한 정산 후보를 한 건씩 저장한다.
  *
  * <p>취소와 환불 가능성을 고려해 이 단계에서는 후보만 저장한다.
- * 이후 별도 작업에서 결제 후 14일이 지난 후보를 수령인별 정산서에 반영한다.
+ * 이후 {@link PayoutCollectPayoutItemsMoreUseCase}가 대기 기간이 지난 후보를 수령인별 정산서에 반영한다.
  */
 @Service
 @RequiredArgsConstructor

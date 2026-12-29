@@ -76,10 +76,13 @@ public class PayoutCollectPayoutItemsMoreUseCase {
     }
 
     /**
-     * 대기 기간이 14일이면 14일 전 날짜의 자정 이전에 결제된 미처리 후보만 조회한다.
+     * 오늘 날짜에서 {@link PayoutPolicy#PAYOUT_READY_WAITING_DAYS}에 지정된 일수를 빼서 기준일을 구한다.
+     * 기준일 자정 이전에 결제되었고 아직 정산 항목과 연결되지 않은 후보만 조회한다.
      *
      * <p>처리된 후보는 {@code payoutItem}이 채워지면서 조회 결과에서 빠진다.
      * 이때 페이지 번호까지 늘리면 남은 후보를 건너뛰므로 매번 첫 페이지부터 읽는다.
+     *
+     * @param limit 한 번에 조회할 수 있는 최대 {@link PayoutCandidateItem} 수 (배치 호출 시 청크 크기인 {@code CHUNK_SIZE})
      */
     private List<PayoutCandidateItem> findPayoutReadyCandidateItems(int limit) {
         LocalDateTime cutoff = LocalDate.now()

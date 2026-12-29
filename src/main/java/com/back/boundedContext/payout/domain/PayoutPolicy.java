@@ -9,6 +9,10 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 public class PayoutPolicy {
+    /**
+     * {@code application.yml}의 {@code custom.payout.readyWaitingDays}에 지정한 정산 대기 일수.
+     * 실습용 결제 시각을 조정할 때와 실제 수집 기준일을 계산할 때 같은 값을 사용한다.
+     */
     public static int PAYOUT_READY_WAITING_DAYS;
 
     @Value("${custom.payout.readyWaitingDays}")

@@ -7,14 +7,14 @@ import com.back.boundedContext.market.domain.entity.MarketMember;
 import com.back.boundedContext.market.domain.entity.Order;
 import com.back.boundedContext.market.domain.entity.Product;
 import com.back.global.rsData.RsData;
-import com.back.shared.cash.event.CashOrderPaymentFailedEvent;
-import com.back.shared.cash.event.CashOrderPaymentSucceededEvent;
 import com.back.shared.market.dto.MarketMemberInfo;
+import com.back.shared.market.dto.OrderItemInfo;
 import com.back.shared.member.dto.MemberInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED;
@@ -33,7 +33,7 @@ public class MarketFacade {
     private final MarketCompleteOrderPaymentUseCase marketCompleteOrderPaymentUseCase;
     private final MarketCancelOrderRequestPaymentUseCase marketCancelOrderRequestPaymentUseCase;
     private final MarketConfirmOrderPaymentUseCase marketConfirmOrderPaymentUseCase;
-
+    private final MarketGetOrderItemsUseCase orderGetItemUseCase;
 
     @Transactional(propagation = NOT_SUPPORTED)
     public void confirmPayment(
@@ -120,4 +120,7 @@ public class MarketFacade {
         marketCancelOrderRequestPaymentUseCase.cancelRequestPayment(orderId);
     }
 
+    public List<OrderItemInfo> getOrderItems(int orderId) {
+        return orderGetItemUseCase.getItems(orderId);
+    }
 }

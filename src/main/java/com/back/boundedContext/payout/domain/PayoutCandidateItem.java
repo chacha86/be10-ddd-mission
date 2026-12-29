@@ -29,7 +29,15 @@ public class PayoutCandidateItem extends BaseIdAndTime {
 	@Setter
 	private PayoutItem payoutItem;
 
-	public PayoutCandidateItem(PayoutEventType eventType, String relTypeCode, int relId, LocalDateTime paymentDate, PayoutMember payer, PayoutMember payee, long amount) {
+	public PayoutCandidateItem(
+		PayoutEventType eventType,
+		String relTypeCode,
+		int relId,
+		LocalDateTime paymentDate,
+		PayoutMember payer,
+		PayoutMember payee,
+		long amount
+	) {
 		this.eventType = eventType;
 		this.relTypeCode = relTypeCode;
 		this.relId = relId;

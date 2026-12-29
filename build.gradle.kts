@@ -46,8 +46,11 @@ dependencies {
     // Kafka 메시지 발행 및 수신
     implementation("org.springframework.boot:spring-boot-starter-kafka")
 
-// Embedded Kafka 및 Kafka 테스트 지원
+    // Embedded Kafka 및 Kafka 테스트 지원
     testImplementation("org.springframework.boot:spring-boot-starter-kafka-test")
+
+    //docker compose
+    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 }
 
 tasks.withType<Test> {

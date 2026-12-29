@@ -33,7 +33,7 @@ public class MarketSyncMemberUseCase {
                 ));
 
         if(isNew){
-            eventPublisher.publish(new MarketMemberCreatedEvent(new MarketMemberDto(_Member)));
+            eventPublisher.publish(new MarketMemberCreatedEvent(_Member.toDto()));
         }
         return _Member;
     }

@@ -1,5 +1,6 @@
 package com.back.boundedContext.post.domain;
 
+import com.back.shared.post.dto.PostCommentDto;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,5 +27,17 @@ public class PostComment extends BaseIdAndTime {
         this.post = post;
         this.author = author;
         this.content = content;
+    }
+
+    public PostCommentDto toDto() {
+        return new PostCommentDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getPost().getId(),
+                getAuthor().getId(),
+                getAuthor().getNickname(),
+                getContent()
+        );
     }
 }

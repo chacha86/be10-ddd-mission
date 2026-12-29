@@ -1,4 +1,5 @@
 package com.back.boundedContext.post.domain;
+import com.back.shared.post.dto.PostDto;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -10,7 +11,6 @@ import static jakarta.persistence.CascadeType.PERSIST;
 import static jakarta.persistence.CascadeType.REMOVE;
 import static jakarta.persistence.FetchType.LAZY;
 
-import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 
 @Entity
@@ -38,7 +38,7 @@ public class Post extends BaseIdAndTime {
         comments.add(postComment);
 
         publish(
-                new PostCommentCreatedEvent(new PostCommentDto(postComment))
+                new PostCommentCreatedEvent(postComment.toDto())
         );
 
         return postComment;
@@ -46,5 +46,17 @@ public class Post extends BaseIdAndTime {
 
     public boolean hasComments() {
         return !comments.isEmpty();
+    }
+
+    public PostDto toDto() {
+        return new PostDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getAuthor().getId(),
+                getAuthor().getNickname(),
+                getTitle(),
+                getContent()
+        );
     }
 }

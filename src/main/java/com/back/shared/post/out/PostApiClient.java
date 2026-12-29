@@ -1,6 +1,5 @@
 package com.back.shared.post.out;
 
-import com.back.boundedContext.post.domain.Post;
 import com.back.shared.post.dto.PostDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;

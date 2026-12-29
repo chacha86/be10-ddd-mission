@@ -1,8 +1,5 @@
 package com.back.shared.market.dto;
 
-import com.back.boundedContext.market.domain.MarketMember;
-import com.back.boundedContext.market.domain.Order;
-import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -20,18 +17,4 @@ public class OrderDto {
     private LocalDateTime paymentDate;
     private long price;
     private long salePrice;
-
-    public OrderDto(Order order) {
-        this(
-                order.getId(),
-                order.getCreateDate(),
-                order.getModifyDate(),
-                order.getBuyer().getId(),
-                order.getBuyer().getNickname(),
-                order.getRequestPaymentDate(),
-                order.getPaymentDate(),
-                order.getPrice(),
-                order.getSalePrice()
-        );
-    }
 }

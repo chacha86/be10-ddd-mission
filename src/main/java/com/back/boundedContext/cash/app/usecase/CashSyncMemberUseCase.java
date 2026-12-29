@@ -32,7 +32,7 @@ public class CashSyncMemberUseCase {
         CashMember savedMember = cashMemberRepository.save(cashMember);
 
         if(isNew) {
-            eventPublisher.publish(new CashMemberCreatedEvent(new CashMemberDto(savedMember)));
+            eventPublisher.publish(new CashMemberCreatedEvent(savedMember.toDto()));
         }
 
         return savedMember;

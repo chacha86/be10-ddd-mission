@@ -29,7 +29,18 @@ public class Member extends SourceMember {
         int newScore = getActivityScore() + amount;
         setActivityScore(newScore);
         //'this' is member object
-        publish(new MemberModifiedEvent(new MemberDto(this)));
+        publish(new MemberModifiedEvent(toDto()));
         return newScore;
+    }
+
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
     }
 }

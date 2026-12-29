@@ -70,7 +70,7 @@ public class Order extends BaseIdAndTime {
 
     public void requestPayment(long pgPaymentAmount) {
         this.requestPaymentDate = LocalDateTime.now();
-        publish(new MarketOrderPaymentRequestedEvent(new OrderDto(this), pgPaymentAmount));
+        publish(new MarketOrderPaymentRequestedEvent(toDto(), pgPaymentAmount));
     }
 
     public boolean isCanceled() {
@@ -81,5 +81,17 @@ public class Order extends BaseIdAndTime {
         return requestPaymentDate != null && paymentDate == null && cancelDate == null;
     }
 
-
+    public OrderDto toDto() {
+        return new OrderDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getBuyer().getId(),
+                getBuyer().getNickname(),
+                getRequestPaymentDate(),
+                getPaymentDate(),
+                getPrice(),
+                getSalePrice()
+        );
+    }
 }

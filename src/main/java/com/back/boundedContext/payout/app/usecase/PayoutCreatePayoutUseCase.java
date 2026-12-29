@@ -5,7 +5,6 @@ import com.back.boundedContext.payout.domain.Payout;
 import com.back.boundedContext.payout.domain.PayoutMember;
 import com.back.boundedContext.payout.out.repository.PayoutRepository;
 import com.back.global.exception.DomainException;
-import com.back.shared.payout.dto.PayoutMemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,8 +17,8 @@ public class PayoutCreatePayoutUseCase {
     private final PayoutRepository payoutRepository;
 
     @Transactional
-    public void createPayout(PayoutMemberDto payee) {
-        PayoutMember member = findPayoutMemberRef(payee.getId());
+    public void createPayout(int payeeId) {
+        PayoutMember member = findPayoutMemberRef(payeeId);
         Payout newPayout = new Payout(member);
         payoutRepository.save(newPayout);
     }

@@ -20,6 +20,7 @@ public class PayoutItem extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)
     private PayoutMember payer;
 
+    @Getter
     @Enumerated(value = EnumType.STRING)
     private PayoutEventType eventType;
 

@@ -40,8 +40,6 @@ public class PayoutCollectPayoutItemsMoreUseCase {
         for (PayoutCandidateItem candidate : candidates) {
             payout.addItem(candidate);
         }
-
-        //payout.completePayout();
     }
 
     private List<PayoutCandidateItem> findReadyCandidates(int limit) {

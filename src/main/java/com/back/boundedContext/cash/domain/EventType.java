@@ -3,5 +3,9 @@ package com.back.boundedContext.cash.domain;
 public enum EventType {
     CREDIT_PG_TOSS,
     TEMPORARY_WALLET_ORDER_PAY,
-    DEBIT_ORDER_PAY
+    DEBIT_ORDER_PAY,
+    DEBIT_PAYOUT_SALES_FEE,
+    CREDIT_PAYOUT_SALES_FEE,
+    DEBIT_PAYOUT_SALES_AMOUNT,
+    CREDIT_PAYOUT_SALES_AMOUNT
 }

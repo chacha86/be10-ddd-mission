@@ -1,10 +1,7 @@
 package com.back.boundedContext.payout.app.facade;
 
 import com.back.boundedContext.payout.app.support.PayoutSupport;
-import com.back.boundedContext.payout.app.usecase.PayoutAddPayoutCandidateItemsUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutCollectPayoutItemsMoreUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutCreatePayoutUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
+import com.back.boundedContext.payout.app.usecase.*;
 import com.back.boundedContext.payout.domain.PayoutCandidateItem;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.payout.dto.PayoutMemberDto;
@@ -22,9 +19,9 @@ public class PayoutFacade {
     private final PayoutSupport payoutSupport;
     private final PayoutSyncMemberUseCase payoutSyncMemberUseCase;
     private final PayoutCreatePayoutUseCase payoutCreatePayoutUseCase;
+    private final PayoutCompletePayoutsMoreUseCase payoutCompletePayoutsMoreUseCase;
     private final PayoutCollectPayoutItemsMoreUseCase payoutCollectPayoutItemsMoreUseCase;
     private final PayoutAddPayoutCandidateItemsUseCase payoutAddPayoutCandidateItemsUseCase;
-
     @Transactional
     public void syncMember(MemberDto memberDto) {
         payoutSyncMemberUseCase.syncMember(memberDto);
@@ -36,8 +33,8 @@ public class PayoutFacade {
     }
 
     @Transactional
-    public void createPayout(PayoutMemberDto memberDto) {
-        payoutCreatePayoutUseCase.createPayout(memberDto);
+    public void createPayout(int payeeId) {
+        payoutCreatePayoutUseCase.createPayout(payeeId);
     }
 
     public List<PayoutCandidateItem> findPayoutCandidateItems() {
@@ -47,5 +44,10 @@ public class PayoutFacade {
     @Transactional
     public int collectPayoutItemsMore(int limit) {
         return payoutCollectPayoutItemsMoreUseCase.collectPayoutItemsMore(limit);
+    }
+
+    @Transactional
+    public Integer completePayoutsMore(int limit) {
+        return payoutCompletePayoutsMoreUseCase.completePayoutsMore(limit);
     }
 }

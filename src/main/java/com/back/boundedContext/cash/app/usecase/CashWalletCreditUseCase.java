@@ -21,7 +21,7 @@ import static com.back.boundedContext.cash.domain.EventType.*;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class WalletCreditUseCase {
+public class CashWalletCreditUseCase {
 
     private final CashSupport cashSupport;
     private final EventPublisher eventPublisher;
@@ -29,7 +29,7 @@ public class WalletCreditUseCase {
     public void requestTossPayment(PaymentRequestCommand command) {
         Wallet buyerWallet = getWallet(command.buyerId());
 
-        if (!buyerWallet.canPay(command.totalSalePrice().subtract(command.pgPaymentAmount()))) {
+        if (!isCanPay(buyerWallet, command)) {
             publishPaymentFailed(command);
             return;
         }
@@ -37,6 +37,10 @@ public class WalletCreditUseCase {
         chargePgPayment(buyerWallet, command);
         holdOrderPayment(buyerWallet, command);
         publishPaymentSucceeded(command);
+    }
+
+    private static boolean isCanPay(Wallet buyerWallet, PaymentRequestCommand command) {
+        return buyerWallet.canPay(command.totalSalePrice().subtract(command.pgPaymentAmount()));
     }
 
     private Wallet getWallet(int memberId) {

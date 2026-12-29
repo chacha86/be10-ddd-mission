@@ -6,6 +6,7 @@ import com.back.shared.cash.event.CashMemberCreatedEvent;
 import com.back.shared.market.event.MarketOrderPaymentRequestedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
+import com.back.shared.payout.event.settlement.PayoutCompletedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,5 +48,11 @@ public class CashEventListener {
                 event.pgPaymentAmount(),
                 event.totalSalePrice()
         ));
+    }
+
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void consumePayoutCompletedEvent(PayoutCompletedEvent event) {
+        cashFacade.completePayout(event.payoutId(), event.payeeId(), event.settlementAmount());
     }
 }

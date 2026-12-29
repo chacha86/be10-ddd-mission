@@ -2,7 +2,9 @@ package com.back.boundedContext.payout.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.ModelTypeCodes;
-import com.back.shared.payout.event.PayoutCompletedEvent;
+import com.back.shared.payout.event.settlement.PayoutCompletedEvent;
+import com.back.shared.payout.event.settlement.PayoutSettlementAmount;
+import com.back.shared.payout.event.settlement.PayoutSettlementCategory;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -11,6 +13,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static jakarta.persistence.CascadeType.PERSIST;
@@ -58,6 +61,28 @@ public class Payout extends BaseIdAndTime {
 
     public void completePayout() {
         payoutDate = LocalDateTime.now();
-        publishEvent(new PayoutCompletedEvent(payee.getId(), totalAmount));
+
+        List<PayoutSettlementAmount> amounts = Arrays.stream(PayoutEventType.values())
+                .map(this::toSettlementAmount)
+                .filter(settlement -> settlement.amount() > 0)
+                .toList();
+
+        publishEvent(new PayoutCompletedEvent(this.getId(), payee.getId(), amounts));
+    }
+
+    private PayoutSettlementAmount toSettlementAmount(PayoutEventType eventType) {
+        long sum = items.stream()
+                .filter(payoutItem -> payoutItem.getEventType().equals(eventType))
+                .mapToLong(PayoutItem::getAmount)
+                .sum();
+
+        return new PayoutSettlementAmount(toCategory(eventType), sum);
+    }
+
+    private PayoutSettlementCategory toCategory(PayoutEventType eventType) {
+        return switch (eventType) {
+            case PAYOUT_PRODUCT_SALES_FEE -> PayoutSettlementCategory.SALES_FEE;
+            case PAYOUT_PRODUCT_SALES_AMOUNTS -> PayoutSettlementCategory.SALES_AMOUNT;
+        };
     }
 }

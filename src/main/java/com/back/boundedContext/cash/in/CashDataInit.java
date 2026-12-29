@@ -46,30 +46,30 @@ public class CashDataInit {
 
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
-                .amount(BigDecimal.valueOf(100_000L))
+                .amount(BigDecimal.valueOf(150_000L))
                 .relTypeCode(ModelTypeCodes.CASH_MEMBER)
-                .relId(0)
+                .relId(user1Member.getId())
                 .build());
 
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
-                .amount(BigDecimal.valueOf(150_000L))
+                .amount(BigDecimal.valueOf(100_000L))
                 .relTypeCode(ModelTypeCodes.CASH_MEMBER)
-                .relId(1)
+                .relId(user1Member.getId())
                 .build());
 
         user1Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
                 .amount(BigDecimal.valueOf(50_000L))
                 .relTypeCode(ModelTypeCodes.CASH_MEMBER)
-                .relId(2)
+                .relId(user1Member.getId())
                 .build());
 
         user2Wallet.credit(Entry.builder()
                 .eventType(EventType.CREDIT_PG_TOSS)
-                .amount(BigDecimal.valueOf(100_000L))
+                .amount(BigDecimal.valueOf(150_000L))
                 .relTypeCode(ModelTypeCodes.CASH_MEMBER)
-                .relId(3)
+                .relId(user2Member.getId())
                 .build());
     }
 }

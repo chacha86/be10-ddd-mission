@@ -5,6 +5,7 @@ import com.back.boundedContext.market.domain.Order;
 import com.back.global.exception.DomainException;
 import com.back.global.rsData.RsData;
 import com.back.shared.cash.out.CashApiClient;
+import com.back.shared.market.dto.OrderItemDto;
 import com.back.shared.market.out.TossPaymentsService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -12,6 +13,8 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -70,5 +73,10 @@ public class MarketController {
         marketFacade.requestPayment(order, reqBody.amount());
 
         return new RsData<>("202-1", "결제 프로세스가 시작되었습니다.");
+    }
+
+    @GetMapping("/{id}/items")
+    public List<OrderItemDto> orderItems(@PathVariable int id){
+        return marketFacade.getOrderItems(id);
     }
 }

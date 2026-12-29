@@ -1,16 +1,17 @@
 package com.back.boundedContext.market.app.usecase;
 
-import com.back.boundedContext.market.domain.Cart;
-import com.back.boundedContext.market.domain.MarketMember;
-import com.back.boundedContext.market.domain.Order;
-import com.back.boundedContext.market.domain.Product;
+import com.back.boundedContext.market.domain.*;
 import com.back.boundedContext.market.out.MarketCartRepository;
 import com.back.boundedContext.market.out.MarketMemberRepository;
 import com.back.boundedContext.market.out.MarketProductRepository;
 import com.back.boundedContext.market.out.OrderRepository;
 import com.back.global.exception.DomainException;
+import com.back.global.rsData.RsData;
+import com.back.shared.market.dto.OrderItemDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -44,5 +45,10 @@ public class MarketSupport {
 
     public Order findOrderById(int id){
         return orderRepository.findById(id).orElseThrow(() -> new DomainException("404-4", "상품이 존재하지 않습니다."));
+    }
+
+    public List<OrderItemDto> getOrderItems(int id){
+        Order order = orderRepository.findById(id).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
+        return order.getItems().stream().map(OrderItem::toDto).toList();
     }
 }

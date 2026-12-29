@@ -8,11 +8,14 @@ import com.back.boundedContext.market.domain.Product;
 import com.back.global.rsData.RsData;
 import com.back.shared.market.dto.MarketMemberDto;
 import com.back.shared.market.dto.MarketOrderDto;
+import com.back.shared.market.dto.OrderItemDto;
 import com.back.shared.member.dto.MemberDto;
 import com.back.shared.post.dto.PostDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -91,5 +94,8 @@ public class MarketFacade {
         marketOrderSuccessUseCase.handle(dto);
     }
 
-
+    @Transactional
+    public List<OrderItemDto> getOrderItems(int id){
+        return marketSupport.getOrderItems(id);
+    }
 }

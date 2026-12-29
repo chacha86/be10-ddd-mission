@@ -36,16 +36,17 @@ public class Payout extends BaseIdAndTime {
     }
 
     /**
-     * 정산에 포함될 Item을 추가
+     * 정산 후보 한 건을 이 정산서의 항목으로 추가하고 정산 예정 총액을 늘린다.
+     * 호출자는 반환된 항목을 원래 후보에 연결해 다음 수집 대상에서 제외한다.
      *
-     * @param eventType 정산 유형
-     * @param relTypeCode 관련 모델 종류 (Ex.{@link com.back.boundedContext.market.domain.OrderItem})
-     * @param relId 관련 모델 ID (relTypeCode 객체의 ID)
-     * @param payDate 결제일시 (구매자가 결제한 일시)
-     * @param payer 지급하는 회원 (구매자 ID)
-     * @param payee 지급받는 회원 (판매자 ID)
-     * @param amount 정산 금액
-     * @return
+     * @param eventType 플랫폼 수수료 또는 판매 대금
+     * @param relTypeCode 정산의 근거가 된 모델 종류(주문 상품은 {@code OrderItem})
+     * @param relId 원본 모델의 ID
+     * @param payDate 구매자의 결제 완료 시각
+     * @param payer 결제한 구매자
+     * @param payee 수수료를 받는 system 회원 또는 판매 대금을 받는 판매자
+     * @param amount 수령인에게 지급할 금액(원)
+     * @return 이 정산서에 새로 추가된 항목
      */
     public PayoutItem addItem(
             PayoutEventType eventType,

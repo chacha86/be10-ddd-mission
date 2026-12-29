@@ -33,6 +33,10 @@ public class PayoutCandidateItem extends BaseIdAndTime {
 
     private long amount;
 
+    /**
+     * 정산서에 반영되기 전에는 {@code null}이고, 수집 시 생성된 정산 항목과 연결된다.
+     * 실제 지급 여부는 해당 정산서의 {@code payoutDate}로 확인한다.
+     */
     @OneToOne(fetch = LAZY)
     @Setter
     private PayoutItem payoutItem;

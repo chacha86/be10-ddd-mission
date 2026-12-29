@@ -50,6 +50,8 @@ public class PayoutDataInit {
             self.forceMakePayoutReadyCandidatesItems();
             self.collectPayoutItemsMore();
             self.runCollectPayoutItemsBatchJob();
+            self.forceMakePayoutsReadyToExecute();
+            payoutFacade.execution();
         };
     }
 
@@ -61,6 +63,17 @@ public class PayoutDataInit {
             // 14일을 기다리지 않고 수집을 확인하기 위해, 정산 가능 날짜를 어제로 바꾼다. (setter가 없어 필드에 직접 넣는다)
             new DirectFieldAccessor(item)
                     .setPropertyValue("payoutAvailableDate", LocalDateTime.now().minusDays(1));
+        });
+    }
+
+    @Transactional
+    public void forceMakePayoutsReadyToExecute() {
+        payoutFacade.findPayouts().forEach(payout -> {
+            if (payout.isExecute() || payout.getTotalPrice() == 0) return;
+
+            // 30일을 기다리지 않고 집행을 확인하기 위해, 집행 예정 시각을 어제로 바꾼다.
+            new DirectFieldAccessor(payout)
+                    .setPropertyValue("executionTime", LocalDateTime.now().minusDays(1));
         });
     }
 

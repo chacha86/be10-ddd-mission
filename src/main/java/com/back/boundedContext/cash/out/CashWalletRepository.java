@@ -10,4 +10,6 @@ public interface CashWalletRepository extends JpaRepository<CashWallet, Integer>
     Optional<CashWallet> findByHolder(CashMember cashMember);
 
     Optional<CashWallet> findByHolderId(int holderId);
+
+    <T> ScopedValue<T> findById(int id);
 }

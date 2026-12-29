@@ -31,7 +31,7 @@ public class PayoutAddUseCase {
         for(OrderItemDto item : itemsDto){
             PayoutMember seller = payoutMemberRepository.findById(item.getSellerId()).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
             PayoutMember buyer = payoutMemberRepository.findById(item.getBuyerId()).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
-            PayoutMember holder = payoutMemberRepository.findById(2).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
+            PayoutMember system = payoutMemberRepository.findById(1).orElseThrow(() -> new DomainException("404-1", "회원을 찾을 수 없습니다."));
             PayoutCandidateItem salesCandidate = new PayoutCandidateItem(
                     buyer,
                     seller,
@@ -43,7 +43,7 @@ public class PayoutAddUseCase {
 
             PayoutCandidateItem feeCandidate = new PayoutCandidateItem(
                     buyer,
-                    holder,
+                    system,
                     item.getOrderId(),
                     item.getProductName(),
                     EventType.수수료,

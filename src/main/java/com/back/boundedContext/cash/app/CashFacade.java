@@ -1,9 +1,6 @@
 package com.back.boundedContext.cash.app;
 
-import com.back.boundedContext.cash.app.usecase.CashCreateWalletUseCase;
-import com.back.boundedContext.cash.app.usecase.CashResponseOrderUseCase;
-import com.back.boundedContext.cash.app.usecase.CashSupport;
-import com.back.boundedContext.cash.app.usecase.CashSyncMemberUseCase;
+import com.back.boundedContext.cash.app.usecase.*;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.CashWallet;
 import com.back.global.rsData.RsData;
@@ -11,6 +8,7 @@ import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.cash.dto.WalletDto;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
+import com.back.shared.payout.dto.PayoutDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +22,7 @@ public class CashFacade {
     private final CashCreateWalletUseCase cashCreateWalletUseCase;
     private final CashSupport cashSupport;
     private final CashResponseOrderUseCase cashResponseOrderUseCase;
+    private final CashPayoutPaymentUseCase cashPayoutPaymentUseCase;
 
 
     @Transactional
@@ -55,5 +54,10 @@ public class CashFacade {
     @Transactional
     public void responseOrder(MarketOrderDto dto){
         cashResponseOrderUseCase.responseOrder(dto);
+    }
+
+    @Transactional
+    public void payoutPayment(PayoutDto dto){
+        cashPayoutPaymentUseCase.payment(dto);
     }
 }

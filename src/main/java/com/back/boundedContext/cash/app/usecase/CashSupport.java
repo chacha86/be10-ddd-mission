@@ -31,7 +31,7 @@ public class CashSupport {
     }
 
     public WalletDto findWalletById(int holderId) {
-        CashWallet wallet = cashWalletRepository.findById(holderId).orElseThrow(() -> new DomainException("404-5", "지갑을 찾을 수 없습니다."));
+        CashWallet wallet = cashWalletRepository.findByHolderId(holderId).orElseThrow(() -> new DomainException("404-5", "지갑을 찾을 수 없습니다."));
         return wallet.toDto();
     }
 

@@ -1,10 +1,7 @@
 package com.back.boundedContext.payout.app;
 
-import com.back.boundedContext.payout.app.usecase.CollectPayoutItemsMoreUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutAddUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutCreateUseCase;
-import com.back.boundedContext.payout.app.usecase.PayoutSupport;
-import com.back.boundedContext.payout.app.usecase.PayoutSyncMemberUseCase;
+import com.back.boundedContext.payout.app.usecase.*;
+import com.back.boundedContext.payout.domain.Payout;
 import com.back.boundedContext.payout.domain.PayoutCandidateItem;
 import com.back.shared.market.dto.MarketOrderDto;
 import com.back.shared.member.dto.MemberDto;
@@ -24,6 +21,7 @@ public class PayoutFacade {
     private final PayoutAddUseCase payoutAddUseCase;
     private final CollectPayoutItemsMoreUseCase collectPayoutItemsMoreUseCase;
     private final PayoutSupport payoutSupport;
+    private final PayoutExecutionUseCase payoutExecutionUseCase;
 
     @Transactional
     public PayoutMemberDto syncMember(MemberDto dto){
@@ -50,4 +48,13 @@ public class PayoutFacade {
         return payoutSupport.findPayoutCandidateItems();
     }
 
+    @Transactional(readOnly = true)
+    public List<Payout> findPayouts(){
+        return payoutSupport.findPayouts();
+    }
+
+    @Transactional
+    public void execution(){
+        payoutExecutionUseCase.execution();
+    }
 }

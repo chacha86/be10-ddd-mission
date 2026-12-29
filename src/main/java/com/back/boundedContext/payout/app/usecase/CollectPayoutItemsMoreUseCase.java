@@ -29,7 +29,7 @@ public class CollectPayoutItemsMoreUseCase {
 
         for(PayoutCandidateItem item : candidates){
             item.moved();
-            Payout payout = payoutRepository.findByReceiver(item.getReceiver()).orElseThrow(() -> new DomainException("404-4", "회원을 찾을 수 없습니다."));
+            Payout payout = payoutRepository.findTopByReceiverOrderByCreateDateDesc(item.getReceiver()).orElseThrow(() -> new DomainException("404-4", "회원을 찾을 수 없습니다."));
             PayoutItem payoutItem = new PayoutItem(
                     payout,
                     item.getSender(),

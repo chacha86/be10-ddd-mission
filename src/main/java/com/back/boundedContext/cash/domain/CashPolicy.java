@@ -1,9 +1,14 @@
 package com.back.boundedContext.cash.domain;
 
-import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
 
-@Component
+@Configuration
 public class CashPolicy {
+    public static int HOLDING_MEMBER_ID;
 
-    public static final int HOLDING_MEMBER_ID = 2;
+    @Value("${custom.global.holdingMemberId}")
+    public void setHoldingMemberId(int id) {
+        HOLDING_MEMBER_ID = id;
+    }
 }

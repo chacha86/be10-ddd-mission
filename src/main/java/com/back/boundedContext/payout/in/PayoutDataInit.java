@@ -50,8 +50,8 @@ public class PayoutDataInit {
         return args -> {
             self.forceMakePayoutReadyCandidatesItems();
             self.collectPayoutItemsMore();
-            self.runCollectPayoutItemsBatchJob();
             self.completePayoutsMore();
+            self.runCollectPayoutItemsBatchJob();
         };
     }
 
@@ -68,7 +68,7 @@ public class PayoutDataInit {
 
     @Transactional
     public void collectPayoutItemsMore() {
-        log.info("########## payout count = " + payoutFacade.collectPayoutItemsMore(4));
+        payoutFacade.collectPayoutItemsMore(2);
     }
 
     public void runCollectPayoutItemsBatchJob() {
@@ -94,8 +94,6 @@ public class PayoutDataInit {
 
     @Transactional
     public void completePayoutsMore() {
-        payoutFacade.completePayoutsMore(4);
-        payoutFacade.completePayoutsMore(2);
-        payoutFacade.completePayoutsMore(2);
+        payoutFacade.completePayoutsMore(1);
     }
 }

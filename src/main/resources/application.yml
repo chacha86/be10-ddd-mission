@@ -44,3 +44,5 @@ custom:
   member:
     password:
       changeDays: 60
+  payout:
+    readyWaitingDays: 14

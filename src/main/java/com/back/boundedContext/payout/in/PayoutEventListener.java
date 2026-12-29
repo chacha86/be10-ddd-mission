@@ -33,12 +33,12 @@ public class PayoutEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PayoutMemberCreatedEvent event) {
-        payoutFacade.createPayout(event.getMember());
+        payoutFacade.createPayout(event.getMember());//정산서 생성
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MarketOrderPaymentCompletedEvent event) {
-        payoutFacade.addPayoutCandidateItems(event.getOrder());
+        payoutFacade.addPayoutCandidateItems(event.getOrder());//정산 항목 후보 여러개 만듬(14일 이전)
     }
 }

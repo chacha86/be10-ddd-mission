@@ -22,15 +22,15 @@ public class CashCompleteOrderPaymentUseCase {
         Wallet holdingWallet = cashSupport.findHoldingWallet().orElseThrow();
 
         if (pgPaymentAmount > 0) {
-            buyerWallet.credit(pgPaymentAmount, CashLog.EventType.충전__PG결제_토스페이먼츠, "Order", order.getId());
+            buyerWallet.credit(pgPaymentAmount, CashLog.EventType.충전__PG결제_토스페이먼츠, order.getModelTypeCode(), order.getId());
         }
 
         long amountDue = order.getSalePrice();
         boolean canPay = buyerWallet.getBalance() >= amountDue;
 
         if (canPay) {
-            buyerWallet.debit(amountDue, CashLog.EventType.사용__주문결제, "Order", order.getId());
-            holdingWallet.credit(amountDue, CashLog.EventType.임시보관__주문결제, "Order", order.getId());
+            buyerWallet.debit(amountDue, CashLog.EventType.사용__주문결제, order.getModelTypeCode(), order.getId());
+            holdingWallet.credit(amountDue, CashLog.EventType.임시보관__주문결제, order.getModelTypeCode(), order.getId());
             eventPublisher.publish(new CashOrderPaymentSucceededEvent(order, pgPaymentAmount));
         } else {
             eventPublisher.publish(new CashOrderPaymentFailedEvent(

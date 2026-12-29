@@ -41,7 +41,7 @@ public class PayoutCollectPayoutItemsMoreUseCase {
             payout.addItem(candidate);
         }
 
-        payout.completePayout();
+        //payout.completePayout();
     }
 
     private List<PayoutCandidateItem> findReadyCandidates(int limit) {

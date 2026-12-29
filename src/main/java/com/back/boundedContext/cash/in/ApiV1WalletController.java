@@ -1,5 +1,6 @@
 package com.back.boundedContext.cash.in;
 
+import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.app.CashFacade;
 import com.back.shared.cash.dto.WalletDto;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ public class ApiV1WalletController {
     ) {
         return cashFacade
                 .findWalletByHolderId(holderId)
-                .map(WalletDto::new)
+                .map(Wallet::toDto)
                 .get();
     }
 }

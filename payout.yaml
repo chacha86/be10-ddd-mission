@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+  labels:
+    app: payout
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payout
+  template:
+    metadata:
+      labels:
+        app: payout
+    spec:
+      containers:
+        - name: payout
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
